@@ -1,0 +1,6 @@
+country_code,system_code,reporting_date,item_code,item_name,item_category,opening_stock,quantity_received,quantity_consumed,quantity_expired,quantity_damaged,closing_stock,reorder_level,average_daily_consumption,supplier_lead_time_days,unit_cost_usd,supplier_name,expected_closing_stock,reconciliation_variance,is_reconciled,stock_coverage_days,below_reorder_level,below_lead_time_coverage,reorder_alert,is_stockout,closing_stock_value_usd
+GBR,GBR-R01,2024-11-01,MED-001,Meropenem 1g IV Vial,Antimicrobials,1200,800,1350,45,15,590,750,55,14,18.5,MedSupply UK,590,0,True,10.73,True,True,True,False,10915.0
+GBR,GBR-R02,2024-11-01,PPE-014,N95 Surgical Respirator Box,PPE & Consumables,4500,3000,4800,0,60,2640,2000,160,7,24.0,SafeCare Logistics,2640,0,True,16.5,False,False,False,False,63360.0
+FRA,FRA-R01,2024-11-01,INS-009,Insulin Glargine Pen,Cold-Chain Biologics,900,400,1220,65,15,0,450,42,12,32.0,BioCold Europe,0,0,True,0.0,True,True,True,True,0.0
+DEU,DEU-R01,2024-11-01,SRG-022,Sterile Sutures Kit,Surgical Supplies,2200,1500,1950,20,10,1720,1200,65,9,14.2,MediTech GmbH,1720,0,True,26.46,False,False,False,False,24424.0
+GBR,GBR-R01,2024-12-01,MED-001,Meropenem 1g IV Vial,Antimicrobials,590,1400,1280,25,10,675,750,52,14,18.5,MedSupply UK,675,0,True,12.98,True,True,True,False,12487.5

@@ -1,0 +1,1477 @@
+﻿=== MODEL_B NAMED COEFS ===
+MOST NEGATIVE:
+ ed_4hr_pct_roll4                             -1.882272
+strain_score_tb_lag1                         -1.823711
+income_group_Low income                      -1.390137
+excess_mortality_per_100k_roll4              -1.275508
+who_region_Western Pacific Region            -1.033998
+elective_wait_weeks_roll4                    -0.974669
+healthcare_model_National Health Insurance   -0.823923
+is_oecd_member_int                           -0.748280
+icu_occupancy_pct_roll4                      -0.632700
+international_recruit_pct_causal             -0.514418
+dtype: float64
+
+MOST POSITIVE:
+ respiratory_illness_pct               0.537589
+excess_mortality_per_100k_lag1        0.555661
+avg_length_of_stay_days_lag1          0.579390
+who_region_European Region            0.624089
+quarter_sin                           0.655096
+healthcare_model_Out-of-Pocket Led    0.678766
+strain_score_train_bounded            0.781143
+icu_occupancy_pct                     1.445627
+income_group_High income              1.516380
+icu_occupancy_pct_lag1                1.573465
+dtype: float64
+
+ICU FEATURES:
+ icu_occupancy_pct_roll4   -0.632700
+icu_occupancy_pct_diff1   -0.210055
+icu_occupancy_pct_lag4     0.119306
+icu_occupancy_pct          1.445627
+icu_occupancy_pct_lag1     1.573465
+dtype: float64
+
+
+=== FILE: src/ml/__init__.py ===
+from src.ml.features import (
+    ChronologicalDataset,
+    build_annual_workforce_ml_dataset,
+    build_quarterly_ml_dataset,
+)
+from src.ml.predict import (
+    load_ml_registry,
+    load_model_bundle,
+    predict_all_systems_next_quarter,
+    predict_next_quarter_system,
+)
+from src.ml.train import run_stage4_ml_pipeline
+
+__all__ = [
+    "ChronologicalDataset",
+    "build_quarterly_ml_dataset",
+    "build_annual_workforce_ml_dataset",
+    "run_stage4_ml_pipeline",
+    "load_ml_registry",
+    "load_model_bundle",
+    "predict_all_systems_next_quarter",
+    "predict_next_quarter_system",
+]
+
+=== FILE: src/ml/evaluate.py ===
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import (
+    accuracy_score,
+    average_precision_score,
+    brier_score_loss,
+    confusion_matrix,
+    f1_score,
+    mean_absolute_error,
+    mean_squared_error,
+    precision_score,
+    r2_score,
+    recall_score,
+    roc_auc_score,
+)
+
+
+def regression_metrics(
+    y_true: np.ndarray | pd.Series,
+    y_pred: np.ndarray | pd.Series,
+    y_persistence: np.ndarray | pd.Series | None = None,
+) -> dict[str, float]:
+    yt = np.asarray(y_true, dtype=float)
+    yp = np.asarray(y_pred, dtype=float)
+
+    mae = float(mean_absolute_error(yt, yp))
+    rmse = float(np.sqrt(mean_squared_error(yt, yp)))
+    r2 = float(r2_score(yt, yp))
+    safe_denom = np.where(np.abs(yt) > 1e-6, np.abs(yt), np.nan)
+    mape = float(np.nanmean(np.abs((yt - yp) / safe_denom)) * 100.0)
+
+    out = {
+        "mae": round(mae, 4),
+        "rmse": round(rmse, 4),
+        "r2": round(r2, 4),
+        "mape_pct": round(mape, 4),
+    }
+    if y_persistence is not None:
+        ypers = np.asarray(y_persistence, dtype=float)
+        p_mae = float(mean_absolute_error(yt, ypers))
+        p_rmse = float(np.sqrt(mean_squared_error(yt, ypers)))
+        out["mae_skill_vs_persistence"] = round(1.0 - (mae / max(p_mae, 1e-9)), 4)
+        out["rmse_skill_vs_persistence"] = round(1.0 - (rmse / max(p_rmse, 1e-9)), 4)
+    return out
+
+
+def calibrate_residual_interval(
+    y_val_true: np.ndarray | pd.Series,
+    y_val_pred: np.ndarray | pd.Series,
+    alpha: float = 0.10,
+) -> dict[str, float]:
+    """Empirical split-conformal / residual quantile interval calibrated strictly on validation."""
+    residuals = np.asarray(y_val_true, dtype=float) - np.asarray(y_val_pred, dtype=float)
+    q_low = float(np.quantile(residuals, alpha / 2.0))
+    q_high = float(np.quantile(residuals, 1.0 - alpha / 2.0))
+    return {
+        "alpha": float(alpha),
+        "nominal_coverage": round(1.0 - alpha, 4),
+        "residual_q_low": round(q_low, 4),
+        "residual_q_high": round(q_high, 4),
+    }
+
+
+def evaluate_interval_coverage(
+    y_true: np.ndarray | pd.Series,
+    y_pred: np.ndarray | pd.Series,
+    interval_spec: dict[str, float],
+) -> dict[str, float]:
+    yt = np.asarray(y_true, dtype=float)
+    yp = np.asarray(y_pred, dtype=float)
+    lo = yp + interval_spec["residual_q_low"]
+    hi = yp + interval_spec["residual_q_high"]
+    coverage = float(np.mean((yt >= lo) & (yt <= hi)))
+    avg_width = float(np.mean(hi - lo))
+    return {
+        "empirical_coverage": round(coverage, 4),
+        "mean_interval_width": round(avg_width, 4),
+    }
+
+
+def tune_classification_threshold(
+    y_val_true: np.ndarray | pd.Series,
+    y_val_prob: np.ndarray | pd.Series,
+) -> float:
+    """Choose F1-maximizing probability threshold strictly on the validation split."""
+    yt = np.asarray(y_val_true, dtype=int)
+    yp = np.asarray(y_val_prob, dtype=float)
+    best_t = 0.50
+    best_f1 = -1.0
+    for t in np.linspace(0.15, 0.85, 71):
+        preds = (yp >= t).astype(int)
+        score = float(f1_score(yt, preds, zero_division=0))
+        if score > best_f1:
+            best_f1 = score
+            best_t = float(t)
+    return round(best_t, 4)
+
+
+def classification_metrics(
+    y_true: np.ndarray | pd.Series,
+    y_prob: np.ndarray | pd.Series,
+    threshold: float = 0.50,
+    y_pred_override: np.ndarray | None = None,
+) -> dict[str, Any]:
+    yt = np.asarray(y_true, dtype=int)
+    yp = np.clip(np.asarray(y_prob, dtype=float), 0.0, 1.0)
+    preds = (yp >= threshold).astype(int) if y_pred_override is None else np.asarray(y_pred_override, dtype=int)
+
+    has_both_classes = len(np.unique(yt)) == 2
+    roc_auc = float(roc_auc_score(yt, yp)) if has_both_classes else float("nan")
+    pr_auc = float(average_precision_score(yt, yp)) if has_both_classes else float("nan")
+    tn, fp, fn, tp = confusion_matrix(yt, preds, labels=[0, 1]).ravel()
+
+    return {
+        "roc_auc": round(roc_auc, 4) if np.isfinite(roc_auc) else None,
+        "pr_auc": round(pr_auc, 4) if np.isfinite(pr_auc) else None,
+        "f1": round(float(f1_score(yt, preds, zero_division=0)), 4),
+        "precision": round(float(precision_score(yt, preds, zero_division=0)), 4),
+        "recall": round(float(recall_score(yt, preds, zero_division=0)), 4),
+        "accuracy": round(float(accuracy_score(yt, preds)), 4),
+        "brier_score": round(float(brier_score_loss(yt, yp)), 4),
+        "threshold": round(float(threshold), 4),
+        "confusion_matrix": {"tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)},
+    }
+
+
+def subgroup_regression_errors(
+    df: pd.DataFrame,
+    y_true: np.ndarray | pd.Series,
+    y_pred: np.ndarray | pd.Series,
+    y_persistence: np.ndarray | pd.Series,
+    model_key: str,
+    group_cols: tuple[str, ...] = ("income_group", "area_type"),
+) -> pd.DataFrame:
+    rows: list[dict[str, Any]] = []
+    work = df.copy()
+    work["_y_true"] = np.asarray(y_true, dtype=float)
+    work["_y_pred"] = np.asarray(y_pred, dtype=float)
+    work["_y_pers"] = np.asarray(y_persistence, dtype=float)
+
+    for gcol in group_cols:
+        if gcol not in work.columns:
+            continue
+        for gval, sub in work.groupby(gcol):
+            m = regression_metrics(sub["_y_true"], sub["_y_pred"], sub["_y_pers"])
+            rows.append(
+                {
+                    "model_key": model_key,
+                    "group_col": gcol,
+                    "group_value": str(gval),
+                    "n": int(len(sub)),
+                    **m,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def honest_regression_verdict(
+    best_model_name: str,
+    best_test_metrics: dict[str, float],
+    persistence_test_metrics: dict[str, float],
+) -> dict[str, Any]:
+    beats_rmse = best_test_metrics["rmse"] < persistence_test_metrics["rmse"]
+    beats_mae = best_test_metrics["mae"] < persistence_test_metrics["mae"]
+    rmse_gain_pct = round(
+        100.0 * (persistence_test_metrics["rmse"] - best_test_metrics["rmse"]) / max(persistence_test_metrics["rmse"], 1e-9),
+        2,
+    )
+    mae_gain_pct = round(
+        100.0 * (persistence_test_metrics["mae"] - best_test_metrics["mae"]) / max(persistence_test_metrics["mae"], 1e-9),
+        2,
+    )
+
+    if beats_rmse and beats_mae and rmse_gain_pct >= 2.0:
+        status = "recommended_over_persistence"
+        note = (
+            f"{best_model_name} outperforms persistence on held-out 2024 test "
+            f"(RMSE {rmse_gain_pct:+.2f}%, MAE {mae_gain_pct:+.2f}%)."
+        )
+    elif beats_rmse or beats_mae:
+        status = "marginal_gain_over_persistence"
+        note = (
+            f"{best_model_name} shows only marginal gain over persistence on 2024 test "
+            f"(RMSE {rmse_gain_pct:+.2f}%, MAE {mae_gain_pct:+.2f}%); display alongside persistence benchmark."
+        )
+    else:
+        status = "persistence_preferred_advisory_only"
+        note = (
+            f"{best_model_name} does NOT outperform persistence on 2024 test "
+            f"(RMSE {rmse_gain_pct:+.2f}%, MAE {mae_gain_pct:+.2f}%); retain strictly as an analytical audit/advisory signal."
+        )
+
+    return {
+        "beats_persistence_rmse": bool(beats_rmse),
+        "beats_persistence_mae": bool(beats_mae),
+        "rmse_improvement_pct": rmse_gain_pct,
+        "mae_improvement_pct": mae_gain_pct,
+        "deployment_status": status,
+        "honest_assessment": note,
+    }
+
+
+def honest_classification_verdict(
+    best_model_name: str,
+    best_test_metrics: dict[str, Any],
+    persistence_test_metrics: dict[str, Any],
+) -> dict[str, Any]:
+    best_auc = best_test_metrics.get("roc_auc") or 0.0
+    pers_auc = persistence_test_metrics.get("roc_auc") or 0.0
+    best_f1 = best_test_metrics.get("f1", 0.0)
+    pers_f1 = persistence_test_metrics.get("f1", 0.0)
+
+    beats_auc = best_auc > pers_auc
+    beats_f1 = best_f1 > pers_f1
+    if beats_auc and beats_f1:
+        status = "recommended_over_persistence"
+        note = (
+            f"{best_model_name} beats persistence on 2024 test "
+            f"(ROC-AUC {best_auc:.4f} vs {pers_auc:.4f}; F1 {best_f1:.4f} vs {pers_f1:.4f})."
+        )
+    elif beats_auc or beats_f1:
+        status = "mixed_vs_persistence"
+        note = (
+            f"{best_model_name} shows mixed performance vs persistence on 2024 test "
+            f"(ROC-AUC {best_auc:.4f} vs {pers_auc:.4f}; F1 {best_f1:.4f} vs {pers_f1:.4f})."
+        )
+    else:
+        status = "persistence_preferred_advisory_only"
+        note = (
+            f"{best_model_name} does NOT beat persistence on 2024 test "
+            f"(ROC-AUC {best_auc:.4f} vs {pers_auc:.4f}; F1 {best_f1:.4f} vs {pers_f1:.4f})."
+        )
+    return {
+        "beats_persistence_roc_auc": bool(beats_auc),
+        "beats_persistence_f1": bool(beats_f1),
+        "deployment_status": status,
+        "honest_assessment": note,
+    }
+
+=== FILE: src/ml/explainability.py ===
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import shap
+from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.pipeline import Pipeline
+
+from src.config import SYNTHETIC_DATA_DISCLOSURE
+
+
+def _extract_shap_2d(shap_values: Any) -> np.ndarray:
+    """Normalize SHAP output across SHAP 0.4x/0.5x and binary/regression models to (n_samples, n_features)."""
+    if isinstance(shap_values, list):
+        arr = np.asarray(shap_values[-1], dtype=float)
+    else:
+        arr = np.asarray(shap_values, dtype=float)
+
+    if arr.ndim == 3:
+        # Binary classifier: (n_samples, n_features, 2) -> positive class index 1
+        arr = arr[:, :, -1]
+    if arr.ndim == 1:
+        arr = arr.reshape(1, -1)
+    return arr
+
+
+def _map_transformed_to_raw_feature(transformed_name: str, raw_features: list[str]) -> str:
+    if transformed_name in raw_features:
+        return transformed_name
+    for raw in sorted(raw_features, key=len, reverse=True):
+        if transformed_name.startswith(f"{raw}_"):
+            return raw
+    return transformed_name
+
+
+def compute_shap_explanations(
+    pipeline: Pipeline,
+    X_background: pd.DataFrame,
+    X_explain: pd.DataFrame,
+    raw_feature_cols: list[str],
+    max_explain_rows: int = 300,
+    random_seed: int = 42,
+) -> dict[str, Any]:
+    """
+    Compute real SHAP values (TreeExplainer for tree ensembles, LinearExplainer for linear models),
+    returning both transformed-level and raw-feature aggregated global importance.
+    """
+    prep = pipeline.named_steps["prep"]
+    estimator = pipeline.named_steps["model"]
+
+    rng = np.random.default_rng(random_seed)
+    bg_df = X_background[raw_feature_cols]
+    if len(bg_df) > 250:
+        bg_idx = np.sort(rng.choice(len(bg_df), size=250, replace=False))
+        bg_df = bg_df.iloc[bg_idx]
+
+    ex_df = X_explain[raw_feature_cols]
+    if len(ex_df) > max_explain_rows:
+        ex_idx = np.sort(rng.choice(len(ex_df), size=max_explain_rows, replace=False))
+        ex_df = ex_df.iloc[ex_idx]
+
+    X_bg_t = np.asarray(prep.transform(bg_df), dtype=float)
+    X_ex_t = np.asarray(prep.transform(ex_df), dtype=float)
+    feature_names = list(prep.get_feature_names_out())
+
+    if isinstance(estimator, (Ridge, LogisticRegression)):
+        explainer = shap.LinearExplainer(estimator, X_bg_t)
+        raw_sv = explainer.shap_values(X_ex_t)
+        explainer_type = "LinearExplainer"
+    else:
+        explainer = shap.TreeExplainer(estimator)
+        raw_sv = explainer.shap_values(X_ex_t)
+        explainer_type = "TreeExplainer"
+
+    sv = _extract_shap_2d(raw_sv)
+    mean_abs = np.mean(np.abs(sv), axis=0)
+    mean_signed = np.mean(sv, axis=0)
+
+    # Aggregate one-hot categories back to raw input feature names
+    raw_map = [_map_transformed_to_raw_feature(fn, raw_feature_cols) for fn in feature_names]
+    agg_rows: dict[str, list[int]] = {}
+    for idx, rname in enumerate(raw_map):
+        agg_rows.setdefault(rname, []).append(idx)
+
+    records: list[dict[str, Any]] = []
+    for rname, idxs in agg_rows.items():
+        grouped_sv = sv[:, idxs].sum(axis=1)
+        records.append(
+            {
+                "feature": rname,
+                "mean_abs_shap": round(float(np.mean(np.abs(grouped_sv))), 6),
+                "mean_signed_shap": round(float(np.mean(grouped_sv)), 6),
+                "std_shap": round(float(np.std(grouped_sv)), 6),
+            }
+        )
+
+    imp_df = pd.DataFrame(records).sort_values("mean_abs_shap", ascending=False).reset_index(drop=True)
+    imp_df["rank"] = np.arange(1, len(imp_df) + 1)
+
+    return {
+        "explainer_type": explainer_type,
+        "n_explained": int(len(ex_df)),
+        "transformed_feature_names": feature_names,
+        "mean_abs_transformed": mean_abs.tolist(),
+        "mean_signed_transformed": mean_signed.tolist(),
+        "importance_df": imp_df[["rank", "feature", "mean_abs_shap", "mean_signed_shap", "std_shap"]],
+    }
+
+
+def explain_single_row(
+    pipeline: Pipeline,
+    X_row: pd.DataFrame,
+    raw_feature_cols: list[str],
+    X_background: pd.DataFrame | None = None,
+    top_k: int = 5,
+) -> list[dict[str, Any]]:
+    """Compute local top-k SHAP contributions for a single health-system prediction."""
+    prep = pipeline.named_steps["prep"]
+    estimator = pipeline.named_steps["model"]
+    X_row_t = np.asarray(prep.transform(X_row[raw_feature_cols]), dtype=float)
+    feature_names = list(prep.get_feature_names_out())
+
+    if isinstance(estimator, (Ridge, LogisticRegression)):
+        bg_t = (
+            np.asarray(prep.transform(X_background[raw_feature_cols].iloc[:200]), dtype=float)
+            if X_background is not None
+            else np.zeros_like(X_row_t)
+        )
+        explainer = shap.LinearExplainer(estimator, bg_t)
+        sv = _extract_shap_2d(explainer.shap_values(X_row_t))[0]
+    else:
+        explainer = shap.TreeExplainer(estimator)
+        sv = _extract_shap_2d(explainer.shap_values(X_row_t))[0]
+
+    raw_map = [_map_transformed_to_raw_feature(fn, raw_feature_cols) for fn in feature_names]
+    contrib: dict[str, float] = {}
+    for val, rname in zip(sv, raw_map):
+        contrib[rname] = contrib.get(rname, 0.0) + float(val)
+
+    ranked = sorted(contrib.items(), key=lambda kv: abs(kv[1]), reverse=True)[:top_k]
+    out = []
+    row_dict = X_row.iloc[0].to_dict()
+    for feat, sval in ranked:
+        fval = row_dict.get(feat)
+        if isinstance(fval, (np.floating, float)):
+            fval = round(float(fval), 4)
+        elif isinstance(fval, (np.integer, int)):
+            fval = int(fval)
+        out.append(
+            {
+                "feature": feat,
+                "feature_value": fval,
+                "shap_contribution": round(float(sval), 4),
+                "direction": "increases_prediction" if sval >= 0 else "decreases_prediction",
+            }
+        )
+    return out
+
+
+def plot_model_comparison(comparison_df: pd.DataFrame, out_path: Path) -> Path:
+    """Save a 2x2 comparison chart comparing candidate ML models against persistence."""
+    plt.rcParams.update({"font.size": 9.5, "axes.grid": True, "grid.alpha": 0.25})
+    fig, axes = plt.subplots(2, 2, figsize=(14.0, 9.0))
+    panels = [
+        ("model_a_icu_occupancy", "rmse", "Model A: Next-Quarter ICU Occupancy (Test RMSE, lower is better)"),
+        ("model_b_icu_strain", "roc_auc", "Model B: Next-Quarter ICU High Strain (Test ROC-AUC, higher is better)"),
+        ("model_c_elective_wait", "rmse", "Model C: Next-Quarter Elective Wait (Test RMSE, lower is better)"),
+        ("model_d_workforce_burnout", "rmse", "Model D: Next-Year Workforce Burnout Audit (Test RMSE, lower is better)"),
+    ]
+
+    for ax, (mkey, metric, title) in zip(axes.flat, panels):
+        sub = comparison_df[(comparison_df["model_key"] == mkey) & (comparison_df["split"] == "test")].copy()
+        if sub.empty:
+            ax.set_visible(False)
+            continue
+        ascending = metric != "roc_auc"
+        sub = sub.sort_values(metric, ascending=ascending)
+        colors = [
+            "#64748b" if "Persistence" in name else ("#0f766e" if sel else "#2563eb")
+            for name, sel in zip(sub["candidate"], sub["selected_ml"])
+        ]
+        bars = ax.barh(sub["candidate"], sub[metric], color=colors, alpha=0.90)
+        ax.set_title(title, fontsize=10.5, fontweight="bold")
+        ax.set_xlabel(metric.upper())
+        for bar, val in zip(bars, sub[metric]):
+            ax.text(
+                bar.get_width() * 1.01,
+                bar.get_y() + bar.get_height() / 2.0,
+                f"{val:.4f}",
+                va="center",
+                fontsize=8.5,
+            )
+
+    fig.suptitle(
+        "Stage 4 ML Pipeline: Held-Out 2024 Chronological Test Performance vs Persistence",
+        fontsize=13.0,
+        fontweight="bold",
+        y=0.98,
+    )
+    fig.text(
+        0.5,
+        0.01,
+        f"Teal = validation-selected ML model | Slate = Persistence baseline. {SYNTHETIC_DATA_DISCLOSURE}",
+        ha="center",
+        fontsize=8.0,
+        color="#475569",
+    )
+    fig.tight_layout(rect=[0.0, 0.03, 1.0, 0.95])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=180)
+    plt.close(fig)
+    return out_path
+
+
+def plot_shap_summary(shap_tables: dict[str, pd.DataFrame], out_path: Path) -> Path:
+    """Save a 2x2 global SHAP feature importance chart for Models A, B, C, and D."""
+    plt.rcParams.update({"font.size": 9.0, "axes.grid": True, "grid.alpha": 0.25})
+    fig, axes = plt.subplots(2, 2, figsize=(14.5, 9.5))
+    titles = [
+        ("model_a_icu_occupancy", "Model A (ICU Occupancy) — Top 10 SHAP Drivers"),
+        ("model_b_icu_strain", "Model B (High ICU Strain) — Top 10 SHAP Drivers"),
+        ("model_c_elective_wait", "Model C (Elective Wait Weeks) — Top 10 SHAP Drivers"),
+        ("model_d_workforce_burnout", "Model D (Workforce Burnout Audit) — Top 10 SHAP Drivers"),
+    ]
+    colors = ["#0f766e", "#b91c1c", "#1d4ed8", "#7c3aed"]
+
+    for ax, color, (mkey, title) in zip(axes.flat, colors, titles):
+        df = shap_tables.get(mkey)
+        if df is None or df.empty:
+            ax.set_visible(False)
+            continue
+        top10 = df.head(10).iloc[::-1]
+        ax.barh(top10["feature"], top10["mean_abs_shap"], color=color, alpha=0.88)
+        ax.set_title(title, fontsize=10.5, fontweight="bold")
+        ax.set_xlabel("Mean |SHAP value| (2024 Test Set)")
+
+    fig.suptitle(
+        "Stage 4 Explainability: Global SHAP Feature Importance Across All ML Models",
+        fontsize=13.0,
+        fontweight="bold",
+        y=0.98,
+    )
+    fig.text(0.5, 0.01, SYNTHETIC_DATA_DISCLOSURE, ha="center", fontsize=8.0, color="#475569")
+    fig.tight_layout(rect=[0.0, 0.03, 1.0, 0.95])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=180)
+    plt.close(fig)
+    return out_path
+
+
+def plot_diagnostics(
+    test_preds_df: pd.DataFrame,
+    model_b_prob: np.ndarray,
+    model_b_true: np.ndarray,
+    out_path: Path,
+) -> Path:
+    """Save 1x3 diagnostic figure: Model A Actual vs Pred, Model C Actual vs Pred, Model B Calibration."""
+    plt.rcParams.update({"font.size": 9.5, "axes.grid": True, "grid.alpha": 0.25})
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 5.0))
+
+    # Panel 1: Model A
+    ax = axes[0]
+    ax.scatter(
+        test_preds_df["actual_icu_occupancy_pct"],
+        test_preds_df["pred_icu_occupancy_pct"],
+        alpha=0.35,
+        s=16,
+        color="#0f766e",
+    )
+    lo = min(test_preds_df["actual_icu_occupancy_pct"].min(), test_preds_df["pred_icu_occupancy_pct"].min())
+    hi = max(test_preds_df["actual_icu_occupancy_pct"].max(), test_preds_df["pred_icu_occupancy_pct"].max())
+    ax.plot([lo, hi], [lo, hi], "--", color="#334155", linewidth=1.2)
+    ax.set_title("Model A: 2024 Test ICU Occupancy (%)", fontweight="bold")
+    ax.set_xlabel("Actual Next-Quarter ICU (%)")
+    ax.set_ylabel("Predicted Next-Quarter ICU (%)")
+
+    # Panel 2: Model C
+    ax = axes[1]
+    ax.scatter(
+        test_preds_df["actual_elective_wait_weeks"],
+        test_preds_df["pred_elective_wait_weeks"],
+        alpha=0.35,
+        s=16,
+        color="#1d4ed8",
+    )
+    lo = min(test_preds_df["actual_elective_wait_weeks"].min(), test_preds_df["pred_elective_wait_weeks"].min())
+    hi = max(test_preds_df["actual_elective_wait_weeks"].max(), test_preds_df["pred_elective_wait_weeks"].max())
+    ax.plot([lo, hi], [lo, hi], "--", color="#334155", linewidth=1.2)
+    ax.set_title("Model C: 2024 Test Elective Wait (Weeks)", fontweight="bold")
+    ax.set_xlabel("Actual Next-Quarter Wait (Weeks)")
+    ax.set_ylabel("Predicted Next-Quarter Wait (Weeks)")
+
+    # Panel 3: Model B reliability/calibration curve (10 quantile bins)
+    ax = axes[2]
+    cal_df = pd.DataFrame({"prob": model_b_prob, "y": model_b_true})
+    cal_df["bin"] = pd.qcut(cal_df["prob"].rank(method="first"), q=10, labels=False)
+    grp = cal_df.groupby("bin", as_index=False).agg(mean_prob=("prob", "mean"), frac_pos=("y", "mean"))
+    ax.plot([0, 1], [0, 1], "--", color="#334155", linewidth=1.2, label="Perfect calibration")
+    ax.plot(grp["mean_prob"], grp["frac_pos"], marker="o", color="#b91c1c", linewidth=2.0, label="Model B")
+    ax.set_title("Model B: 2024 Test Probability Calibration", fontweight="bold")
+    ax.set_xlabel("Mean Predicted Strain Probability")
+    ax.set_ylabel("Observed High-Strain Rate")
+    ax.legend(loc="upper left", fontsize=8.5)
+
+    fig.suptitle("Stage 4 Model Diagnostics on Held-Out 2024 Chronological Test Set", fontsize=12.5, fontweight="bold", y=0.99)
+    fig.text(0.5, 0.01, SYNTHETIC_DATA_DISCLOSURE, ha="center", fontsize=8.0, color="#475569")
+    fig.tight_layout(rect=[0.0, 0.04, 1.0, 0.94])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=180)
+    plt.close(fig)
+    return out_path
+
+=== FILE: src/ml/train.py ===
+from __future__ import annotations
+
+import json
+import warnings
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import joblib
+import numpy as np
+import pandas as pd
+from lightgbm import LGBMClassifier, LGBMRegressor
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestClassifier, RandomForestRegressor
+from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.pipeline import Pipeline
+
+from src.config import SYNTHETIC_DATA_DISCLOSURE, ensure_project_dirs, get_settings
+from src.ml.evaluate import (
+    calibrate_residual_interval,
+    classification_metrics,
+    evaluate_interval_coverage,
+    honest_classification_verdict,
+    honest_regression_verdict,
+    regression_metrics,
+    subgroup_regression_errors,
+    tune_classification_threshold,
+)
+from src.ml.explainability import (
+    compute_shap_explanations,
+    plot_diagnostics,
+    plot_model_comparison,
+    plot_shap_summary,
+)
+from src.ml.features import (
+    ChronologicalDataset,
+    build_annual_workforce_ml_dataset,
+    build_preprocessor,
+    build_quarterly_ml_dataset,
+)
+
+warnings.filterwarnings("ignore", category=UserWarning, module="lightgbm")
+
+
+def _regression_candidates(seed: int, include_gb: bool = True) -> list[tuple[str, Any, bool]]:
+    candidates: list[tuple[str, Any, bool]] = [
+        ("RidgeLinear", Ridge(alpha=5.0), True),
+        (
+            "RandomForest",
+            RandomForestRegressor(
+                n_estimators=160,
+                max_depth=10,
+                min_samples_leaf=5,
+                random_state=seed,
+                n_jobs=-1,
+            ),
+            False,
+        ),
+    ]
+    if include_gb:
+        candidates.append(
+            (
+                "GradientBoosting",
+                GradientBoostingRegressor(
+                    n_estimators=160,
+                    learning_rate=0.05,
+                    max_depth=4,
+                    subsample=0.85,
+                    random_state=seed,
+                ),
+                False,
+            )
+        )
+    candidates.append(
+        (
+            "LightGBM",
+            LGBMRegressor(
+                n_estimators=220,
+                learning_rate=0.04,
+                num_leaves=31,
+                subsample_for_bin=5000,
+                min_child_samples=15,
+                random_state=seed,
+                verbosity=-1,
+                n_jobs=-1,
+            ),
+            False,
+        )
+    )
+    return candidates
+
+
+def _classification_candidates(seed: int) -> list[tuple[str, Any, bool]]:
+    return [
+        (
+            "LogisticRegression",
+            LogisticRegression(
+                C=0.5,
+                max_iter=1000,
+                class_weight="balanced",
+                random_state=seed,
+            ),
+            True,
+        ),
+        (
+            "RandomForest",
+            RandomForestClassifier(
+                n_estimators=180,
+                max_depth=10,
+                min_samples_leaf=5,
+                class_weight="balanced_subsample",
+                random_state=seed,
+                n_jobs=-1,
+            ),
+            False,
+        ),
+        (
+            "LightGBM",
+            LGBMClassifier(
+                n_estimators=220,
+                learning_rate=0.04,
+                num_leaves=31,
+                min_child_samples=15,
+                class_weight="balanced",
+                random_state=seed,
+                verbosity=-1,
+                n_jobs=-1,
+            ),
+            False,
+        ),
+    ]
+
+
+def _train_regression_task(
+    model_key: str,
+    target_col: str,
+    persistence_col: str,
+    dataset: ChronologicalDataset,
+    seed: int,
+    include_gb: bool = True,
+) -> dict[str, Any]:
+    X_train = dataset.train[dataset.feature_cols]
+    y_train = dataset.train[target_col].to_numpy(dtype=float)
+
+    X_val = dataset.val[dataset.feature_cols]
+    y_val = dataset.val[target_col].to_numpy(dtype=float)
+    p_val = dataset.val[persistence_col].to_numpy(dtype=float)
+
+    X_test = dataset.test[dataset.feature_cols]
+    y_test = dataset.test[target_col].to_numpy(dtype=float)
+    p_test = dataset.test[persistence_col].to_numpy(dtype=float)
+
+    pers_val_m = regression_metrics(y_val, p_val, p_val)
+    pers_test_m = regression_metrics(y_test, p_test, p_test)
+
+    leaderboard: list[dict[str, Any]] = [
+        {"model_key": model_key, "candidate": "Persistence", "split": "val", "selected_ml": False, **pers_val_m},
+        {"model_key": model_key, "candidate": "Persistence", "split": "test", "selected_ml": False, **pers_test_m},
+    ]
+
+    trained_models: dict[str, tuple[Pipeline, np.ndarray, np.ndarray, dict[str, float], dict[str, float]]] = {}
+    best_name = ""
+    best_val_rmse = float("inf")
+
+    for name, est, scale_num in _regression_candidates(seed=seed, include_gb=include_gb):
+        prep = build_preprocessor(dataset.numeric_features, dataset.categorical_features, scale_numeric=scale_num)
+        pipe = Pipeline([("prep", prep), ("model", est)])
+        pipe.fit(X_train, y_train)
+
+        val_pred = pipe.predict(X_val)
+        test_pred = pipe.predict(X_test)
+        val_m = regression_metrics(y_val, val_pred, p_val)
+        test_m = regression_metrics(y_test, test_pred, p_test)
+        trained_models[name] = (pipe, val_pred, test_pred, val_m, test_m)
+
+        if val_m["rmse"] < best_val_rmse:
+            best_val_rmse = val_m["rmse"]
+            best_name = name
+
+    for name, (_, _, _, val_m, test_m) in trained_models.items():
+        is_sel = name == best_name
+        leaderboard.append({"model_key": model_key, "candidate": name, "split": "val", "selected_ml": is_sel, **val_m})
+        leaderboard.append({"model_key": model_key, "candidate": name, "split": "test", "selected_ml": is_sel, **test_m})
+
+    best_pipe, best_val_pred, best_test_pred, best_val_m, best_test_m = trained_models[best_name]
+    interval_spec = calibrate_residual_interval(y_val, best_val_pred, alpha=0.10)
+    interval_eval = evaluate_interval_coverage(y_test, best_test_pred, interval_spec)
+    verdict = honest_regression_verdict(best_name, best_test_m, pers_test_m)
+    subgroups = subgroup_regression_errors(dataset.test, y_test, best_test_pred, p_test, model_key=model_key)
+
+    shap_out = compute_shap_explanations(
+        pipeline=best_pipe,
+        X_background=dataset.train,
+        X_explain=dataset.test,
+        raw_feature_cols=dataset.feature_cols,
+        max_explain_rows=300,
+        random_seed=seed,
+    )
+
+    return {
+        "model_key": model_key,
+        "task_type": "regression",
+        "target_col": target_col,
+        "persistence_col": persistence_col,
+        "selected_model_name": best_name,
+        "pipeline": best_pipe,
+        "val_metrics": best_val_m,
+        "test_metrics": best_test_m,
+        "persistence_val_metrics": pers_val_m,
+        "persistence_test_metrics": pers_test_m,
+        "prediction_interval_90": {**interval_spec, **interval_eval},
+        "verdict": verdict,
+        "leaderboard": leaderboard,
+        "subgroups_df": subgroups,
+        "test_predictions": best_test_pred,
+        "shap": shap_out,
+    }
+
+
+def _train_classification_task(
+    model_key: str,
+    target_col: str,
+    persistence_value_col: str,
+    strain_threshold: float,
+    dataset: ChronologicalDataset,
+    seed: int,
+) -> dict[str, Any]:
+    X_train = dataset.train[dataset.feature_cols]
+    y_train = dataset.train[target_col].to_numpy(dtype=int)
+
+    X_val = dataset.val[dataset.feature_cols]
+    y_val = dataset.val[target_col].to_numpy(dtype=int)
+    p_val_hard = (dataset.val[persistence_value_col].to_numpy(dtype=float) >= strain_threshold).astype(int)
+
+    X_test = dataset.test[dataset.feature_cols]
+    y_test = dataset.test[target_col].to_numpy(dtype=int)
+    p_test_hard = (dataset.test[persistence_value_col].to_numpy(dtype=float) >= strain_threshold).astype(int)
+
+    pers_val_m = classification_metrics(y_val, p_val_hard.astype(float), threshold=0.5, y_pred_override=p_val_hard)
+    pers_test_m = classification_metrics(y_test, p_test_hard.astype(float), threshold=0.5, y_pred_override=p_test_hard)
+
+    leaderboard: list[dict[str, Any]] = [
+        {
+            "model_key": model_key,
+            "candidate": "Persistence",
+            "split": "val",
+            "selected_ml": False,
+            **{k: v for k, v in pers_val_m.items() if k != "confusion_matrix"},
+        },
+        {
+            "model_key": model_key,
+            "candidate": "Persistence",
+            "split": "test",
+            "selected_ml": False,
+            **{k: v for k, v in pers_test_m.items() if k != "confusion_matrix"},
+        },
+    ]
+
+    trained: dict[str, tuple[Pipeline, np.ndarray, np.ndarray, float, dict[str, Any], dict[str, Any]]] = {}
+    best_name = ""
+    best_val_auc = -1.0
+
+    for name, est, scale_num in _classification_candidates(seed=seed):
+        prep = build_preprocessor(dataset.numeric_features, dataset.categorical_features, scale_numeric=scale_num)
+        pipe = Pipeline([("prep", prep), ("model", est)])
+        pipe.fit(X_train, y_train)
+
+        val_prob = pipe.predict_proba(X_val)[:, 1]
+        test_prob = pipe.predict_proba(X_test)[:, 1]
+        opt_t = tune_classification_threshold(y_val, val_prob)
+        val_m = classification_metrics(y_val, val_prob, threshold=opt_t)
+        test_m = classification_metrics(y_test, test_prob, threshold=opt_t)
+        trained[name] = (pipe, val_prob, test_prob, opt_t, val_m, test_m)
+
+        score = val_m["roc_auc"] if val_m["roc_auc"] is not None else -1.0
+        if score > best_val_auc:
+            best_val_auc = score
+            best_name = name
+
+    for name, (_, _, _, _, val_m, test_m) in trained.items():
+        is_sel = name == best_name
+        leaderboard.append(
+            {
+                "model_key": model_key,
+                "candidate": name,
+                "split": "val",
+                "selected_ml": is_sel,
+                **{k: v for k, v in val_m.items() if k != "confusion_matrix"},
+            }
+        )
+        leaderboard.append(
+            {
+                "model_key": model_key,
+                "candidate": name,
+                "split": "test",
+                "selected_ml": is_sel,
+                **{k: v for k, v in test_m.items() if k != "confusion_matrix"},
+            }
+        )
+
+    best_pipe, _, best_test_prob, best_t, best_val_m, best_test_m = trained[best_name]
+    verdict = honest_classification_verdict(best_name, best_test_m, pers_test_m)
+
+    shap_out = compute_shap_explanations(
+        pipeline=best_pipe,
+        X_background=dataset.train,
+        X_explain=dataset.test,
+        raw_feature_cols=dataset.feature_cols,
+        max_explain_rows=300,
+        random_seed=seed,
+    )
+
+    return {
+        "model_key": model_key,
+        "task_type": "classification",
+        "target_col": target_col,
+        "strain_threshold_icu_pct": strain_threshold,
+        "selected_model_name": best_name,
+        "decision_threshold": best_t,
+        "pipeline": best_pipe,
+        "val_metrics": best_val_m,
+        "test_metrics": best_test_m,
+        "persistence_val_metrics": pers_val_m,
+        "persistence_test_metrics": pers_test_m,
+        "verdict": verdict,
+        "leaderboard": leaderboard,
+        "test_probabilities": best_test_prob,
+        "shap": shap_out,
+    }
+
+
+def run_stage4_ml_pipeline() -> dict[str, Any]:
+    """Train, evaluate, explain, and persist Models A, B, C, and D with zero leakage."""
+    settings = ensure_project_dirs(get_settings())
+    seed = settings.random_seed
+
+    q_ds = build_quarterly_ml_dataset()
+    a_ds = build_annual_workforce_ml_dataset()
+
+    res_a = _train_regression_task(
+        model_key="model_a_icu_occupancy",
+        target_col="target_icu_occupancy_pct",
+        persistence_col="icu_occupancy_pct",
+        dataset=q_ds,
+        seed=seed,
+        include_gb=True,
+    )
+    res_b = _train_classification_task(
+        model_key="model_b_icu_strain",
+        target_col="target_icu_high_strain",
+        persistence_value_col="icu_occupancy_pct",
+        strain_threshold=q_ds.metadata["icu_strain_threshold"],
+        dataset=q_ds,
+        seed=seed,
+    )
+    res_c = _train_regression_task(
+        model_key="model_c_elective_wait",
+        target_col="target_elective_wait_weeks",
+        persistence_col="elective_wait_weeks",
+        dataset=q_ds,
+        seed=seed,
+        include_gb=True,
+    )
+    res_d = _train_regression_task(
+        model_key="model_d_workforce_burnout",
+        target_col="target_burnout_index",
+        persistence_col="burnout_index",
+        dataset=a_ds,
+        seed=seed,
+        include_gb=False,
+    )
+
+    all_results = {
+        "model_a_icu_occupancy": (res_a, q_ds),
+        "model_b_icu_strain": (res_b, q_ds),
+        "model_c_elective_wait": (res_c, q_ds),
+        "model_d_workforce_burnout": (res_d, a_ds),
+    }
+
+    # Save reproducible model bundles (.joblib)
+    model_paths: dict[str, str] = {}
+    shap_tables: dict[str, pd.DataFrame] = {}
+
+    for mkey, (res, ds) in all_results.items():
+        bundle = {
+            "model_key": mkey,
+            "task_type": res["task_type"],
+            "selected_model_name": res["selected_model_name"],
+            "pipeline": res["pipeline"],
+            "feature_cols": ds.feature_cols,
+            "numeric_features": ds.numeric_features,
+            "categorical_features": ds.categorical_features,
+            "strain_bounds": ds.strain_bounds,
+            "prediction_interval_90": res.get("prediction_interval_90"),
+            "decision_threshold": res.get("decision_threshold"),
+            "strain_threshold_icu_pct": res.get("strain_threshold_icu_pct"),
+            "background_sample": ds.train[ds.feature_cols].iloc[:200].copy(),
+        }
+        mpath = settings.models_dir / f"{mkey}.joblib"
+        joblib.dump(bundle, mpath)
+        model_paths[mkey] = str(mpath.relative_to(settings.project_root))
+
+        imp_df = res["shap"]["importance_df"]
+        shap_tables[mkey] = imp_df
+        imp_df.to_csv(settings.outputs_tables_dir / f"ml_shap_importance_{mkey}.csv", index=False)
+
+    # Save leaderboards & subgroup audits
+    comp_rows = res_a["leaderboard"] + res_b["leaderboard"] + res_c["leaderboard"] + res_d["leaderboard"]
+    comp_df = pd.DataFrame(comp_rows)
+    comp_df.to_csv(settings.outputs_tables_dir / "ml_model_comparison.csv", index=False)
+
+    subgroup_df = pd.concat(
+        [res_a["subgroups_df"], res_c["subgroups_df"], res_d["subgroups_df"]],
+        ignore_index=True,
+    )
+    subgroup_df.to_csv(settings.outputs_tables_dir / "ml_subgroup_errors.csv", index=False)
+
+    # Save 2024 held-out test predictions (quarterly Models A, B, C)
+    test_preds = q_ds.test[
+        [
+            "system_id",
+            "system_code",
+            "system_name",
+            "country_name",
+            "income_group",
+            "area_type",
+            "year_quarter",
+            "target_year_quarter",
+        ]
+    ].copy()
+    test_preds["actual_icu_occupancy_pct"] = q_ds.test["target_icu_occupancy_pct"].to_numpy()
+    test_preds["pred_icu_occupancy_pct"] = np.round(res_a["test_predictions"], 4)
+    test_preds["persistence_icu_occupancy_pct"] = q_ds.test["icu_occupancy_pct"].to_numpy()
+    test_preds["actual_icu_high_strain"] = q_ds.test["target_icu_high_strain"].to_numpy(dtype=int)
+    test_preds["pred_icu_high_strain_prob"] = np.round(res_b["test_probabilities"], 4)
+    test_preds["actual_elective_wait_weeks"] = q_ds.test["target_elective_wait_weeks"].to_numpy()
+    test_preds["pred_elective_wait_weeks"] = np.round(res_c["test_predictions"], 4)
+    test_preds["persistence_elective_wait_weeks"] = q_ds.test["elective_wait_weeks"].to_numpy()
+    test_preds.to_csv(settings.outputs_tables_dir / "ml_test_predictions.csv", index=False)
+
+    # Generate diagnostic & explainability figures
+    fig_comp = plot_model_comparison(comp_df, settings.outputs_figures_dir / "fig_ml_model_comparison.png")
+    fig_shap = plot_shap_summary(shap_tables, settings.outputs_figures_dir / "fig_ml_shap_summary.png")
+    fig_diag = plot_diagnostics(
+        test_preds_df=test_preds,
+        model_b_prob=res_b["test_probabilities"],
+        model_b_true=q_ds.test["target_icu_high_strain"].to_numpy(dtype=int),
+        out_path=settings.outputs_figures_dir / "fig_ml_calibration_residuals.png",
+    )
+
+    # Build and save ml_registry.json
+    registry: dict[str, Any] = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "random_seed": seed,
+        "synthetic_data_disclosure": SYNTHETIC_DATA_DISCLOSURE,
+        "datasets": {
+            "quarterly": q_ds.metadata,
+            "annual_workforce": a_ds.metadata,
+        },
+        "train_only_strain_bounds": q_ds.strain_bounds,
+        "figures": {
+            "model_comparison": str(fig_comp.relative_to(settings.project_root)),
+            "shap_summary": str(fig_shap.relative_to(settings.project_root)),
+            "diagnostics": str(fig_diag.relative_to(settings.project_root)),
+        },
+        "models": {},
+    }
+
+    for mkey, (res, ds) in all_results.items():
+        registry["models"][mkey] = {
+            "artifact_path": model_paths[mkey],
+            "task_type": res["task_type"],
+            "target_col": res["target_col"],
+            "selected_model_name": res["selected_model_name"],
+            "feature_count": len(ds.feature_cols),
+            "val_metrics": res["val_metrics"],
+            "test_metrics": res["test_metrics"],
+            "persistence_val_metrics": res["persistence_val_metrics"],
+            "persistence_test_metrics": res["persistence_test_metrics"],
+            "prediction_interval_90": res.get("prediction_interval_90"),
+            "decision_threshold": res.get("decision_threshold"),
+            "strain_threshold_icu_pct": res.get("strain_threshold_icu_pct"),
+            "verdict": res["verdict"],
+            "shap_explainer": res["shap"]["explainer_type"],
+            "top_5_shap_features": res["shap"]["importance_df"].head(5).to_dict(orient="records"),
+        }
+
+    reg_path = settings.models_dir / "ml_registry.json"
+    reg_path.write_text(json.dumps(registry, indent=2), encoding="utf-8")
+    return registry
+
+
+if __name__ == "__main__":
+    summary = run_stage4_ml_pipeline()
+    print("=== Stage 4 ML Pipeline Complete ===")
+    for mkey, info in summary["models"].items():
+        print(
+            f"\n[{mkey}] selected={info['selected_model_name']} | "
+            f"status={info['verdict']['deployment_status']}"
+        )
+        print(f"  Test metrics:        {info['test_metrics']}")
+        print(f"  Persistence (test):  {info['persistence_test_metrics']}")
+        print(f"  Honest assessment:   {info['verdict']['honest_assessment']}")
+
+=== FILE: src/ml/predict.py ===
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import joblib
+import numpy as np
+import pandas as pd
+
+from src.config import SYNTHETIC_DATA_DISCLOSURE, get_settings
+from src.ml.explainability import explain_single_row
+from src.ml.features import build_annual_workforce_ml_dataset, build_quarterly_ml_dataset
+
+MODEL_KEYS = (
+    "model_a_icu_occupancy",
+    "model_b_icu_strain",
+    "model_c_elective_wait",
+    "model_d_workforce_burnout",
+)
+
+
+def load_ml_registry(models_dir: str | Path | None = None) -> dict[str, Any]:
+    base = Path(models_dir) if models_dir is not None else get_settings().models_dir
+    return json.loads((base / "ml_registry.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=8)
+def _load_bundle_cached(path_str: str) -> dict[str, Any]:
+    return joblib.load(path_str)
+
+
+def load_model_bundle(model_key: str, models_dir: str | Path | None = None) -> dict[str, Any]:
+    base = Path(models_dir) if models_dir is not None else get_settings().models_dir
+    return _load_bundle_cached(str((base / f"{model_key}.joblib").resolve()))
+
+
+def _risk_tier(prob: float, threshold: float) -> str:
+    if prob >= max(threshold, 0.70):
+        return "Critical"
+    if prob >= threshold:
+        return "High"
+    if prob >= 0.30:
+        return "Moderate"
+    return "Low"
+
+
+def predict_all_systems_next_quarter(save_csv: bool = True) -> pd.DataFrame:
+    """Forecast 2025 Q1 (Models A, B, C) and 2025 (Model D) for all 212 health systems."""
+    settings = get_settings()
+    q_ds = build_quarterly_ml_dataset()
+    a_ds = build_annual_workforce_ml_dataset()
+
+    b_a = load_model_bundle("model_a_icu_occupancy")
+    b_b = load_model_bundle("model_b_icu_strain")
+    b_c = load_model_bundle("model_c_elective_wait")
+    b_d = load_model_bundle("model_d_workforce_burnout")
+
+    q_live = q_ds.live_inference.copy()
+    a_live = a_ds.live_inference.copy()
+
+    pred_icu = np.clip(b_a["pipeline"].predict(q_live[b_a["feature_cols"]]), 0.0, 100.0)
+    int_a = b_a["prediction_interval_90"]
+
+    prob_strain = np.clip(b_b["pipeline"].predict_proba(q_live[b_b["feature_cols"]])[:, 1], 0.0, 1.0)
+    t_b = float(b_b["decision_threshold"])
+
+    pred_wait = np.clip(b_c["pipeline"].predict(q_live[b_c["feature_cols"]]), 0.0, None)
+    int_c = b_c["prediction_interval_90"]
+
+    pred_burn = np.clip(b_d["pipeline"].predict(a_live[b_d["feature_cols"]]), 0.0, 100.0)
+    int_d = b_d["prediction_interval_90"]
+
+    out = q_live[
+        [
+            "system_id",
+            "system_code",
+            "system_name",
+            "iso3",
+            "country_name",
+            "income_group",
+            "healthcare_model",
+            "area_type",
+            "year_quarter",
+            "icu_occupancy_pct",
+            "elective_wait_weeks",
+            "strain_score_train_bounded",
+        ]
+    ].copy()
+    out = out.rename(
+        columns={
+            "year_quarter": "feature_quarter",
+            "icu_occupancy_pct": "current_icu_occupancy_pct",
+            "elective_wait_weeks": "current_elective_wait_weeks",
+        }
+    )
+    out["forecast_quarter"] = "2025 Q1"
+    out["pred_icu_occupancy_pct"] = np.round(pred_icu, 3)
+    out["pred_icu_ci90_low"] = np.round(np.clip(pred_icu + int_a["residual_q_low"], 0.0, 100.0), 3)
+    out["pred_icu_ci90_high"] = np.round(np.clip(pred_icu + int_a["residual_q_high"], 0.0, 100.0), 3)
+
+    out["pred_icu_high_strain_prob"] = np.round(prob_strain, 4)
+    out["pred_icu_high_strain_flag"] = (prob_strain >= t_b).astype(int)
+    out["strain_risk_tier"] = [_risk_tier(float(p), t_b) for p in prob_strain]
+
+    out["pred_elective_wait_weeks"] = np.round(pred_wait, 3)
+    out["pred_wait_ci90_low"] = np.round(np.clip(pred_wait + int_c["residual_q_low"], 0.0, None), 3)
+    out["pred_wait_ci90_high"] = np.round(np.clip(pred_wait + int_c["residual_q_high"], 0.0, None), 3)
+
+    burn_df = pd.DataFrame(
+        {
+            "system_id": a_live["system_id"].to_numpy(),
+            "current_burnout_index_2024": np.round(a_live["burnout_index"].to_numpy(dtype=float), 3),
+            "pred_burnout_index_2025": np.round(pred_burn, 3),
+            "pred_burnout_ci90_low": np.round(np.clip(pred_burn + int_d["residual_q_low"], 0.0, 100.0), 3),
+            "pred_burnout_ci90_high": np.round(np.clip(pred_burn + int_d["residual_q_high"], 0.0, 100.0), 3),
+        }
+    )
+    out = out.merge(burn_df, on="system_id", how="left").sort_values("system_id").reset_index(drop=True)
+
+    if save_csv:
+        settings.outputs_tables_dir.mkdir(parents=True, exist_ok=True)
+        out.to_csv(settings.outputs_tables_dir / "ml_forecasts_2025q1.csv", index=False)
+
+    return out
+
+
+def predict_next_quarter_system(system_identifier: int | str, include_shap: bool = True) -> dict[str, Any]:
+    """Return structured multi-model forecast and local SHAP drivers for a single health system."""
+    registry = load_ml_registry()
+    q_ds = build_quarterly_ml_dataset()
+    a_ds = build_annual_workforce_ml_dataset()
+
+    q_live = q_ds.live_inference
+    a_live = a_ds.live_inference
+
+    if isinstance(system_identifier, int) or str(system_identifier).isdigit():
+        sid = int(system_identifier)
+        q_row = q_live.loc[q_live["system_id"] == sid]
+        a_row = a_live.loc[a_live["system_id"] == sid]
+    else:
+        key = str(system_identifier).strip().upper()
+        q_row = q_live.loc[q_live["system_code"].str.upper() == key]
+        if q_row.empty:
+            q_row = q_live.loc[q_live["system_name"].str.upper() == key]
+        if q_row.empty:
+            raise KeyError(f"Health system '{system_identifier}' not found.")
+        sid = int(q_row["system_id"].iloc[0])
+        a_row = a_live.loc[a_live["system_id"] == sid]
+
+    if q_row.empty:
+        raise KeyError(f"Health system '{system_identifier}' not found.")
+
+    b_a = load_model_bundle("model_a_icu_occupancy")
+    b_b = load_model_bundle("model_b_icu_strain")
+    b_c = load_model_bundle("model_c_elective_wait")
+    b_d = load_model_bundle("model_d_workforce_burnout")
+
+    pred_icu = float(np.clip(b_a["pipeline"].predict(q_row[b_a["feature_cols"]])[0], 0.0, 100.0))
+    int_a = b_a["prediction_interval_90"]
+
+    prob_strain = float(np.clip(b_b["pipeline"].predict_proba(q_row[b_b["feature_cols"]])[0, 1], 0.0, 1.0))
+    t_b = float(b_b["decision_threshold"])
+
+    pred_wait = float(np.clip(b_c["pipeline"].predict(q_row[b_c["feature_cols"]])[0], 0.0, None))
+    int_c = b_c["prediction_interval_90"]
+
+    pred_burn = float(np.clip(b_d["pipeline"].predict(a_row[b_d["feature_cols"]])[0], 0.0, 100.0))
+    int_d = b_d["prediction_interval_90"]
+
+    payload: dict[str, Any] = {
+        "system_id": sid,
+        "system_code": str(q_row["system_code"].iloc[0]),
+        "system_name": str(q_row["system_name"].iloc[0]),
+        "country_name": str(q_row["country_name"].iloc[0]),
+        "income_group": str(q_row["income_group"].iloc[0]),
+        "area_type": str(q_row["area_type"].iloc[0]),
+        "feature_quarter": str(q_row["year_quarter"].iloc[0]),
+        "forecast_horizon_quarterly": "2025 Q1",
+        "forecast_horizon_annual": "2025",
+        "model_a_icu_occupancy": {
+            "selected_model": b_a["selected_model_name"],
+            "current_value_pct": round(float(q_row["icu_occupancy_pct"].iloc[0]), 3),
+            "predicted_next_quarter_pct": round(pred_icu, 3),
+            "ci_90_pct": [
+                round(float(np.clip(pred_icu + int_a["residual_q_low"], 0.0, 100.0)), 3),
+                round(float(np.clip(pred_icu + int_a["residual_q_high"], 0.0, 100.0)), 3),
+            ],
+            "deployment_status": registry["models"]["model_a_icu_occupancy"]["verdict"]["deployment_status"],
+        },
+        "model_b_icu_strain": {
+            "selected_model": b_b["selected_model_name"],
+            "strain_threshold_icu_pct": b_b["strain_threshold_icu_pct"],
+            "decision_threshold": t_b,
+            "high_strain_probability": round(prob_strain, 4),
+            "predicted_high_strain": bool(prob_strain >= t_b),
+            "risk_tier": _risk_tier(prob_strain, t_b),
+            "deployment_status": registry["models"]["model_b_icu_strain"]["verdict"]["deployment_status"],
+        },
+        "model_c_elective_wait": {
+            "selected_model": b_c["selected_model_name"],
+            "current_value_weeks": round(float(q_row["elective_wait_weeks"].iloc[0]), 3),
+            "predicted_next_quarter_weeks": round(pred_wait, 3),
+            "ci_90_weeks": [
+                round(float(np.clip(pred_wait + int_c["residual_q_low"], 0.0, None)), 3),
+                round(float(np.clip(pred_wait + int_c["residual_q_high"], 0.0, None)), 3),
+            ],
+            "deployment_status": registry["models"]["model_c_elective_wait"]["verdict"]["deployment_status"],
+        },
+        "model_d_workforce_burnout": {
+            "selected_model": b_d["selected_model_name"],
+            "current_2024_burnout_index": round(float(a_row["burnout_index"].iloc[0]), 3),
+            "predicted_2025_burnout_index": round(pred_burn, 3),
+            "ci_90_index": [
+                round(float(np.clip(pred_burn + int_d["residual_q_low"], 0.0, 100.0)), 3),
+                round(float(np.clip(pred_burn + int_d["residual_q_high"], 0.0, 100.0)), 3),
+            ],
+            "deployment_status": registry["models"]["model_d_workforce_burnout"]["verdict"]["deployment_status"],
+        },
+        "synthetic_data_disclosure": SYNTHETIC_DATA_DISCLOSURE,
+    }
+
+    if include_shap:
+        payload["local_shap_drivers"] = {
+            "model_a_icu_occupancy": explain_single_row(
+                b_a["pipeline"], q_row, b_a["feature_cols"], b_a["background_sample"], top_k=5
+            ),
+            "model_b_icu_strain": explain_single_row(
+                b_b["pipeline"], q_row, b_b["feature_cols"], b_b["background_sample"], top_k=5
+            ),
+            "model_c_elective_wait": explain_single_row(
+                b_c["pipeline"], q_row, b_c["feature_cols"], b_c["background_sample"], top_k=5
+            ),
+        }
+
+    return payload
+
+
+if __name__ == "__main__":
+    df_all = predict_all_systems_next_quarter(save_csv=True)
+    print(f"Generated 2025 Q1 forecasts for {len(df_all)} health systems.")
+    sample = predict_next_quarter_system("GBR-R01", include_shap=True)
+    print(json.dumps(sample, indent=2))
+
+=== FILE: tests/test_stage4_ml.py ===
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.config import get_settings
+from src.ml.features import (
+    FORBIDDEN_LEAKAGE_EXACT,
+    FORBIDDEN_LEAKAGE_SUBSTRINGS,
+    assert_no_leakage_features,
+    build_annual_workforce_ml_dataset,
+    build_quarterly_ml_dataset,
+)
+from src.ml.predict import (
+    MODEL_KEYS,
+    load_ml_registry,
+    predict_all_systems_next_quarter,
+    predict_next_quarter_system,
+)
+
+
+def test_chronological_splits_have_zero_temporal_overlap() -> None:
+    q = build_quarterly_ml_dataset()
+    assert int(q.train["date_id"].max()) < int(q.val["date_id"].min())
+    assert int(q.val["date_id"].max()) < int(q.test["date_id"].min())
+    assert int(q.train["target_date_id"].max()) < int(q.val["target_date_id"].min())
+    assert int(q.val["target_date_id"].max()) < int(q.test["target_date_id"].min())
+    assert len(q.live_inference) == 212
+    assert q.live_inference["year_quarter"].nunique() == 1
+
+    a = build_annual_workforce_ml_dataset()
+    assert int(a.train["target_year"].max()) < int(a.val["target_year"].min())
+    assert int(a.val["target_year"].max()) < int(a.test["target_year"].min())
+    assert len(a.live_inference) == 212
+
+
+def test_zero_leakage_columns_in_feature_lists() -> None:
+    q = build_quarterly_ml_dataset()
+    assert_no_leakage_features(q.feature_cols, allow_exact_workforce=False)
+    for col in q.feature_cols:
+        assert col not in FORBIDDEN_LEAKAGE_EXACT
+        for sub in FORBIDDEN_LEAKAGE_SUBSTRINGS:
+            assert sub not in col
+
+    with pytest.raises(ValueError):
+        assert_no_leakage_features(["burnout_index_ffill_bfill"])
+    with pytest.raises(ValueError):
+        assert_no_leakage_features(["strain_score"])
+
+
+def test_strain_bounds_fit_strictly_on_training_slice() -> None:
+    q = build_quarterly_ml_dataset()
+    assert q.strain_bounds is not None
+    lo, hi = q.strain_bounds["icu_occupancy_pct"]
+    assert np.isclose(lo, float(q.train["icu_occupancy_pct"].min()))
+    assert np.isclose(hi, float(q.train["icu_occupancy_pct"].max()))
+
+
+def test_saved_model_artefacts_and_registry_exist() -> None:
+    settings = get_settings()
+    reg_path = settings.models_dir / "ml_registry.json"
+    assert reg_path.exists(), "Run `python -m src.ml.train` before running Stage 4 tests."
+
+    registry = load_ml_registry()
+    assert "synthetic_data_disclosure" in registry
+    for mkey in MODEL_KEYS:
+        assert mkey in registry["models"]
+        info = registry["models"][mkey]
+        assert (settings.project_root / info["artifact_path"]).exists()
+        assert "persistence_test_metrics" in info
+        assert "verdict" in info
+        assert len(info["top_5_shap_features"]) == 5
+
+        shap_csv = settings.outputs_tables_dir / f"ml_shap_importance_{mkey}.csv"
+        assert shap_csv.exists()
+        sdf = pd.read_csv(shap_csv)
+        assert not sdf.empty
+        assert np.isfinite(sdf["mean_abs_shap"]).all()
+
+    for fig_rel in registry["figures"].values():
+        assert (settings.project_root / fig_rel).exists()
+
+
+def test_inference_api_deterministic_and_complete() -> None:
+    df_all = predict_all_systems_next_quarter(save_csv=False)
+    assert len(df_all) == 212
+    assert df_all["pred_icu_occupancy_pct"].between(0.0, 100.0).all()
+    assert df_all["pred_icu_high_strain_prob"].between(0.0, 1.0).all()
+    assert (df_all["pred_elective_wait_weeks"] >= 0.0).all()
+    assert df_all["pred_burnout_index_2025"].between(0.0, 100.0).all()
+
+    p1 = predict_next_quarter_system("GBR-R01", include_shap=True)
+    p2 = predict_next_quarter_system("GBR-R01", include_shap=True)
+    assert p1["model_a_icu_occupancy"]["predicted_next_quarter_pct"] == p2["model_a_icu_occupancy"]["predicted_next_quarter_pct"]
+    assert p1["model_b_icu_strain"]["high_strain_probability"] == p2["model_b_icu_strain"]["high_strain_probability"]
+    assert len(p1["local_shap_drivers"]["model_a_icu_occupancy"]) == 5
+    assert "synthetic" in p1["synthetic_data_disclosure"].lower()
+

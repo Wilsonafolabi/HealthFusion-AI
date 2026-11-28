@@ -1,0 +1,6 @@
+healthcare_model,countries_count,systems_count,health_spend_per_capita_usd,throughput_index,elective_wait_weeks,avg_length_of_stay_days,strain_score,avoidable_bed_days,avoidable_co2_tonnes
+Private Insurance Led,1,12,12869.208,78.798,7.765,5.54,33.243,7394940.577,924367.572
+Beveridge,12,88,5370.776,69.784,11.584,6.546,38.414,72048457.888,9006057.236
+Bismarck,8,56,6270.397,65.244,12.201,8.547,37.821,322538518.287,40317314.786
+National Health Insurance,6,36,3843.035,60.06,11.452,9.124,39.066,838616566.451,104827070.806
+Out-of-Pocket Led,5,20,72.012,58.5,13.5,4.996,36.071,125397015.255,15674626.907

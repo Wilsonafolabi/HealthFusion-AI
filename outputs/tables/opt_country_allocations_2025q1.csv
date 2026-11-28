@@ -1,0 +1,257 @@
+unit_id,unit_code,unit_name,group_label,population_thousands,vulnerability_index,predicted_strain_prob,strategy,alloc_capacity,alloc_workforce,alloc_flow,alloc_total,hri_baseline,hri_post_allocation,hri_gain
+AUS,AUS,Australia,Western Pacific Region,26700.0,0.4644,0.0359625,baseline,0.0,0.0,0.0,0.0,49.1097,49.1097,0.0
+AUT,AUT,Austria,European Region,9100.0,0.5195,0.0559,baseline,0.0,0.0,0.0,0.0,59.9295,59.9295,0.0
+BRA,BRA,Brazil,Region of the Americas,211100.0,0.3873,0.10364999999999999,baseline,0.0,0.0,0.0,0.0,40.4647,40.4647,0.0
+CAN,CAN,Canada,Region of the Americas,40000.0,0.4956,0.0407,baseline,0.0,0.0,0.0,0.0,50.2858,50.2858,0.0
+CHE,CHE,Switzerland,European Region,8900.0,0.3913,0.019262500000000002,baseline,0.0,0.0,0.0,0.0,61.4238,61.4238,0.0
+CHN,CHN,China,Western Pacific Region,1410700.0,0.532,0.018275,baseline,0.0,0.0,0.0,0.0,45.8167,45.8167,0.0
+DEU,DEU,Germany,European Region,83300.0,0.6841,0.1262625,baseline,0.0,0.0,0.0,0.0,59.5633,59.5633,0.0
+DNK,DNK,Denmark,European Region,5900.0,0.391,0.1268375,baseline,0.0,0.0,0.0,0.0,48.8724,48.8724,0.0
+EGY,EGY,Egypt,Eastern Mediterranean Region,114500.0,0.3823,0.00075,baseline,0.0,0.0,0.0,0.0,48.3059,48.3059,0.0
+ESP,ESP,Spain,European Region,48400.0,0.6429,0.2920875,baseline,0.0,0.0,0.0,0.0,42.8497,42.8497,0.0
+ETH,ETH,Ethiopia,African Region,128700.0,0.1194,0.012150000000000001,baseline,0.0,0.0,0.0,0.0,42.5881,42.5881,0.0
+FIN,FIN,Finland,European Region,5600.0,0.6079,0.11345,baseline,0.0,0.0,0.0,0.0,53.4584,53.4584,0.0
+FRA,FRA,France,European Region,68400.0,0.416,0.0593125,baseline,0.0,0.0,0.0,0.0,53.4945,53.4945,0.0
+GBR,GBR,United Kingdom,European Region,68499.0,0.6132,0.17889166666666667,baseline,0.0,0.0,0.0,0.0,37.1227,37.1227,0.0
+IND,IND,India,South-East Asia Region,1438100.0,0.3618,0.019725,baseline,0.0,0.0,0.0,0.0,42.7697,42.7697,0.0
+IRL,IRL,Ireland,European Region,5300.0,0.3672,0.0099375,baseline,0.0,0.0,0.0,0.0,58.3324,58.3324,0.0
+ITA,ITA,Italy,European Region,59000.0,0.5953,0.16175,baseline,0.0,0.0,0.0,0.0,48.1068,48.1068,0.0
+JPN,JPN,Japan,Western Pacific Region,124500.0,0.5711,0.015825,baseline,0.0,0.0,0.0,0.0,64.7966,64.7966,0.0
+KEN,KEN,Kenya,African Region,55300.0,0.2089,0.0477,baseline,0.0,0.0,0.0,0.0,40.1139,40.1139,0.0
+KOR,KOR,South Korea,Western Pacific Region,51700.0,0.5105,0.08902499999999999,baseline,0.0,0.0,0.0,0.0,56.3138,56.3138,0.0
+MEX,MEX,Mexico,Region of the Americas,129700.0,0.4792,0.027125,baseline,0.0,0.0,0.0,0.0,45.2776,45.2776,0.0
+MWI,MWI,Malawi,African Region,21100.0,0.2046,0.003425,baseline,0.0,0.0,0.0,0.0,41.7209,41.7209,0.0
+NGA,NGA,Nigeria,African Region,227900.0,0.1285,0.024675,baseline,0.0,0.0,0.0,0.0,42.696,42.696,0.0
+NLD,NLD,Netherlands,European Region,17900.0,0.3911,0.021275,baseline,0.0,0.0,0.0,0.0,57.9487,57.9487,0.0
+NOR,NOR,Norway,European Region,5500.0,0.4221,0.0231625,baseline,0.0,0.0,0.0,0.0,62.999,62.999,0.0
+NZL,NZL,New Zealand,Western Pacific Region,5200.0,0.3971,0.0362,baseline,0.0,0.0,0.0,0.0,51.8198,51.8198,0.0
+RWA,RWA,Rwanda,African Region,14000.0,0.0753,0.0017000000000000001,baseline,0.0,0.0,0.0,0.0,45.0879,45.0879,0.0
+SWE,SWE,Sweden,European Region,10500.0,0.5104,0.0561125,baseline,0.0,0.0,0.0,0.0,48.466,48.466,0.0
+TUR,TUR,Türkiye,European Region,85300.0,0.5032,0.0611,baseline,0.0,0.0,0.0,0.0,46.1955,46.1955,0.0
+UGA,UGA,Uganda,African Region,48700.0,0.0679,0.005225,baseline,0.0,0.0,0.0,0.0,38.6206,38.6206,0.0
+USA,USA,United States,Region of the Americas,336801.0,0.5161,0.016416666666666666,baseline,0.0,0.0,0.0,0.0,55.6423,55.6423,0.0
+ZAF,ZAF,South Africa,African Region,63200.0,0.4508,0.04385,baseline,0.0,0.0,0.0,0.0,43.6941,43.6941,0.0
+AUS,AUS,Australia,Western Pacific Region,26700.0,0.4644,0.0359625,equal_allocation,3.3333,3.3333,3.3333,10.0,49.1097,56.592,7.4823
+AUT,AUT,Austria,European Region,9100.0,0.5195,0.0559,equal_allocation,3.3333,3.3333,3.3333,10.0,59.9295,65.1684,5.2389
+BRA,BRA,Brazil,Region of the Americas,211100.0,0.3873,0.10364999999999999,equal_allocation,3.3333,3.3333,3.3333,10.0,40.4647,48.7608,8.2961
+CAN,CAN,Canada,Region of the Americas,40000.0,0.4956,0.0407,equal_allocation,3.3333,3.3333,3.3333,10.0,50.2858,57.3115,7.0256
+CHE,CHE,Switzerland,European Region,8900.0,0.3913,0.019262500000000002,equal_allocation,3.3333,3.3333,3.3333,10.0,61.4238,66.6349,5.2111
+CHN,CHN,China,Western Pacific Region,1410700.0,0.532,0.018275,equal_allocation,3.3333,3.3333,3.3333,10.0,45.8167,53.0112,7.1945
+DEU,DEU,Germany,European Region,83300.0,0.6841,0.1262625,equal_allocation,3.3333,3.3333,3.3333,10.0,59.5633,65.3504,5.7871
+DNK,DNK,Denmark,European Region,5900.0,0.391,0.1268375,equal_allocation,3.3333,3.3333,3.3333,10.0,48.8724,56.6994,7.827
+EGY,EGY,Egypt,Eastern Mediterranean Region,114500.0,0.3823,0.00075,equal_allocation,3.3333,3.3333,3.3333,10.0,48.3059,55.2008,6.8949
+ESP,ESP,Spain,European Region,48400.0,0.6429,0.2920875,equal_allocation,3.3333,3.3333,3.3333,10.0,42.8497,52.3786,9.5288
+ETH,ETH,Ethiopia,African Region,128700.0,0.1194,0.012150000000000001,equal_allocation,3.3333,3.3333,3.3333,10.0,42.5881,48.9619,6.3738
+FIN,FIN,Finland,European Region,5600.0,0.6079,0.11345,equal_allocation,3.3333,3.3333,3.3333,10.0,53.4584,61.1425,7.6841
+FRA,FRA,France,European Region,68400.0,0.416,0.0593125,equal_allocation,3.3333,3.3333,3.3333,10.0,53.4945,59.5246,6.0301
+GBR,GBR,United Kingdom,European Region,68499.0,0.6132,0.17889166666666667,equal_allocation,3.3333,3.3333,3.3333,10.0,37.1227,46.9276,9.805
+IND,IND,India,South-East Asia Region,1438100.0,0.3618,0.019725,equal_allocation,3.3333,3.3333,3.3333,10.0,42.7697,50.0751,7.3054
+IRL,IRL,Ireland,European Region,5300.0,0.3672,0.0099375,equal_allocation,3.3333,3.3333,3.3333,10.0,58.3324,63.6945,5.3621
+ITA,ITA,Italy,European Region,59000.0,0.5953,0.16175,equal_allocation,3.3333,3.3333,3.3333,10.0,48.1068,55.828,7.7213
+JPN,JPN,Japan,Western Pacific Region,124500.0,0.5711,0.015825,equal_allocation,3.3333,3.3333,3.3333,10.0,64.7966,69.4515,4.6549
+KEN,KEN,Kenya,African Region,55300.0,0.2089,0.0477,equal_allocation,3.3333,3.3333,3.3333,10.0,40.1139,47.2546,7.1406
+KOR,KOR,South Korea,Western Pacific Region,51700.0,0.5105,0.08902499999999999,equal_allocation,3.3333,3.3333,3.3333,10.0,56.3138,61.8202,5.5064
+MEX,MEX,Mexico,Region of the Americas,129700.0,0.4792,0.027125,equal_allocation,3.3333,3.3333,3.3333,10.0,45.2776,52.8606,7.583
+MWI,MWI,Malawi,African Region,21100.0,0.2046,0.003425,equal_allocation,3.3333,3.3333,3.3333,10.0,41.7209,48.8831,7.1622
+NGA,NGA,Nigeria,African Region,227900.0,0.1285,0.024675,equal_allocation,3.3333,3.3333,3.3333,10.0,42.696,49.058,6.3619
+NLD,NLD,Netherlands,European Region,17900.0,0.3911,0.021275,equal_allocation,3.3333,3.3333,3.3333,10.0,57.9487,63.3908,5.4421
+NOR,NOR,Norway,European Region,5500.0,0.4221,0.0231625,equal_allocation,3.3333,3.3333,3.3333,10.0,62.999,68.2788,5.2798
+NZL,NZL,New Zealand,Western Pacific Region,5200.0,0.3971,0.0362,equal_allocation,3.3333,3.3333,3.3333,10.0,51.8198,58.653,6.8332
+RWA,RWA,Rwanda,African Region,14000.0,0.0753,0.0017000000000000001,equal_allocation,3.3333,3.3333,3.3333,10.0,45.0879,51.3394,6.2516
+SWE,SWE,Sweden,European Region,10500.0,0.5104,0.0561125,equal_allocation,3.3333,3.3333,3.3333,10.0,48.466,56.1934,7.7274
+TUR,TUR,Türkiye,European Region,85300.0,0.5032,0.0611,equal_allocation,3.3333,3.3333,3.3333,10.0,46.1955,53.7711,7.5756
+UGA,UGA,Uganda,African Region,48700.0,0.0679,0.005225,equal_allocation,3.3333,3.3333,3.3333,10.0,38.6206,45.5446,6.9239
+USA,USA,United States,Region of the Americas,336801.0,0.5161,0.016416666666666666,equal_allocation,3.3333,3.3333,3.3333,10.0,55.6423,61.774,6.1318
+ZAF,ZAF,South Africa,African Region,63200.0,0.4508,0.04385,equal_allocation,3.3333,3.3333,3.3333,10.0,43.6941,51.3518,7.6578
+AUS,AUS,Australia,Western Pacific Region,26700.0,0.4644,0.0359625,population_proportional,2.2088,1.0507,1.004,4.2635,49.1097,53.7326,4.6228
+AUT,AUT,Austria,European Region,9100.0,0.5195,0.0559,population_proportional,1.0714,0.6685,0.7019,2.4419,59.9295,61.4959,1.5664
+BRA,BRA,Brazil,Region of the Americas,211100.0,0.3873,0.10364999999999999,population_proportional,10.8685,7.0003,5.4808,23.3496,40.4647,58.0463,17.5816
+CAN,CAN,Canada,Region of the Americas,40000.0,0.4956,0.0407,population_proportional,2.7426,1.8612,1.0364,5.6401,50.2858,55.5001,5.2143
+CHE,CHE,Switzerland,European Region,8900.0,0.3913,0.019262500000000002,population_proportional,1.3167,0.4526,0.6519,2.4212,61.4238,63.3576,1.9339
+CHN,CHN,China,Western Pacific Region,1410700.0,0.532,0.018275,population_proportional,10.3344,13.1235,8.542,32.0,45.8167,64.0113,18.1946
+DEU,DEU,Germany,European Region,83300.0,0.6841,0.1262625,population_proportional,4.7213,2.7313,2.6692,10.1219,59.5633,66.1435,6.5802
+DNK,DNK,Denmark,European Region,5900.0,0.391,0.1268375,population_proportional,1.1997,0.5053,0.4057,2.1107,48.8724,51.7463,2.8739
+EGY,EGY,Egypt,Eastern Mediterranean Region,114500.0,0.3823,0.00075,population_proportional,4.1254,6.2964,2.9294,13.3512,48.3059,58.3845,10.0786
+ESP,ESP,Spain,European Region,48400.0,0.6429,0.2920875,population_proportional,3.3797,1.7194,1.4105,6.5096,42.8497,51.4681,8.6184
+ETH,ETH,Ethiopia,African Region,128700.0,0.1194,0.012150000000000001,population_proportional,5.5426,5.8677,3.4106,14.8209,42.5881,52.1408,9.5527
+FIN,FIN,Finland,European Region,5600.0,0.6079,0.11345,population_proportional,1.2321,0.4769,0.3706,2.0796,53.4584,56.3235,2.865
+FRA,FRA,France,European Region,68400.0,0.416,0.0593125,population_proportional,3.9195,2.5165,2.1436,8.5797,53.4945,59.4628,5.9683
+GBR,GBR,United Kingdom,European Region,68499.0,0.6132,0.17889166666666667,population_proportional,4.0021,3.0361,1.5516,8.5899,37.1227,47.46,10.3373
+IND,IND,India,South-East Asia Region,1438100.0,0.3618,0.019725,population_proportional,11.4735,13.5304,6.9961,32.0,42.7697,61.5863,18.8166
+IRL,IRL,Ireland,European Region,5300.0,0.3672,0.0099375,population_proportional,1.0024,0.5935,0.4527,2.0486,58.3324,59.8501,1.5177
+ITA,ITA,Italy,European Region,59000.0,0.5953,0.16175,population_proportional,3.687,2.0869,1.8329,7.6067,48.1068,55.4288,7.322
+JPN,JPN,Japan,Western Pacific Region,124500.0,0.5711,0.015825,population_proportional,2.6401,5.324,6.4221,14.3862,64.7966,71.7202,6.9237
+KEN,KEN,Kenya,African Region,55300.0,0.2089,0.0477,population_proportional,2.9738,2.7318,1.5182,7.2238,40.1139,46.1353,6.0213
+KOR,KOR,South Korea,Western Pacific Region,51700.0,0.5105,0.08902499999999999,population_proportional,2.0545,1.9999,2.7968,6.8511,56.3138,60.3492,4.0355
+MEX,MEX,Mexico,Region of the Americas,129700.0,0.4792,0.027125,population_proportional,6.7557,5.5261,2.6427,14.9244,45.2776,57.3973,12.1197
+MWI,MWI,Malawi,African Region,21100.0,0.2046,0.003425,population_proportional,1.2105,1.646,0.8274,3.6839,41.7209,45.1364,3.4155
+NGA,NGA,Nigeria,African Region,227900.0,0.1285,0.024675,population_proportional,9.6886,9.5479,5.852,25.0885,42.696,56.6743,13.9783
+NLD,NLD,Netherlands,European Region,17900.0,0.3911,0.021275,population_proportional,1.6173,0.9782,0.7572,3.3527,57.9487,60.3673,2.4186
+NOR,NOR,Norway,European Region,5500.0,0.4221,0.0231625,population_proportional,1.2392,0.3542,0.4759,2.0693,62.999,64.8906,1.8916
+NZL,NZL,New Zealand,Western Pacific Region,5200.0,0.3971,0.0362,population_proportional,1.0818,0.6093,0.3471,2.0382,51.8198,54.0087,2.1889
+RWA,RWA,Rwanda,African Region,14000.0,0.0753,0.0017000000000000001,population_proportional,0.9097,1.3316,0.7078,2.9491,45.0879,47.4981,2.4102
+SWE,SWE,Sweden,European Region,10500.0,0.5104,0.0561125,population_proportional,1.3358,0.7194,0.5316,2.5868,48.466,51.5064,3.0403
+TUR,TUR,Türkiye,European Region,85300.0,0.5032,0.0611,population_proportional,4.6624,4.1912,1.4752,10.3289,46.1955,55.529,9.3335
+UGA,UGA,Uganda,African Region,48700.0,0.0679,0.005225,population_proportional,2.2858,2.7827,1.4721,6.5406,38.6206,43.9985,5.3778
+USA,USA,United States,Region of the Americas,336801.0,0.5161,0.016416666666666666,population_proportional,15.3899,10.629,5.9811,32.0,55.6423,71.8914,16.2491
+ZAF,ZAF,South Africa,African Region,63200.0,0.4508,0.04385,population_proportional,3.4992,3.1586,1.3836,8.0414,43.6941,51.1052,7.4111
+AUS,AUS,Australia,Western Pacific Region,26700.0,0.4644,0.0359625,vulnerability_based,5.8097,2.7635,2.6408,11.214,49.1097,59.2763,10.1666
+AUT,AUT,Austria,European Region,9100.0,0.5195,0.0559,vulnerability_based,4.4125,2.7531,2.8907,10.0562,59.9295,65.6308,5.7012
+BRA,BRA,Brazil,Region of the Americas,211100.0,0.3873,0.10364999999999999,vulnerability_based,5.1097,3.2911,2.5767,10.9775,40.4647,50.866,10.4013
+CAN,CAN,Canada,Region of the Americas,40000.0,0.4956,0.0407,vulnerability_based,5.6537,3.8368,2.1365,11.6271,50.2858,59.7721,9.4863
+CHE,CHE,Switzerland,European Region,8900.0,0.3913,0.019262500000000002,vulnerability_based,4.1899,1.4402,2.0743,7.7044,61.4238,66.8228,5.3991
+CHN,CHN,China,Western Pacific Region,1410700.0,0.532,0.018275,vulnerability_based,4.3108,5.4742,3.5631,13.3481,45.8167,55.5502,9.7335
+DEU,DEU,Germany,European Region,83300.0,0.6841,0.1262625,vulnerability_based,6.0033,3.473,3.394,12.8702,59.5633,67.5488,7.9855
+DNK,DNK,Denmark,European Region,5900.0,0.391,0.1268375,vulnerability_based,5.5229,2.3262,1.8677,9.7168,48.8724,59.2264,10.354
+EGY,EGY,Egypt,Eastern Mediterranean Region,114500.0,0.3823,0.00075,vulnerability_based,2.9734,4.5382,2.1114,9.623,48.3059,56.1064,7.8005
+ESP,ESP,Spain,European Region,48400.0,0.6429,0.2920875,vulnerability_based,8.6195,4.3852,3.5973,16.602,42.8497,59.7622,16.9125
+ETH,ETH,Ethiopia,African Region,128700.0,0.1194,0.012150000000000001,vulnerability_based,1.6147,1.7094,0.9936,4.3176,42.5881,45.8526,3.2645
+FIN,FIN,Finland,European Region,5600.0,0.6079,0.11345,vulnerability_based,7.7786,3.0108,2.3398,13.1291,53.4584,66.2691,12.8106
+FRA,FRA,France,European Region,68400.0,0.416,0.0593125,vulnerability_based,4.318,2.7724,2.3615,9.4519,53.4945,59.9685,6.474
+GBR,GBR,United Kingdom,European Region,68499.0,0.6132,0.17889166666666667,vulnerability_based,8.0825,6.1317,3.1336,17.3478,37.1227,54.5416,17.4189
+IND,IND,India,South-East Asia Region,1438100.0,0.3618,0.019725,vulnerability_based,3.5893,4.2328,2.1886,10.0107,42.7697,50.8977,8.128
+IRL,IRL,Ireland,European Region,5300.0,0.3672,0.0099375,vulnerability_based,3.8112,2.2566,1.7211,7.7889,58.3324,63.4574,5.125
+ITA,ITA,Italy,European Region,59000.0,0.5953,0.16175,vulnerability_based,6.8815,3.895,3.421,14.1975,48.1068,59.9973,11.8906
+JPN,JPN,Japan,Western Pacific Region,124500.0,0.5711,0.015825,vulnerability_based,1.7918,3.6133,4.3586,9.7636,64.7966,69.8394,5.0429
+KEN,KEN,Kenya,African Region,55300.0,0.2089,0.0477,vulnerability_based,2.7343,2.5118,1.3959,6.6421,40.1139,45.7055,5.5916
+KOR,KOR,South Korea,Western Pacific Region,51700.0,0.5105,0.08902499999999999,vulnerability_based,3.1986,3.1137,4.3544,10.6667,56.3138,62.2787,5.9649
+MEX,MEX,Mexico,Region of the Americas,129700.0,0.4792,0.027125,vulnerability_based,5.5579,4.5463,2.1742,12.2784,45.2776,55.7208,10.4432
+MWI,MWI,Malawi,African Region,21100.0,0.2046,0.003425,vulnerability_based,2.1034,2.8601,1.4376,6.4011,41.7209,47.326,5.6051
+NGA,NGA,Nigeria,African Region,227900.0,0.1285,0.024675,vulnerability_based,1.7481,1.7227,1.0559,4.5266,42.696,46.0782,3.3822
+NLD,NLD,Netherlands,European Region,17900.0,0.3911,0.021275,vulnerability_based,3.9845,2.4099,1.8655,8.2599,57.9487,63.3539,5.4052
+NOR,NOR,Norway,European Region,5500.0,0.4221,0.0231625,vulnerability_based,4.7426,1.3556,1.8213,7.9195,62.999,69.1113,6.1123
+NZL,NZL,New Zealand,Western Pacific Region,5200.0,0.3971,0.0362,vulnerability_based,4.9702,2.7991,1.5947,9.364,51.8198,60.1142,8.2945
+RWA,RWA,Rwanda,African Region,14000.0,0.0753,0.0017000000000000001,vulnerability_based,0.9869,1.4447,0.768,3.1996,45.0879,47.6889,2.601
+SWE,SWE,Sweden,European Region,10500.0,0.5104,0.0561125,vulnerability_based,6.3575,3.4239,2.5299,12.3113,48.466,59.7066,11.2405
+TUR,TUR,Türkiye,European Region,85300.0,0.5032,0.0611,vulnerability_based,5.7004,5.1243,1.8036,12.6284,46.1955,57.1439,10.9484
+UGA,UGA,Uganda,African Region,48700.0,0.0679,0.005225,vulnerability_based,1.1229,1.367,0.7232,3.213,38.6206,41.4352,2.8145
+USA,USA,United States,Region of the Americas,336801.0,0.5161,0.016416666666666666,vulnerability_based,5.2469,3.6237,2.0391,10.9097,55.6423,63.4119,7.7697
+ZAF,ZAF,South Africa,African Region,63200.0,0.4508,0.04385,vulnerability_based,5.1926,4.6872,2.0532,11.933,43.6941,53.9607,10.2666
+AUS,AUS,Australia,Western Pacific Region,26700.0,0.4644,0.0359625,utilitarian,1.5,0.0,0.0,1.5,49.1097,51.9803,2.8706
+AUT,AUT,Austria,European Region,9100.0,0.5195,0.0559,utilitarian,1.5,0.0,0.0,1.5,59.9295,61.3788,1.4492
+BRA,BRA,Brazil,Region of the Americas,211100.0,0.3873,0.10364999999999999,utilitarian,18.8708,9.8746,3.2546,32.0,40.4647,62.0351,21.5704
+CAN,CAN,Canada,Region of the Americas,40000.0,0.4956,0.0407,utilitarian,2.007,0.0,0.0,2.007,50.2858,53.3085,3.0227
+CHE,CHE,Switzerland,European Region,8900.0,0.3913,0.019262500000000002,utilitarian,1.5,0.0,0.0,1.5,61.4238,63.3185,1.8948
+CHN,CHN,China,Western Pacific Region,1410700.0,0.532,0.018275,utilitarian,11.008,15.5807,5.4113,32.0,45.8167,64.2652,18.4485
+DEU,DEU,Germany,European Region,83300.0,0.6841,0.1262625,utilitarian,6.4395,0.0,0.0,6.4395,59.5633,65.3911,5.8278
+DNK,DNK,Denmark,European Region,5900.0,0.391,0.1268375,utilitarian,1.5,0.0,0.0,1.5,48.8724,52.1425,3.2701
+EGY,EGY,Egypt,Eastern Mediterranean Region,114500.0,0.3823,0.00075,utilitarian,3.905,12.0853,0.0,15.9903,48.3059,61.1684,12.8625
+ESP,ESP,Spain,European Region,48400.0,0.6429,0.2920875,utilitarian,6.7997,0.0,0.0,6.7997,42.8497,55.0343,12.1845
+ETH,ETH,Ethiopia,African Region,128700.0,0.1194,0.012150000000000001,utilitarian,9.2174,10.4798,0.0,19.6972,42.5881,55.3817,12.7936
+FIN,FIN,Finland,European Region,5600.0,0.6079,0.11345,utilitarian,1.5,0.0,0.0,1.5,53.4584,56.6591,3.2007
+FRA,FRA,France,European Region,68400.0,0.416,0.0593125,utilitarian,4.8601,0.0,0.0,4.8601,53.4945,58.4788,4.9843
+GBR,GBR,United Kingdom,European Region,68499.0,0.6132,0.17889166666666667,utilitarian,9.2646,3.8435,0.0,13.1081,37.1227,53.3147,16.192
+IND,IND,India,South-East Asia Region,1438100.0,0.3618,0.019725,utilitarian,13.2945,16.7343,1.9711,32.0,42.7697,62.1199,19.3503
+IRL,IRL,Ireland,European Region,5300.0,0.3672,0.0099375,utilitarian,1.5,0.0,0.0,1.5,58.3324,60.0652,1.7329
+ITA,ITA,Italy,European Region,59000.0,0.5953,0.16175,utilitarian,6.3459,0.0,0.0,6.3459,48.1068,56.7121,8.6053
+JPN,JPN,Japan,Western Pacific Region,124500.0,0.5711,0.015825,utilitarian,0.0,5.1266,6.2058,11.3325,64.7966,70.9745,6.1779
+KEN,KEN,Kenya,African Region,55300.0,0.2089,0.0477,utilitarian,2.6822,0.866,0.0,3.5481,40.1139,43.9604,3.8464
+KOR,KOR,South Korea,Western Pacific Region,51700.0,0.5105,0.08902499999999999,utilitarian,0.0,0.0,1.5,1.5,56.3138,57.4754,1.1616
+MEX,MEX,Mexico,Region of the Americas,129700.0,0.4792,0.027125,utilitarian,14.0642,10.0764,0.0,24.1406,45.2776,63.2664,17.9888
+MWI,MWI,Malawi,African Region,21100.0,0.2046,0.003425,utilitarian,0.0,1.5,0.0,1.5,41.7209,44.0394,2.3184
+NGA,NGA,Nigeria,African Region,227900.0,0.1285,0.024675,utilitarian,14.8585,14.5323,2.6092,32.0,42.696,59.4672,16.7711
+NLD,NLD,Netherlands,European Region,17900.0,0.3911,0.021275,utilitarian,1.5,0.0,0.0,1.5,57.9487,59.6804,1.7318
+NOR,NOR,Norway,European Region,5500.0,0.4221,0.0231625,utilitarian,1.5,0.0,0.0,1.5,62.999,65.0789,2.0798
+NZL,NZL,New Zealand,Western Pacific Region,5200.0,0.3971,0.0362,utilitarian,1.5,0.0,0.0,1.5,51.8198,54.3616,2.5418
+RWA,RWA,Rwanda,African Region,14000.0,0.0753,0.0017000000000000001,utilitarian,0.0,1.5,0.0,1.5,45.0879,47.1238,2.036
+SWE,SWE,Sweden,European Region,10500.0,0.5104,0.0561125,utilitarian,1.5,0.0,0.0,1.5,48.466,51.397,2.9309
+TUR,TUR,Türkiye,European Region,85300.0,0.5032,0.0611,utilitarian,8.7509,6.6649,0.0,15.4158,46.1955,60.0737,13.8783
+UGA,UGA,Uganda,African Region,48700.0,0.0679,0.005225,utilitarian,0.0,2.4094,0.0,2.4094,38.6206,41.7141,3.0934
+USA,USA,United States,Region of the Americas,336801.0,0.5161,0.016416666666666666,utilitarian,19.1412,12.3609,0.4979,32.0,55.6423,72.3661,16.7238
+ZAF,ZAF,South Africa,African Region,63200.0,0.4508,0.04385,utilitarian,5.2189,3.1867,0.0,8.4056,43.6941,52.478,8.784
+AUS,AUS,Australia,Western Pacific Region,26700.0,0.4644,0.0359625,atkinson_equity,2.182,0.0,0.0,2.182,49.1097,53.0947,3.985
+AUT,AUT,Austria,European Region,9100.0,0.5195,0.0559,atkinson_equity,0.8904,0.3318,0.2779,1.5,59.9295,61.0492,1.1197
+BRA,BRA,Brazil,Region of the Americas,211100.0,0.3873,0.10364999999999999,atkinson_equity,20.0354,8.4786,3.486,32.0,40.4647,61.985,21.5203
+CAN,CAN,Canada,Region of the Americas,40000.0,0.4956,0.0407,atkinson_equity,3.1057,0.0,0.0,3.1057,50.2858,54.6542,4.3683
+CHE,CHE,Switzerland,European Region,8900.0,0.3913,0.019262500000000002,atkinson_equity,1.1209,0.1601,0.219,1.5,61.4238,62.9582,1.5345
+CHN,CHN,China,Western Pacific Region,1410700.0,0.532,0.018275,atkinson_equity,11.0406,15.4325,5.5269,32.0,45.8167,64.2647,18.4479
+DEU,DEU,Germany,European Region,83300.0,0.6841,0.1262625,atkinson_equity,4.6148,0.0,0.0,4.6148,59.5633,64.1288,4.5655
+DNK,DNK,Denmark,European Region,5900.0,0.391,0.1268375,atkinson_equity,1.408,0.0042,0.0878,1.5,48.8724,51.9775,3.1051
+EGY,EGY,Egypt,Eastern Mediterranean Region,114500.0,0.3823,0.00075,atkinson_equity,3.3993,10.3941,0.0,13.7934,48.3059,60.0953,11.7894
+ESP,ESP,Spain,European Region,48400.0,0.6429,0.2920875,atkinson_equity,7.2925,0.0,0.0,7.2925,42.8497,55.5533,12.7036
+ETH,ETH,Ethiopia,African Region,128700.0,0.1194,0.012150000000000001,atkinson_equity,8.556,9.8706,1.0303,19.4569,42.5881,55.156,12.568
+FIN,FIN,Finland,European Region,5600.0,0.6079,0.11345,atkinson_equity,1.3167,0.1332,0.0501,1.5,53.4584,56.3491,2.8906
+FRA,FRA,France,European Region,68400.0,0.416,0.0593125,atkinson_equity,4.556,0.2083,0.0,4.7643,53.4945,58.3486,4.8541
+GBR,GBR,United Kingdom,European Region,68499.0,0.6132,0.17889166666666667,atkinson_equity,10.301,4.5929,0.0,14.894,37.1227,54.6273,17.5047
+IND,IND,India,South-East Asia Region,1438100.0,0.3618,0.019725,atkinson_equity,13.4314,16.6126,1.956,32.0,42.7697,62.1194,19.3498
+IRL,IRL,Ireland,European Region,5300.0,0.3672,0.0099375,atkinson_equity,0.8361,0.3871,0.2767,1.5,58.3324,59.5458,1.2135
+ITA,ITA,Italy,European Region,59000.0,0.5953,0.16175,atkinson_equity,6.2701,0.0044,0.0091,6.2836,48.1068,56.6498,8.543
+JPN,JPN,Japan,Western Pacific Region,124500.0,0.5711,0.015825,atkinson_equity,0.0,2.8561,3.5271,6.3832,64.7966,68.6515,3.8549
+KEN,KEN,Kenya,African Region,55300.0,0.2089,0.0477,atkinson_equity,5.2572,3.7602,0.0,9.0174,40.1139,48.5317,8.4178
+KOR,KOR,South Korea,Western Pacific Region,51700.0,0.5105,0.08902499999999999,atkinson_equity,0.0615,0.0305,1.408,1.5,56.3138,57.4589,1.1451
+MEX,MEX,Mexico,Region of the Americas,129700.0,0.4792,0.027125,atkinson_equity,11.935,7.5951,0.0,19.5302,45.2776,61.2087,15.9311
+MWI,MWI,Malawi,African Region,21100.0,0.2046,0.003425,atkinson_equity,0.0319,1.4681,0.0,1.5,41.7209,44.0153,2.2944
+NGA,NGA,Nigeria,African Region,227900.0,0.1285,0.024675,atkinson_equity,14.4829,14.0573,3.4598,32.0,42.696,59.4526,16.7566
+NLD,NLD,Netherlands,European Region,17900.0,0.3911,0.021275,atkinson_equity,1.4406,0.0382,0.0212,1.5,57.9487,59.6384,1.6898
+NOR,NOR,Norway,European Region,5500.0,0.4221,0.0231625,atkinson_equity,0.9339,0.2755,0.2906,1.5,62.999,64.4364,1.4374
+NZL,NZL,New Zealand,Western Pacific Region,5200.0,0.3971,0.0362,atkinson_equity,1.1082,0.2898,0.102,1.5,51.8198,53.8854,2.0656
+RWA,RWA,Rwanda,African Region,14000.0,0.0753,0.0017000000000000001,atkinson_equity,0.0015,1.4454,0.0531,1.5,45.0879,47.0697,1.9819
+SWE,SWE,Sweden,European Region,10500.0,0.5104,0.0561125,atkinson_equity,1.4026,0.0731,0.0243,1.5,48.466,51.2618,2.7957
+TUR,TUR,Türkiye,European Region,85300.0,0.5032,0.0611,atkinson_equity,7.5807,5.6455,0.0,13.2262,46.1955,58.6607,12.4653
+UGA,UGA,Uganda,African Region,48700.0,0.0679,0.005225,atkinson_equity,2.0877,5.3914,0.0,7.4792,38.6206,45.9678,7.3472
+USA,USA,United States,Region of the Americas,336801.0,0.5161,0.016416666666666666,atkinson_equity,18.8052,10.5896,2.4213,31.816,55.6423,72.2478,16.6056
+ZAF,ZAF,South Africa,African Region,63200.0,0.4508,0.04385,atkinson_equity,5.9469,4.2137,0.0,10.1606,43.6941,53.8761,10.182
+AUS,AUS,Australia,Western Pacific Region,26700.0,0.4644,0.0359625,maximin,5.1926,0.0,0.0,5.1926,49.1097,56.988,7.8783
+AUT,AUT,Austria,European Region,9100.0,0.5195,0.0559,maximin,1.5,0.0,0.0,1.5,59.9295,61.3788,1.4492
+BRA,BRA,Brazil,Region of the Americas,211100.0,0.3873,0.10364999999999999,maximin,13.6079,4.7153,0.0,18.3231,40.4647,56.988,16.5233
+CAN,CAN,Canada,Region of the Americas,40000.0,0.4956,0.0407,maximin,5.4446,0.0,0.0,5.4446,50.2858,56.988,6.7022
+CHE,CHE,Switzerland,European Region,8900.0,0.3913,0.019262500000000002,maximin,1.5,0.0,0.0,1.5,61.4238,63.3185,1.8948
+CHN,CHN,China,Western Pacific Region,1410700.0,0.532,0.018275,maximin,5.9825,10.512,0.5994,17.0939,45.8167,58.3668,12.5501
+DEU,DEU,Germany,European Region,83300.0,0.6841,0.1262625,maximin,1.5,0.0,0.0,1.5,59.5633,61.3182,1.7549
+DNK,DNK,Denmark,European Region,5900.0,0.391,0.1268375,maximin,4.5414,0.0,0.0,4.5414,48.8724,56.988,8.1156
+EGY,EGY,Egypt,Eastern Mediterranean Region,114500.0,0.3823,0.00075,maximin,0.0938,8.1862,0.0,8.28,48.3059,56.988,8.6821
+ESP,ESP,Spain,European Region,48400.0,0.6429,0.2920875,maximin,8.8219,0.0,0.0,8.8219,42.8497,56.988,14.1383
+ETH,ETH,Ethiopia,African Region,128700.0,0.1194,0.012150000000000001,maximin,11.365,12.635,0.0,24.0,42.5881,56.988,14.3999
+FIN,FIN,Finland,European Region,5600.0,0.6079,0.11345,maximin,1.6742,0.0,0.0,1.6742,53.4584,56.988,3.5296
+FRA,FRA,France,European Region,68400.0,0.416,0.0593125,maximin,3.0984,0.0,0.0,3.0984,53.4945,56.988,3.4935
+GBR,GBR,United Kingdom,European Region,68499.0,0.6132,0.17889166666666667,maximin,11.9866,6.5172,0.0,18.5038,37.1227,56.988,19.8653
+IND,IND,India,South-East Asia Region,1438100.0,0.3618,0.019725,maximin,7.9195,11.3147,0.0,19.2342,42.7697,57.4197,14.65
+IRL,IRL,Ireland,European Region,5300.0,0.3672,0.0099375,maximin,1.2652,0.0887,0.1461,1.5,58.3324,59.8801,1.5477
+ITA,ITA,Italy,European Region,59000.0,0.5953,0.16175,maximin,6.6617,0.0,0.0,6.6617,48.1068,56.988,8.8813
+JPN,JPN,Japan,Western Pacific Region,124500.0,0.5711,0.015825,maximin,0.0,0.1823,1.3177,1.5,64.7966,65.8277,1.0311
+KEN,KEN,Kenya,African Region,55300.0,0.2089,0.0477,maximin,13.4583,11.5662,0.0,25.0245,40.1139,56.988,16.8741
+KOR,KOR,South Korea,Western Pacific Region,51700.0,0.5105,0.08902499999999999,maximin,0.0,0.0,1.5,1.5,56.3138,57.4754,1.1616
+MEX,MEX,Mexico,Region of the Americas,129700.0,0.4792,0.027125,maximin,8.0617,4.1303,0.0,12.192,45.2776,56.988,11.7104
+MWI,MWI,Malawi,African Region,21100.0,0.2046,0.003425,maximin,7.1041,13.7156,0.0,20.8196,41.7209,56.988,15.2671
+NGA,NGA,Nigeria,African Region,227900.0,0.1285,0.024675,maximin,12.1356,11.8106,0.0256,23.9718,42.696,56.988,14.292
+NLD,NLD,Netherlands,European Region,17900.0,0.3911,0.021275,maximin,1.5,0.0,0.0,1.5,57.9487,59.6804,1.7318
+NOR,NOR,Norway,European Region,5500.0,0.4221,0.0231625,maximin,1.2588,0.2218,0.0194,1.5,62.999,64.8086,1.8096
+NZL,NZL,New Zealand,Western Pacific Region,5200.0,0.3971,0.0362,maximin,3.4425,0.0,0.0,3.4425,51.8198,56.988,5.1682
+RWA,RWA,Rwanda,African Region,14000.0,0.0753,0.0017000000000000001,maximin,4.4264,12.5744,0.0,17.0008,45.0879,56.988,11.9001
+SWE,SWE,Sweden,European Region,10500.0,0.5104,0.0561125,maximin,5.6709,0.0,0.0,5.6709,48.466,56.988,8.522
+TUR,TUR,Türkiye,European Region,85300.0,0.5032,0.0611,maximin,6.474,4.4029,0.0,10.8769,46.1955,56.988,10.7926
+UGA,UGA,Uganda,African Region,48700.0,0.0679,0.005225,maximin,12.7727,17.3939,1.8334,32.0,38.6206,56.988,18.3674
+USA,USA,United States,Region of the Americas,336801.0,0.5161,0.016416666666666666,maximin,1.5,0.0,0.0,1.5,55.6423,57.554,1.9118
+ZAF,ZAF,South Africa,African Region,63200.0,0.4508,0.04385,maximin,8.3432,6.2881,0.0,14.6314,43.6941,56.988,13.294
+AUS,AUS,Australia,Western Pacific Region,26700.0,0.4644,0.0359625,stochastic_risk_robust,1.9616,0.0,0.0,1.9616,49.1097,52.7459,3.6362
+AUT,AUT,Austria,European Region,9100.0,0.5195,0.0559,stochastic_risk_robust,1.5,0.0,0.0,1.5,59.9295,61.3788,1.4492
+BRA,BRA,Brazil,Region of the Americas,211100.0,0.3873,0.10364999999999999,stochastic_risk_robust,19.2059,9.7719,3.0222,32.0,40.4647,62.0325,21.5679
+CAN,CAN,Canada,Region of the Americas,40000.0,0.4956,0.0407,stochastic_risk_robust,3.0227,0.0,0.0,3.0227,50.2858,54.5588,4.273
+CHE,CHE,Switzerland,European Region,8900.0,0.3913,0.019262500000000002,stochastic_risk_robust,1.5,0.0,0.0,1.5,61.4238,63.3185,1.8948
+CHN,CHN,China,Western Pacific Region,1410700.0,0.532,0.018275,stochastic_risk_robust,11.8331,15.1341,5.0328,32.0,45.8167,64.2492,18.4325
+DEU,DEU,Germany,European Region,83300.0,0.6841,0.1262625,stochastic_risk_robust,7.0489,0.0,0.0,7.0489,59.5633,65.7635,6.2002
+DNK,DNK,Denmark,European Region,5900.0,0.391,0.1268375,stochastic_risk_robust,1.5,0.0,0.0,1.5,48.8724,52.1425,3.2701
+EGY,EGY,Egypt,Eastern Mediterranean Region,114500.0,0.3823,0.00075,stochastic_risk_robust,4.5145,11.2211,0.0,15.7356,48.3059,61.0245,12.7186
+ESP,ESP,Spain,European Region,48400.0,0.6429,0.2920875,stochastic_risk_robust,7.6563,0.0,0.0,7.6563,42.8497,55.9176,13.0679
+ETH,ETH,Ethiopia,African Region,128700.0,0.1194,0.012150000000000001,stochastic_risk_robust,9.1973,9.5998,0.0,18.7971,42.5881,54.9993,12.4112
+FIN,FIN,Finland,European Region,5600.0,0.6079,0.11345,stochastic_risk_robust,1.5,0.0,0.0,1.5,53.4584,56.6591,3.2007
+FRA,FRA,France,European Region,68400.0,0.416,0.0593125,stochastic_risk_robust,5.3425,0.0,0.0,5.3425,53.4945,58.8396,5.3451
+GBR,GBR,United Kingdom,European Region,68499.0,0.6132,0.17889166666666667,stochastic_risk_robust,9.5341,3.3339,0.0,12.868,37.1227,53.1139,15.9913
+IND,IND,India,South-East Asia Region,1438100.0,0.3618,0.019725,stochastic_risk_robust,13.8846,16.316,1.7994,32.0,42.7697,62.112,19.3423
+IRL,IRL,Ireland,European Region,5300.0,0.3672,0.0099375,stochastic_risk_robust,1.5,0.0,0.0,1.5,58.3324,60.0652,1.7329
+ITA,ITA,Italy,European Region,59000.0,0.5953,0.16175,stochastic_risk_robust,6.8689,0.0,0.0,6.8689,48.1068,57.1639,9.0571
+JPN,JPN,Japan,Western Pacific Region,124500.0,0.5711,0.015825,stochastic_risk_robust,0.0,4.7753,5.3241,10.0994,64.7966,70.4377,5.6411
+KEN,KEN,Kenya,African Region,55300.0,0.2089,0.0477,stochastic_risk_robust,3.1451,0.5836,0.0,3.7286,40.1139,44.1101,3.9962
+KOR,KOR,South Korea,Western Pacific Region,51700.0,0.5105,0.08902499999999999,stochastic_risk_robust,0.0,0.0,1.5,1.5,56.3138,57.4754,1.1616
+MEX,MEX,Mexico,Region of the Americas,129700.0,0.4792,0.027125,stochastic_risk_robust,14.0849,9.3066,0.0,23.3915,45.2776,62.9518,17.6742
+MWI,MWI,Malawi,African Region,21100.0,0.2046,0.003425,stochastic_risk_robust,0.0,1.5,0.0,1.5,41.7209,44.0394,2.3184
+NGA,NGA,Nigeria,African Region,227900.0,0.1285,0.024675,stochastic_risk_robust,15.4508,14.1185,2.4307,32.0,42.696,59.4599,16.7639
+NLD,NLD,Netherlands,European Region,17900.0,0.3911,0.021275,stochastic_risk_robust,1.5,0.0,0.0,1.5,57.9487,59.6804,1.7318
+NOR,NOR,Norway,European Region,5500.0,0.4221,0.0231625,stochastic_risk_robust,1.5,0.0,0.0,1.5,62.999,65.0789,2.0798
+NZL,NZL,New Zealand,Western Pacific Region,5200.0,0.3971,0.0362,stochastic_risk_robust,1.5,0.0,0.0,1.5,51.8198,54.3616,2.5418
+RWA,RWA,Rwanda,African Region,14000.0,0.0753,0.0017000000000000001,stochastic_risk_robust,0.0,1.5,0.0,1.5,45.0879,47.1238,2.036
+SWE,SWE,Sweden,European Region,10500.0,0.5104,0.0561125,stochastic_risk_robust,1.5,0.0,0.0,1.5,48.466,51.397,2.9309
+TUR,TUR,Türkiye,European Region,85300.0,0.5032,0.0611,stochastic_risk_robust,8.9612,5.9511,0.0,14.9123,46.1955,59.7448,13.5493
+UGA,UGA,Uganda,African Region,48700.0,0.0679,0.005225,stochastic_risk_robust,0.0,2.1207,0.0,2.1207,38.6206,41.3967,2.7761
+USA,USA,United States,Region of the Americas,336801.0,0.5161,0.016416666666666666,stochastic_risk_robust,19.1983,11.892,0.9097,32.0,55.6423,72.3618,16.7195
+ZAF,ZAF,South Africa,African Region,63200.0,0.4508,0.04385,stochastic_risk_robust,5.6925,2.7534,0.0,8.4459,43.6941,52.4879,8.7938

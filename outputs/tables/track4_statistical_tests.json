@@ -1,0 +1,14 @@
+{
+  "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+  "kruskal_wallis_models": {
+    "throughput_index": {
+      "H": 51.473,
+      "p_value": 0.0
+    },
+    "elective_wait_weeks": {
+      "H": 32.082,
+      "p_value": 2e-06
+    }
+  },
+  "pareto_top_20pct_systems_share_of_waste": 0.9333
+}

@@ -1,0 +1,213 @@
+system_id,system_name,country_name,healthcare_model,avoidable_bed_days,avoidable_co2_tonnes,avoidable_waste_tonnes,cum_avoidable_bed_days_share,system_rank_pct
+173,China Region 01,China,National Health Insurance,324575830.98,40571978.872,1136015.408,0.238,0.005
+174,China Region 02,China,National Health Insurance,215626976.235,26953372.029,754694.417,0.396,0.009
+175,China Region 03,China,National Health Insurance,129570820.02,16196352.502,453497.87,0.49,0.014
+176,China Region 04,China,National Health Insurance,75582978.345,9447872.293,264540.424,0.546,0.019
+181,India Region 01,India,Out-of-Pocket Led,46826644.829,5853330.604,163893.257,0.58,0.024
+149,Japan Region 05,Japan,Bismarck,41274513.9,5159314.238,144460.799,0.61,0.028
+182,India Region 02,India,Out-of-Pocket Led,39311789.49,4913973.686,137591.263,0.639,0.033
+145,Japan Region 01,Japan,Bismarck,38869696.8,4858712.1,136043.939,0.667,0.038
+146,Japan Region 02,Japan,Bismarck,31882230.788,3985278.848,111587.808,0.691,0.042
+150,Japan Region 06,Japan,Bismarck,30164504.288,3770563.036,105575.765,0.713,0.047
+183,India Region 03,India,Out-of-Pocket Led,21167205.4,2645900.675,74085.219,0.728,0.052
+147,Japan Region 03,Japan,Bismarck,20322340.425,2540292.553,71128.191,0.743,0.057
+151,Japan Region 07,Japan,Bismarck,20036052.675,2504506.584,70126.184,0.758,0.061
+153,South Korea Region 01,South Korea,National Health Insurance,17217821.61,2152227.701,60262.376,0.77,0.066
+157,South Korea Region 05,South Korea,National Health Insurance,15043940.01,1880492.501,52653.79,0.782,0.071
+29,Germany Region 01,Germany,Bismarck,14322512.263,1790314.033,50128.793,0.792,0.076
+33,Germany Region 05,Germany,Bismarck,12471546.386,1558943.298,43650.412,0.801,0.08
+158,South Korea Region 06,South Korea,National Health Insurance,12042115.223,1505264.403,42147.403,0.81,0.085
+184,India Region 04,India,Out-of-Pocket Led,11262457.361,1407807.17,39418.601,0.818,0.09
+148,Japan Region 04,Japan,Bismarck,11054796.975,1381849.622,38691.789,0.826,0.094
+152,Japan Region 08,Japan,Bismarck,10508805.338,1313600.667,36780.819,0.834,0.099
+34,Germany Region 06,Germany,Bismarck,10492459.472,1311557.434,36723.608,0.842,0.104
+154,South Korea Region 02,South Korea,National Health Insurance,10483034.512,1310379.314,36690.621,0.849,0.108
+161,Brazil Region 01,Brazil,Beveridge,9793285.389,1224160.674,34276.499,0.856,0.113
+30,Germany Region 02,Germany,Bismarck,8858864.751,1107358.094,31006.027,0.863,0.118
+25,France Region 05,France,Bismarck,8465624.563,1058203.07,29629.686,0.869,0.123
+159,South Korea Region 07,South Korea,National Health Insurance,8333778.915,1041722.364,29168.226,0.875,0.127
+155,South Korea Region 03,South Korea,National Health Insurance,7647647.535,955955.942,26766.766,0.881,0.132
+21,France Region 01,France,Bismarck,7040063.847,880007.981,24640.223,0.886,0.137
+162,Brazil Region 02,Brazil,Beveridge,7034807.26,879350.908,24621.825,0.891,0.142
+31,Germany Region 03,Germany,Bismarck,6664906.231,833113.279,23327.172,0.896,0.146
+22,France Region 02,France,Bismarck,6612497.99,826562.249,23143.743,0.901,0.151
+26,France Region 06,France,Bismarck,6079479.032,759934.879,21278.177,0.905,0.156
+35,Germany Region 07,Germany,Bismarck,5579434.095,697429.262,19528.019,0.909,0.16
+163,Brazil Region 03,Brazil,Beveridge,5059489.487,632436.186,17708.213,0.913,0.165
+23,France Region 03,France,Bismarck,4533451.976,566681.497,15867.082,0.916,0.17
+156,South Korea Region 04,South Korea,National Health Insurance,4492122.525,561515.316,15722.429,0.92,0.174
+27,France Region 07,France,Bismarck,4472976.027,559122.003,15655.416,0.923,0.179
+105,Italy Region 05,Italy,Beveridge,3862823.308,482852.913,13519.882,0.926,0.184
+160,South Korea Region 08,South Korea,National Health Insurance,3488400.63,436050.079,12209.402,0.928,0.189
+101,Italy Region 01,Italy,Beveridge,3446483.022,430810.378,12062.691,0.931,0.193
+93,Spain Region 01,Spain,Beveridge,3276820.559,409602.57,11468.872,0.933,0.198
+110,United States Region 02,United States,Private Insurance Led,3180442.619,397555.327,11131.549,0.936,0.203
+36,Germany Region 08,Germany,Bismarck,3088652.848,386081.606,10810.285,0.938,0.208
+189,Kenya Region 01,Kenya,National Health Insurance,2961331.252,370166.407,10364.659,0.94,0.212
+32,Germany Region 04,Germany,Bismarck,2839131.754,354891.469,9936.961,0.942,0.217
+97,Spain Region 05,Spain,Beveridge,2426222.442,303277.805,8491.779,0.944,0.222
+164,Brazil Region 04,Brazil,Beveridge,2410083.94,301260.493,8435.294,0.946,0.226
+190,Kenya Region 02,Kenya,National Health Insurance,2375024.916,296878.115,8312.587,0.947,0.231
+185,Nigeria Region 01,Nigeria,Out-of-Pocket Led,2368997.339,296124.667,8291.491,0.949,0.236
+28,France Region 08,France,Bismarck,2333358.955,291669.869,8166.756,0.951,0.241
+102,Italy Region 02,Italy,Beveridge,2189027.427,273628.428,7661.596,0.952,0.245
+24,France Region 04,France,Bismarck,2148277.797,268534.725,7518.972,0.954,0.25
+98,Spain Region 06,Spain,Beveridge,2050544.131,256318.016,7176.904,0.956,0.255
+178,South Africa Region 02,South Africa,Beveridge,1820812.146,227601.518,6372.843,0.957,0.259
+106,Italy Region 06,Italy,Beveridge,1793616.291,224202.036,6277.657,0.958,0.264
+94,Spain Region 02,Spain,Beveridge,1733868.345,216733.543,6068.539,0.959,0.269
+9,United Kingdom Region 09,United Kingdom,Beveridge,1567687.61,195960.951,5486.907,0.961,0.274
+107,Italy Region 07,Italy,Beveridge,1549021.01,193627.626,5421.574,0.962,0.278
+103,Italy Region 03,Italy,Beveridge,1513725.243,189215.655,5298.038,0.963,0.283
+179,South Africa Region 03,South Africa,Beveridge,1485801.878,185725.235,5200.307,0.964,0.288
+177,South Africa Region 01,South Africa,Beveridge,1473775.477,184221.935,5158.214,0.965,0.292
+186,Nigeria Region 02,Nigeria,Out-of-Pocket Led,1360034.058,170004.257,4760.119,0.966,0.297
+95,Spain Region 03,Spain,Beveridge,1292421.46,161552.683,4523.475,0.967,0.302
+125,Canada Region 05,Canada,National Health Insurance,1281796.034,160224.504,4486.286,0.968,0.307
+49,Austria Region 05,Austria,Bismarck,1257472.668,157184.084,4401.154,0.969,0.311
+99,Spain Region 07,Spain,Beveridge,1212547.523,151568.44,4243.916,0.97,0.316
+5,United Kingdom Region 05,United Kingdom,Beveridge,1178211.259,147276.407,4123.739,0.97,0.321
+50,Austria Region 06,Austria,Bismarck,1153057.104,144132.138,4035.7,0.971,0.326
+10,United Kingdom Region 10,United Kingdom,Beveridge,1128137.7,141017.212,3948.482,0.972,0.33
+1,United Kingdom Region 01,United Kingdom,Beveridge,1096591.132,137073.892,3838.069,0.973,0.335
+191,Kenya Region 03,Kenya,National Health Insurance,1050653.716,131331.715,3677.288,0.974,0.34
+122,Canada Region 02,Canada,National Health Insurance,1035668.759,129458.595,3624.841,0.974,0.344
+165,Mexico Region 01,Mexico,Bismarck,1015216.191,126902.024,3553.257,0.975,0.349
+121,Canada Region 01,Canada,National Health Insurance,949371.983,118671.498,3322.802,0.976,0.354
+187,Nigeria Region 03,Nigeria,Out-of-Pocket Led,921570.873,115196.359,3225.498,0.977,0.358
+57,Switzerland Region 05,Switzerland,Bismarck,912000.749,114000.094,3192.003,0.977,0.363
+123,Canada Region 03,Canada,National Health Insurance,896728.831,112091.104,3138.551,0.978,0.368
+7,United Kingdom Region 07,United Kingdom,Beveridge,894454.994,111806.874,3130.592,0.979,0.373
+11,United Kingdom Region 11,United Kingdom,Beveridge,892318.681,111539.835,3123.115,0.979,0.377
+46,Austria Region 02,Austria,Bismarck,881708.287,110213.536,3085.979,0.98,0.382
+45,Austria Region 01,Austria,Bismarck,867601.267,108450.158,3036.604,0.981,0.387
+108,Italy Region 08,Italy,Beveridge,866782.39,108347.799,3033.738,0.981,0.392
+104,Italy Region 04,Italy,Beveridge,816607.391,102075.924,2858.126,0.982,0.396
+112,United States Region 04,United States,Private Insurance Led,804399.538,100549.942,2815.398,0.982,0.401
+126,Canada Region 06,Canada,National Health Insurance,765917.326,95739.666,2680.711,0.983,0.406
+51,Austria Region 07,Austria,Bismarck,724686.756,90585.844,2536.404,0.984,0.41
+100,Spain Region 08,Spain,Beveridge,714235.816,89279.477,2499.825,0.984,0.415
+53,Switzerland Region 01,Switzerland,Bismarck,656244.52,82030.565,2296.856,0.984,0.42
+192,Kenya Region 04,Kenya,National Health Insurance,656098.475,82012.309,2296.345,0.985,0.424
+2,United Kingdom Region 02,United Kingdom,Beveridge,653828.239,81728.53,2288.399,0.985,0.429
+127,Canada Region 07,Canada,National Health Insurance,629706.77,78713.346,2203.974,0.986,0.434
+58,Switzerland Region 06,Switzerland,Bismarck,615661.187,76957.648,2154.814,0.986,0.439
+111,United States Region 03,United States,Private Insurance Led,614441.364,76805.171,2150.545,0.987,0.443
+180,South Africa Region 04,South Africa,Beveridge,607449.406,75931.176,2126.073,0.987,0.448
+3,United Kingdom Region 03,United Kingdom,Beveridge,603971.549,75496.444,2113.9,0.988,0.453
+167,Mexico Region 03,Mexico,Bismarck,593861.752,74232.719,2078.516,0.988,0.458
+47,Austria Region 03,Austria,Bismarck,584083.184,73010.398,2044.291,0.988,0.462
+198,Ethiopia Region 02,Ethiopia,Out-of-Pocket Led,576838.036,72104.755,2018.933,0.989,0.467
+96,Spain Region 04,Spain,Beveridge,562927.082,70365.885,1970.245,0.989,0.472
+188,Nigeria Region 04,Nigeria,Out-of-Pocket Led,520809.937,65101.242,1822.835,0.99,0.476
+54,Switzerland Region 02,Switzerland,Bismarck,512448.699,64056.087,1793.57,0.99,0.481
+116,United States Region 08,United States,Private Insurance Led,490442.591,61305.324,1716.549,0.99,0.486
+89,Finland Region 05,Finland,Beveridge,428516.657,53564.582,1499.808,0.991,0.491
+205,Malawi Region 01,Malawi,Beveridge,421080.858,52635.107,1473.783,0.991,0.495
+118,United States Region 10,United States,Private Insurance Led,414612.756,51826.595,1451.145,0.991,0.5
+6,United Kingdom Region 06,United Kingdom,Beveridge,396416.356,49552.045,1387.457,0.992,0.505
+129,Australia Region 01,Australia,National Health Insurance,394993.927,49374.241,1382.479,0.992,0.509
+85,Finland Region 01,Finland,Beveridge,387298.08,48412.26,1355.543,0.992,0.514
+166,Mexico Region 02,Mexico,Bismarck,367928.527,45991.066,1287.75,0.993,0.519
+113,United States Region 05,United States,Private Insurance Led,367666.059,45958.257,1286.831,0.993,0.524
+128,Canada Region 08,Canada,National Health Insurance,366598.83,45824.854,1283.096,0.993,0.528
+55,Switzerland Region 03,Switzerland,Bismarck,360377.44,45047.18,1261.321,0.993,0.533
+48,Austria Region 04,Austria,Bismarck,348321.368,43540.171,1219.125,0.994,0.538
+117,United States Region 09,United States,Private Insurance Led,345638.742,43204.843,1209.736,0.994,0.542
+115,United States Region 07,United States,Private Insurance Led,344709.87,43088.734,1206.485,0.994,0.547
+124,Canada Region 04,Canada,National Health Insurance,335517.814,41939.727,1174.312,0.994,0.552
+59,Switzerland Region 07,Switzerland,Bismarck,324717.09,40589.636,1136.51,0.995,0.557
+8,United Kingdom Region 08,United Kingdom,Beveridge,313492.088,39186.511,1097.222,0.995,0.561
+4,United Kingdom Region 04,United Kingdom,Beveridge,307674.506,38459.313,1076.861,0.995,0.566
+109,United States Region 01,United States,Private Insurance Led,295612.677,36951.585,1034.644,0.995,0.571
+52,Austria Region 08,Austria,Bismarck,284753.34,35594.168,996.637,0.996,0.576
+86,Finland Region 02,Finland,Beveridge,278511.137,34813.892,974.789,0.996,0.58
+12,United Kingdom Region 12,United Kingdom,Beveridge,277727.116,34715.889,972.045,0.996,0.585
+90,Finland Region 06,Finland,Beveridge,267452.784,33431.598,936.085,0.996,0.59
+114,United States Region 06,United States,Private Insurance Led,256111.784,32013.973,896.391,0.996,0.594
+120,United States Region 12,United States,Private Insurance Led,233903.25,29237.906,818.661,0.996,0.599
+130,Australia Region 02,Australia,National Health Insurance,220022.3,27502.788,770.078,0.997,0.604
+199,Ethiopia Region 03,Ethiopia,Out-of-Pocket Led,206888.224,25861.028,724.109,0.997,0.608
+170,Türkiye Region 02,Türkiye,Bismarck,205469.019,25683.627,719.142,0.997,0.613
+60,Switzerland Region 08,Switzerland,Bismarck,203253.27,25406.659,711.386,0.997,0.618
+56,Switzerland Region 04,Switzerland,Bismarck,202280.253,25285.032,707.981,0.997,0.623
+194,Egypt Region 02,Egypt,Out-of-Pocket Led,194084.37,24260.546,679.295,0.997,0.627
+87,Finland Region 03,Finland,Beveridge,177070.065,22133.758,619.745,0.998,0.632
+138,New Zealand Region 02,New Zealand,Beveridge,175706.511,21963.314,614.973,0.998,0.637
+91,Finland Region 07,Finland,Beveridge,157853.918,19731.74,552.489,0.998,0.642
+197,Ethiopia Region 01,Ethiopia,Out-of-Pocket Led,148341.402,18542.675,519.195,0.998,0.646
+206,Malawi Region 02,Malawi,Beveridge,147647.708,18455.963,516.767,0.998,0.651
+201,Uganda Region 01,Uganda,Out-of-Pocket Led,145352.698,18169.087,508.734,0.998,0.656
+137,New Zealand Region 01,New Zealand,Beveridge,135058.647,16882.331,472.705,0.998,0.66
+132,Australia Region 04,Australia,National Health Insurance,131685.604,16460.701,460.9,0.998,0.665
+203,Uganda Region 03,Uganda,Out-of-Pocket Led,126841.242,15855.155,443.944,0.998,0.67
+141,New Zealand Region 05,New Zealand,Beveridge,120485.834,15060.729,421.7,0.998,0.674
+133,Australia Region 05,Australia,National Health Insurance,118707.986,14838.498,415.478,0.998,0.679
+168,Mexico Region 04,Mexico,Bismarck,112126.075,14015.759,392.441,0.999,0.684
+92,Finland Region 08,Finland,Beveridge,106620.836,13327.605,373.173,0.999,0.689
+210,Rwanda Region 02,Rwanda,National Health Insurance,95584.802,11948.1,334.547,0.999,0.693
+142,New Zealand Region 06,New Zealand,Beveridge,82735.168,10341.896,289.573,0.999,0.698
+65,Sweden Region 05,Sweden,Beveridge,80828.992,10103.624,282.901,0.999,0.703
+196,Egypt Region 04,Egypt,Out-of-Pocket Led,67469.812,8433.727,236.144,0.999,0.708
+139,New Zealand Region 03,New Zealand,Beveridge,67297.532,8412.191,235.541,0.999,0.712
+207,Malawi Region 03,Malawi,Beveridge,65530.809,8191.351,229.358,0.999,0.717
+134,Australia Region 06,Australia,National Health Insurance,64773.466,8096.683,226.707,0.999,0.722
+88,Finland Region 04,Finland,Beveridge,64511.291,8063.911,225.79,0.999,0.726
+193,Egypt Region 01,Egypt,Out-of-Pocket Led,64193.28,8024.16,224.676,0.999,0.731
+140,New Zealand Region 04,New Zealand,Beveridge,58203.071,7275.384,203.711,0.999,0.736
+15,Ireland Region 03,Ireland,Beveridge,57784.676,7223.084,202.246,0.999,0.741
+211,Rwanda Region 03,Rwanda,National Health Insurance,55066.878,6883.36,192.734,0.999,0.745
+64,Sweden Region 04,Sweden,Beveridge,54985.001,6873.125,192.448,0.999,0.75
+143,New Zealand Region 07,New Zealand,Beveridge,54958.907,6869.863,192.356,0.999,0.755
+171,Türkiye Region 03,Türkiye,Bismarck,52804.112,6600.514,184.814,0.999,0.759
+62,Sweden Region 02,Sweden,Beveridge,52009.82,6501.227,182.034,0.999,0.764
+144,New Zealand Region 08,New Zealand,Beveridge,49932.336,6241.542,174.763,1.0,0.769
+200,Ethiopia Region 04,Ethiopia,Out-of-Pocket Led,49847.315,6230.914,174.466,1.0,0.774
+119,United States Region 11,United States,Private Insurance Led,46959.327,5869.916,164.358,1.0,0.778
+135,Australia Region 07,Australia,National Health Insurance,45289.046,5661.131,158.512,1.0,0.783
+41,Netherlands Region 05,Netherlands,Bismarck,42518.711,5314.839,148.815,1.0,0.788
+204,Uganda Region 04,Uganda,Out-of-Pocket Led,41033.413,5129.177,143.617,1.0,0.792
+38,Netherlands Region 02,Netherlands,Bismarck,37303.672,4662.959,130.563,1.0,0.797
+172,Türkiye Region 04,Türkiye,Bismarck,33933.492,4241.686,118.767,1.0,0.802
+71,Norway Region 03,Norway,Beveridge,30500.934,3812.617,106.753,1.0,0.807
+43,Netherlands Region 07,Netherlands,Bismarck,30234.717,3779.34,105.822,1.0,0.811
+209,Rwanda Region 01,Rwanda,National Health Insurance,24598.846,3074.856,86.096,1.0,0.816
+131,Australia Region 03,Australia,National Health Insurance,22301.602,2787.7,78.056,1.0,0.821
+136,Australia Region 08,Australia,National Health Insurance,20772.533,2596.567,72.704,1.0,0.826
+79,Denmark Region 03,Denmark,Beveridge,20455.343,2556.918,71.594,1.0,0.83
+20,Ireland Region 08,Ireland,Beveridge,20018.842,2502.355,70.066,1.0,0.835
+202,Uganda Region 02,Uganda,Out-of-Pocket Led,18712.269,2339.034,65.493,1.0,0.84
+195,Egypt Region 03,Egypt,Out-of-Pocket Led,17903.907,2237.988,62.664,1.0,0.844
+14,Ireland Region 02,Ireland,Beveridge,16656.148,2082.019,58.297,1.0,0.849
+18,Ireland Region 06,Ireland,Beveridge,16605.168,2075.646,58.118,1.0,0.854
+16,Ireland Region 04,Ireland,Beveridge,15748.98,1968.623,55.121,1.0,0.858
+75,Norway Region 07,Norway,Beveridge,14234.248,1779.281,49.82,1.0,0.863
+82,Denmark Region 06,Denmark,Beveridge,13147.441,1643.43,46.016,1.0,0.868
+212,Rwanda Region 04,Rwanda,National Health Insurance,12888.213,1611.027,45.109,1.0,0.873
+70,Norway Region 02,Norway,Beveridge,12870.082,1608.76,45.045,1.0,0.877
+208,Malawi Region 04,Malawi,Beveridge,12250.474,1531.309,42.877,1.0,0.882
+169,Türkiye Region 01,Türkiye,Bismarck,11856.018,1482.002,41.496,1.0,0.887
+42,Netherlands Region 06,Netherlands,Bismarck,10694.033,1336.754,37.429,1.0,0.892
+13,Ireland Region 01,Ireland,Beveridge,10599.566,1324.946,37.098,1.0,0.896
+77,Denmark Region 01,Denmark,Beveridge,9941.417,1242.677,34.795,1.0,0.901
+63,Sweden Region 03,Sweden,Beveridge,9193.401,1149.175,32.177,1.0,0.906
+40,Netherlands Region 04,Netherlands,Bismarck,8311.592,1038.949,29.091,1.0,0.91
+67,Sweden Region 07,Sweden,Beveridge,8067.737,1008.467,28.237,1.0,0.915
+61,Sweden Region 01,Sweden,Beveridge,7629.741,953.718,26.704,1.0,0.92
+44,Netherlands Region 08,Netherlands,Bismarck,7050.953,881.369,24.678,1.0,0.924
+74,Norway Region 06,Norway,Beveridge,6120.366,765.046,21.421,1.0,0.929
+69,Norway Region 01,Norway,Beveridge,4511.254,563.907,15.789,1.0,0.934
+84,Denmark Region 08,Denmark,Beveridge,4376.989,547.124,15.319,1.0,0.939
+37,Netherlands Region 01,Netherlands,Bismarck,4363.071,545.384,15.271,1.0,0.943
+76,Norway Region 08,Norway,Beveridge,4176.001,522.0,14.616,1.0,0.948
+73,Norway Region 05,Norway,Beveridge,3761.653,470.207,13.166,1.0,0.953
+78,Denmark Region 02,Denmark,Beveridge,3744.183,468.023,13.105,1.0,0.958
+80,Denmark Region 04,Denmark,Beveridge,2487.58,310.947,8.707,1.0,0.962
+81,Denmark Region 05,Denmark,Beveridge,1931.689,241.461,6.761,1.0,0.967
+83,Denmark Region 07,Denmark,Beveridge,1822.076,227.76,6.377,1.0,0.972
+72,Norway Region 04,Norway,Beveridge,1302.366,162.796,4.558,1.0,0.976
+19,Ireland Region 07,Ireland,Beveridge,533.922,66.74,1.869,1.0,0.981
+66,Sweden Region 06,Sweden,Beveridge,0.0,0.0,0.0,1.0,0.986
+68,Sweden Region 08,Sweden,Beveridge,0.0,0.0,0.0,1.0,0.991
+39,Netherlands Region 03,Netherlands,Bismarck,0.0,0.0,0.0,1.0,0.995
+17,Ireland Region 05,Ireland,Beveridge,0.0,0.0,0.0,1.0,1.0

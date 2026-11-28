@@ -1,0 +1,257 @@
+{
+  "generated_at_utc": "2026-11-28T13:43:25.234828+00:00",
+  "snapshot_quarter": "2024 Q4",
+  "n_countries": 32,
+  "n_systems": 212,
+  "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+  "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+  "reconciliation": {
+    "summary": "Explicit mathematical reconciliation between the 4-Dimension Research HRI (Section 8) and the 3-Pillar CES Optimisation HRI (Phase 3).",
+    "four_dimension_weights": {
+      "capacity_resilience": 0.3,
+      "service_recovery": 0.25,
+      "workforce_resilience": 0.25,
+      "resource_utilisation": 0.2
+    },
+    "three_pillar_weights": {
+      "pillar_capacity": 0.35,
+      "pillar_workforce": 0.35,
+      "pillar_flow_utilisation": 0.3
+    },
+    "pillar_mapping": {
+      "pillar_capacity": "1.00 * capacity_resilience (beds_per_1000 + ICU headroom)",
+      "pillar_workforce": "1.00 * workforce_resilience (causal doctors, nurses, vacancy, burnout)",
+      "pillar_flow_utilisation": "0.55 * service_recovery + 0.45 * resource_utilisation (ED 4hr, elective wait, excess mortality, ALOS, 30d readmission; direct medical supply/inventory is unavailable in the dataset and labelled scenario-only)"
+    },
+    "ces_rho_default": -0.5,
+    "ces_elasticity_of_substitution": 0.6667,
+    "unavailable_indicators_not_fabricated": [
+      "pharmaceutical_inventory",
+      "medicine_expiry",
+      "medical_supply_procurement",
+      "spare_staffing_capacity",
+      "intervention_unit_costs",
+      "measured_electricity_water_carbon"
+    ],
+    "system_level_pearson_r_4d_vs_3p": 0.9019,
+    "system_level_spearman_r_4d_vs_3p": 0.8952,
+    "mean_gap_4d_minus_3p": 6.7493
+  },
+  "indicator_specs": [
+    {
+      "indicator": "beds_per_1000",
+      "dimension": "capacity_resilience",
+      "weight_in_dim": 0.45,
+      "higher_is_better": true,
+      "description": "Acute hospital bed capacity per 1,000 population"
+    },
+    {
+      "indicator": "icu_headroom_pct",
+      "dimension": "capacity_resilience",
+      "weight_in_dim": 0.55,
+      "higher_is_better": true,
+      "description": "Available ICU spare headroom (100 - icu_occupancy_pct)"
+    },
+    {
+      "indicator": "ed_4hr_pct",
+      "dimension": "service_recovery",
+      "weight_in_dim": 0.45,
+      "higher_is_better": true,
+      "description": "Emergency department 4-hour turnaround performance (%)"
+    },
+    {
+      "indicator": "elective_wait_weeks",
+      "dimension": "service_recovery",
+      "weight_in_dim": 0.35,
+      "higher_is_better": false,
+      "description": "Elective procedure median waiting time (weeks)"
+    },
+    {
+      "indicator": "excess_mortality_per_100k",
+      "dimension": "service_recovery",
+      "weight_in_dim": 0.2,
+      "higher_is_better": false,
+      "description": "Excess mortality per 100,000 population"
+    },
+    {
+      "indicator": "doctors_per_1000_causal",
+      "dimension": "workforce_resilience",
+      "weight_in_dim": 0.25,
+      "higher_is_better": true,
+      "description": "Physicians per 1,000 population (strictly causal Q4 survey)"
+    },
+    {
+      "indicator": "nurses_per_1000_causal",
+      "dimension": "workforce_resilience",
+      "weight_in_dim": 0.25,
+      "higher_is_better": true,
+      "description": "Nurses per 1,000 population (strictly causal Q4 survey)"
+    },
+    {
+      "indicator": "vacancy_rate_pct_causal",
+      "dimension": "workforce_resilience",
+      "weight_in_dim": 0.25,
+      "higher_is_better": false,
+      "description": "Clinical staff vacancy rate % (strictly causal Q4 survey)"
+    },
+    {
+      "indicator": "burnout_index_causal",
+      "dimension": "workforce_resilience",
+      "weight_in_dim": 0.25,
+      "higher_is_better": false,
+      "description": "Workforce burnout index (strictly causal Q4 survey)"
+    },
+    {
+      "indicator": "avg_length_of_stay_days",
+      "dimension": "resource_utilisation",
+      "weight_in_dim": 0.5,
+      "higher_is_better": false,
+      "description": "Inpatient average length of stay (days; flow efficiency proxy)"
+    },
+    {
+      "indicator": "readmission_30d_pct",
+      "dimension": "resource_utilisation",
+      "weight_in_dim": 0.5,
+      "higher_is_better": false,
+      "description": "30-day unplanned hospital readmission rate (%)"
+    }
+  ],
+  "normalization_bounds_p01_p99": {
+    "beds_per_1000": [
+      0.26,
+      13.3701
+    ],
+    "icu_headroom_pct": [
+      8.6,
+      46.5
+    ],
+    "ed_4hr_pct": [
+      45.5,
+      89.6
+    ],
+    "elective_wait_weeks": [
+      5.8,
+      27.701
+    ],
+    "excess_mortality_per_100k": [
+      -5.301,
+      68.001
+    ],
+    "doctors_per_1000_causal": [
+      0.05,
+      5.69
+    ],
+    "nurses_per_1000_causal": [
+      0.63,
+      19.53
+    ],
+    "vacancy_rate_pct_causal": [
+      3.9,
+      18.7
+    ],
+    "burnout_index_causal": [
+      51.5,
+      79.2
+    ],
+    "avg_length_of_stay_days": [
+      3.9,
+      18.9
+    ],
+    "readmission_30d_pct": [
+      9.4,
+      18.501
+    ]
+  },
+  "snapshot_summary": {
+    "mean_hri_3p_ces": 50.5911,
+    "std_hri_3p_ces": 8.6332,
+    "mean_hri_4d": 57.3404,
+    "tier_counts": {
+      "Strained": 95,
+      "Critical Vulnerability": 66,
+      "Moderate Resilience": 51
+    },
+    "top_5_countries": [
+      {
+        "country_rank_3p": 1,
+        "iso3": "JPN",
+        "country_name": "Japan",
+        "hri_3p_ces_score": 64.4897,
+        "hri_4d_score": 64.1077
+      },
+      {
+        "country_rank_3p": 2,
+        "iso3": "NOR",
+        "country_name": "Norway",
+        "hri_3p_ces_score": 62.7709,
+        "hri_4d_score": 68.7081
+      },
+      {
+        "country_rank_3p": 3,
+        "iso3": "CHE",
+        "country_name": "Switzerland",
+        "hri_3p_ces_score": 61.3005,
+        "hri_4d_score": 65.5064
+      },
+      {
+        "country_rank_3p": 4,
+        "iso3": "AUT",
+        "country_name": "Austria",
+        "hri_3p_ces_score": 59.4609,
+        "hri_4d_score": 61.6905
+      },
+      {
+        "country_rank_3p": 5,
+        "iso3": "DEU",
+        "country_name": "Germany",
+        "hri_3p_ces_score": 59.3275,
+        "hri_4d_score": 62.4889
+      }
+    ],
+    "bottom_5_countries": [
+      {
+        "country_rank_3p": 28,
+        "iso3": "MWI",
+        "country_name": "Malawi",
+        "hri_3p_ces_score": 41.3771,
+        "hri_4d_score": 49.7136
+      },
+      {
+        "country_rank_3p": 29,
+        "iso3": "BRA",
+        "country_name": "Brazil",
+        "hri_3p_ces_score": 40.0913,
+        "hri_4d_score": 48.1863
+      },
+      {
+        "country_rank_3p": 30,
+        "iso3": "KEN",
+        "country_name": "Kenya",
+        "hri_3p_ces_score": 39.6347,
+        "hri_4d_score": 47.612
+      },
+      {
+        "country_rank_3p": 31,
+        "iso3": "UGA",
+        "country_name": "Uganda",
+        "hri_3p_ces_score": 38.5228,
+        "hri_4d_score": 46.3165
+      },
+      {
+        "country_rank_3p": 32,
+        "iso3": "GBR",
+        "country_name": "United Kingdom",
+        "hri_3p_ces_score": 36.8344,
+        "hri_4d_score": 48.5399
+      }
+    ]
+  },
+  "sensitivity_summary": {
+    "n_schemes_evaluated": 6,
+    "min_spearman_r": 0.8926,
+    "min_kendall_tau": 0.7419,
+    "max_mean_rank_shift": 3.1875,
+    "min_bottom5_overlap": 3
+  },
+  "figure_path": "outputs\\figures\\fig_hri_resilience_overview.png"
+}

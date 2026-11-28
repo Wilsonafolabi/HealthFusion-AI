@@ -1,0 +1,1 @@
+purchase_order_id,system_code,order_date,item_code,item_category,quantity_ordered,quantity_received,unit_price_usd,total_order_value_usd,supplier_name,expected_delivery_date,actual_delivery_date

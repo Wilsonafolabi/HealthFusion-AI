@@ -1,0 +1,23 @@
+{
+  "icu": {
+    "mae": 3.005,
+    "rmse": 3.815,
+    "r2": 0.712,
+    "naive_mae": 3.501,
+    "improvement_pct": 14.1
+  },
+  "wait": {
+    "mae": 0.961,
+    "rmse": 1.233,
+    "r2": 0.865,
+    "naive_mae": 1.094,
+    "improvement_pct": 12.2
+  },
+  "strain": {
+    "mae": 2.286,
+    "rmse": 2.866,
+    "r2": 0.712,
+    "naive_mae": 2.545,
+    "improvement_pct": 10.2
+  }
+}

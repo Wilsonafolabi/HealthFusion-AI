@@ -1,0 +1,213 @@
+system_id,system_code,system_name,iso3,country_name,income_group,healthcare_model,area_type,feature_quarter,current_icu_occupancy_pct,current_elective_wait_weeks,strain_score_train_bounded,forecast_quarter,pred_icu_occupancy_pct,pred_icu_ci90_low,pred_icu_ci90_high,pred_icu_high_strain_prob,pred_icu_high_strain_flag,strain_risk_tier,pred_elective_wait_weeks,pred_wait_ci90_low,pred_wait_ci90_high,current_burnout_index_2024,pred_burnout_index_2025,pred_burnout_ci90_low,pred_burnout_ci90_high
+1,GBR-R01,United Kingdom Region 01,GBR,United Kingdom,High income,Beveridge,Metropolitan,2024 Q4,78.9,16.3,43.8103,2025 Q1,80.006,72.562,84.71,0.1904,0,Moderate,15.989,13.545,18.119,69.7,74.488,63.525,73.953
+2,GBR-R02,United Kingdom Region 02,GBR,United Kingdom,High income,Beveridge,Urban,2024 Q4,78.1,18.6,44.9848,2025 Q1,78.525,71.081,83.229,0.1162,0,Low,16.895,14.452,19.025,70.2,73.19,62.227,72.656
+3,GBR-R03,United Kingdom Region 03,GBR,United Kingdom,High income,Beveridge,Mixed,2024 Q4,79.9,16.3,43.7225,2025 Q1,80.709,73.265,85.413,0.2084,0,Moderate,16.576,14.133,18.706,63.4,70.292,59.329,69.758
+4,GBR-R04,United Kingdom Region 04,GBR,United Kingdom,High income,Beveridge,Rural,2024 Q4,81.5,14.6,43.737,2025 Q1,80.116,72.672,84.819,0.1023,0,Low,15.753,13.31,17.883,69.6,73.501,62.539,72.967
+5,GBR-R05,United Kingdom Region 05,GBR,United Kingdom,High income,Beveridge,Metropolitan,2024 Q4,83.2,15.0,50.8345,2025 Q1,83.155,75.711,87.858,0.2331,0,Moderate,15.144,12.701,17.274,76.2,78.429,67.466,77.895
+6,GBR-R06,United Kingdom Region 06,GBR,United Kingdom,High income,Beveridge,Urban,2024 Q4,80.9,13.1,41.7899,2025 Q1,79.876,72.432,84.58,0.1897,0,Moderate,13.627,11.184,15.757,64.6,71.15,60.187,70.616
+7,GBR-R07,United Kingdom Region 07,GBR,United Kingdom,High income,Beveridge,Mixed,2024 Q4,84.9,14.3,48.6663,2025 Q1,83.763,76.32,88.467,0.2703,1,High,16.16,13.716,18.29,72.2,76.76,65.797,76.225
+8,GBR-R08,United Kingdom Region 08,GBR,United Kingdom,High income,Beveridge,Rural,2024 Q4,76.5,14.8,44.4444,2025 Q1,78.288,70.845,82.992,0.125,0,Low,15.651,13.208,17.781,71.8,77.24,66.277,76.705
+9,GBR-R09,United Kingdom Region 09,GBR,United Kingdom,High income,Beveridge,Metropolitan,2024 Q4,80.9,13.0,44.1937,2025 Q1,80.097,72.653,84.8,0.1989,0,Moderate,13.957,11.514,16.087,68.6,75.032,64.069,74.497
+10,GBR-R10,United Kingdom Region 10,GBR,United Kingdom,High income,Beveridge,Urban,2024 Q4,80.5,16.7,46.7905,2025 Q1,79.624,72.18,84.328,0.1067,0,Low,16.326,13.883,18.456,71.8,75.946,64.983,75.412
+11,GBR-R11,United Kingdom Region 11,GBR,United Kingdom,High income,Beveridge,Mixed,2024 Q4,83.7,14.0,43.7727,2025 Q1,83.281,75.838,87.985,0.2431,0,Moderate,15.075,12.632,17.205,64.7,70.093,59.13,69.559
+12,GBR-R12,United Kingdom Region 12,GBR,United Kingdom,High income,Beveridge,Rural,2024 Q4,80.4,13.5,46.8668,2025 Q1,81.367,73.923,86.07,0.1626,0,Moderate,14.144,11.701,16.274,75.4,77.014,66.051,76.479
+13,IRL-R01,Ireland Region 01,IRL,Ireland,High income,Beveridge,Metropolitan,2024 Q4,64.4,9.5,27.6508,2025 Q1,66.881,59.437,71.584,0.0055,0,Low,10.893,8.45,13.023,60.2,66.521,55.559,65.987
+14,IRL-R02,Ireland Region 02,IRL,Ireland,High income,Beveridge,Urban,2024 Q4,69.3,10.9,33.4076,2025 Q1,71.468,64.024,76.171,0.0152,0,Low,11.708,9.264,13.838,62.4,68.158,57.195,67.624
+15,IRL-R03,Ireland Region 03,IRL,Ireland,High income,Beveridge,Mixed,2024 Q4,66.1,9.2,34.2051,2025 Q1,65.465,58.021,70.168,0.0067,0,Low,9.869,7.426,11.999,63.7,70.493,59.53,69.959
+16,IRL-R04,Ireland Region 04,IRL,Ireland,High income,Beveridge,Rural,2024 Q4,67.0,10.8,32.0273,2025 Q1,67.543,60.099,72.246,0.0092,0,Low,12.141,9.698,14.271,64.2,70.596,59.633,70.061
+17,IRL-R05,Ireland Region 05,IRL,Ireland,High income,Beveridge,Metropolitan,2024 Q4,68.9,9.3,30.6774,2025 Q1,68.467,61.023,73.17,0.0192,0,Low,9.869,7.426,11.999,58.8,65.685,54.722,65.151
+18,IRL-R06,Ireland Region 06,IRL,Ireland,High income,Beveridge,Urban,2024 Q4,65.8,9.4,31.3873,2025 Q1,68.036,60.592,72.74,0.0071,0,Low,10.52,8.077,12.65,67.8,71.892,60.929,71.358
+19,IRL-R07,Ireland Region 07,IRL,Ireland,High income,Beveridge,Mixed,2024 Q4,64.5,12.1,31.5102,2025 Q1,65.916,58.472,70.619,0.0052,0,Low,12.357,9.913,14.487,64.7,71.233,60.27,70.699
+20,IRL-R08,Ireland Region 08,IRL,Ireland,High income,Beveridge,Rural,2024 Q4,72.8,10.5,38.5464,2025 Q1,72.047,64.603,76.75,0.0114,0,Low,11.278,8.835,13.408,67.5,73.288,62.325,72.754
+21,FRA-R01,France Region 01,FRA,France,High income,Bismarck,Metropolitan,2024 Q4,69.5,21.8,39.5411,2025 Q1,73.272,65.828,77.975,0.0398,0,Low,21.67,19.227,23.8,61.2,69.252,58.289,68.718
+22,FRA-R02,France Region 02,FRA,France,High income,Bismarck,Urban,2024 Q4,75.1,15.0,39.9475,2025 Q1,77.615,70.171,82.318,0.0828,0,Low,14.829,12.385,16.959,58.1,67.709,56.747,67.175
+23,FRA-R03,France Region 03,FRA,France,High income,Bismarck,Mixed,2024 Q4,80.2,14.8,44.4883,2025 Q1,79.183,71.739,83.886,0.121,0,Low,15.281,12.838,17.411,62.9,64.933,53.97,64.399
+24,FRA-R04,France Region 04,FRA,France,High income,Bismarck,Rural,2024 Q4,75.1,14.1,39.1535,2025 Q1,76.39,68.946,81.093,0.0217,0,Low,14.546,12.103,16.676,62.8,67.89,56.928,67.356
+25,FRA-R05,France Region 05,FRA,France,High income,Bismarck,Metropolitan,2024 Q4,78.1,16.6,43.912,2025 Q1,76.394,68.951,81.098,0.0417,0,Low,16.442,13.999,18.572,68.3,72.007,61.044,71.473
+26,FRA-R06,France Region 06,FRA,France,High income,Bismarck,Urban,2024 Q4,79.8,12.1,39.2158,2025 Q1,78.132,70.689,82.836,0.0559,0,Low,13.458,11.015,15.588,59.2,65.932,54.969,65.397
+27,FRA-R07,France Region 07,FRA,France,High income,Bismarck,Mixed,2024 Q4,79.3,13.6,46.1002,2025 Q1,77.783,70.339,82.486,0.0804,0,Low,14.143,11.7,16.273,70.2,74.318,63.355,73.784
+28,FRA-R08,France Region 08,FRA,France,High income,Bismarck,Rural,2024 Q4,73.7,14.2,39.4352,2025 Q1,75.22,67.776,79.923,0.0312,0,Low,14.442,11.999,16.572,65.7,69.208,58.245,68.673
+29,DEU-R01,Germany Region 01,DEU,Germany,High income,Bismarck,Metropolitan,2024 Q4,81.1,8.8,39.1503,2025 Q1,79.524,72.08,84.227,0.2081,0,Moderate,9.831,7.388,11.961,62.5,69.369,58.406,68.835
+30,DEU-R02,Germany Region 02,DEU,Germany,High income,Bismarck,Urban,2024 Q4,74.9,9.5,38.9627,2025 Q1,76.621,69.177,81.324,0.1296,0,Low,10.101,7.658,12.231,64.2,71.281,60.318,70.747
+31,DEU-R03,Germany Region 03,DEU,Germany,High income,Bismarck,Mixed,2024 Q4,77.3,10.5,39.8567,2025 Q1,76.906,69.462,81.61,0.1298,0,Low,11.416,8.973,13.546,66.4,70.577,59.614,70.042
+32,DEU-R04,Germany Region 04,DEU,Germany,High income,Bismarck,Rural,2024 Q4,78.4,7.4,38.948,2025 Q1,77.87,70.426,82.573,0.1379,0,Moderate,8.278,5.835,10.408,68.3,73.769,62.806,73.234
+33,DEU-R05,Germany Region 05,DEU,Germany,High income,Bismarck,Metropolitan,2024 Q4,68.0,7.9,35.2179,2025 Q1,74.407,66.963,79.11,0.0852,0,Low,8.661,6.217,10.791,71.8,72.803,61.84,72.268
+34,DEU-R06,Germany Region 06,DEU,Germany,High income,Bismarck,Urban,2024 Q4,74.7,9.5,41.1106,2025 Q1,75.141,67.697,79.844,0.1014,0,Low,10.241,7.798,12.371,74.7,77.289,66.326,76.754
+35,DEU-R07,Germany Region 07,DEU,Germany,High income,Bismarck,Mixed,2024 Q4,76.1,8.7,36.1249,2025 Q1,77.746,70.302,82.45,0.1276,0,Low,9.861,7.418,11.991,61.3,70.49,59.527,69.956
+36,DEU-R08,Germany Region 08,DEU,Germany,High income,Bismarck,Rural,2024 Q4,72.5,10.1,39.0909,2025 Q1,74.495,67.051,79.198,0.0905,0,Low,9.834,7.391,11.964,64.7,70.991,60.028,70.457
+37,NLD-R01,Netherlands Region 01,NLD,Netherlands,High income,Bismarck,Metropolitan,2024 Q4,69.0,13.6,34.5748,2025 Q1,69.67,62.226,74.373,0.0256,0,Low,14.11,11.667,16.24,65.1,72.386,61.423,71.852
+38,NLD-R02,Netherlands Region 02,NLD,Netherlands,High income,Bismarck,Urban,2024 Q4,64.1,14.4,29.5671,2025 Q1,69.987,62.543,74.691,0.012,0,Low,14.524,12.081,16.654,59.5,68.619,57.656,68.084
+39,NLD-R03,Netherlands Region 03,NLD,Netherlands,High income,Bismarck,Mixed,2024 Q4,68.1,13.0,31.1009,2025 Q1,68.062,60.618,72.766,0.0058,0,Low,13.904,11.46,16.034,61.8,70.429,59.466,69.895
+40,NLD-R04,Netherlands Region 04,NLD,Netherlands,High income,Bismarck,Rural,2024 Q4,64.8,11.9,31.7362,2025 Q1,66.898,59.454,71.601,0.0118,0,Low,12.284,9.841,14.414,66.2,71.6,60.637,71.066
+41,NLD-R05,Netherlands Region 05,NLD,Netherlands,High income,Bismarck,Metropolitan,2024 Q4,69.9,11.1,35.1999,2025 Q1,69.355,61.911,74.059,0.0221,0,Low,11.604,9.161,13.734,66.3,71.956,60.993,71.421
+42,NLD-R06,Netherlands Region 06,NLD,Netherlands,High income,Bismarck,Urban,2024 Q4,77.6,16.0,39.5823,2025 Q1,76.122,68.678,80.826,0.0607,0,Low,16.831,14.388,18.961,64.7,71.683,60.72,71.149
+43,NLD-R07,Netherlands Region 07,NLD,Netherlands,High income,Bismarck,Mixed,2024 Q4,70.3,13.5,34.4834,2025 Q1,71.935,64.491,76.638,0.0249,0,Low,13.443,10.999,15.573,60.9,70.029,59.066,69.494
+44,NLD-R08,Netherlands Region 08,NLD,Netherlands,High income,Bismarck,Rural,2024 Q4,63.3,10.4,25.2261,2025 Q1,67.137,59.693,71.84,0.0073,0,Low,11.49,9.047,13.62,58.1,68.179,57.216,67.644
+45,AUT-R01,Austria Region 01,AUT,Austria,High income,Bismarck,Metropolitan,2024 Q4,80.0,12.7,45.0278,2025 Q1,78.864,71.42,83.567,0.0802,0,Low,13.408,10.965,15.538,67.9,71.865,60.902,71.33
+46,AUT-R02,Austria Region 02,AUT,Austria,High income,Bismarck,Urban,2024 Q4,77.4,11.2,39.6485,2025 Q1,76.768,69.324,81.472,0.0706,0,Low,12.262,9.819,14.392,59.5,68.751,57.788,68.217
+47,AUT-R03,Austria Region 03,AUT,Austria,High income,Bismarck,Mixed,2024 Q4,73.1,9.7,38.3655,2025 Q1,73.774,66.33,78.477,0.0657,0,Low,10.474,8.031,12.604,60.7,68.214,57.251,67.68
+48,AUT-R04,Austria Region 04,AUT,Austria,High income,Bismarck,Rural,2024 Q4,78.7,12.9,46.9025,2025 Q1,78.025,70.581,82.729,0.0626,0,Low,13.089,10.646,15.219,65.1,70.91,59.947,70.375
+49,AUT-R05,Austria Region 05,AUT,Austria,High income,Bismarck,Metropolitan,2024 Q4,77.7,9.3,43.2043,2025 Q1,75.998,68.554,80.701,0.0909,0,Low,10.432,7.989,12.562,67.2,68.74,57.777,68.205
+50,AUT-R06,Austria Region 06,AUT,Austria,High income,Bismarck,Urban,2024 Q4,68.6,11.3,39.7692,2025 Q1,71.951,64.507,76.654,0.0318,0,Low,11.98,9.537,14.11,69.8,71.131,60.168,70.597
+51,AUT-R07,Austria Region 07,AUT,Austria,High income,Bismarck,Mixed,2024 Q4,72.3,9.9,37.8856,2025 Q1,72.207,64.763,76.91,0.0315,0,Low,10.905,8.461,13.035,63.1,70.535,59.572,70.001
+52,AUT-R08,Austria Region 08,AUT,Austria,High income,Bismarck,Rural,2024 Q4,64.2,9.7,33.1602,2025 Q1,68.7,61.256,73.403,0.0139,0,Low,10.448,8.005,12.578,65.5,70.06,59.097,69.526
+53,CHE-R01,Switzerland Region 01,CHE,Switzerland,High income,Bismarck,Metropolitan,2024 Q4,69.4,12.6,35.187,2025 Q1,72.457,65.013,77.161,0.0155,0,Low,12.472,10.029,14.602,62.5,68.212,57.249,67.678
+54,CHE-R02,Switzerland Region 02,CHE,Switzerland,High income,Bismarck,Urban,2024 Q4,74.8,8.5,36.0828,2025 Q1,75.431,67.987,80.135,0.0413,0,Low,9.322,6.879,11.452,64.3,69.549,58.586,69.014
+55,CHE-R03,Switzerland Region 03,CHE,Switzerland,High income,Bismarck,Mixed,2024 Q4,70.5,11.9,31.8819,2025 Q1,72.527,65.083,77.231,0.0141,0,Low,12.826,10.383,14.956,57.9,65.588,54.625,65.054
+56,CHE-R04,Switzerland Region 04,CHE,Switzerland,High income,Bismarck,Rural,2024 Q4,70.5,11.1,32.6794,2025 Q1,72.62,65.176,77.323,0.0094,0,Low,11.807,9.363,13.937,63.1,68.491,57.528,67.956
+57,CHE-R05,Switzerland Region 05,CHE,Switzerland,High income,Bismarck,Metropolitan,2024 Q4,71.7,13.2,38.0898,2025 Q1,74.28,66.836,78.984,0.0191,0,Low,12.667,10.224,14.797,64.8,69.342,58.38,68.808
+58,CHE-R06,Switzerland Region 06,CHE,Switzerland,High income,Bismarck,Urban,2024 Q4,71.6,10.8,33.8472,2025 Q1,73.013,65.569,77.716,0.0287,0,Low,11.328,8.885,13.458,61.6,67.903,56.94,67.368
+59,CHE-R07,Switzerland Region 07,CHE,Switzerland,High income,Bismarck,Mixed,2024 Q4,68.6,8.7,28.1056,2025 Q1,72.891,65.447,77.594,0.0171,0,Low,9.852,7.409,11.982,57.5,65.093,54.13,64.559
+60,CHE-R08,Switzerland Region 08,CHE,Switzerland,High income,Bismarck,Rural,2024 Q4,71.0,11.1,32.7519,2025 Q1,73.335,65.891,78.039,0.0089,0,Low,11.571,9.128,13.701,56.3,65.941,54.978,65.407
+61,SWE-R01,Sweden Region 01,SWE,Sweden,High income,Beveridge,Metropolitan,2024 Q4,79.6,8.6,43.4503,2025 Q1,77.546,70.102,82.25,0.0659,0,Low,9.809,7.366,11.939,72.8,75.061,64.098,74.526
+62,SWE-R02,Sweden Region 02,SWE,Sweden,High income,Beveridge,Urban,2024 Q4,76.4,7.2,42.0289,2025 Q1,76.404,68.96,81.107,0.0621,0,Low,8.243,5.8,10.373,69.1,70.61,59.647,70.075
+63,SWE-R03,Sweden Region 03,SWE,Sweden,High income,Beveridge,Mixed,2024 Q4,64.8,8.0,35.1149,2025 Q1,67.927,60.484,72.631,0.0082,0,Low,8.973,6.53,11.103,73.3,77.086,66.123,76.552
+64,SWE-R04,Sweden Region 04,SWE,Sweden,High income,Beveridge,Rural,2024 Q4,75.4,9.6,43.1378,2025 Q1,77.163,69.719,81.866,0.0392,0,Low,9.384,6.94,11.514,68.3,73.61,62.647,73.076
+65,SWE-R05,Sweden Region 05,SWE,Sweden,High income,Beveridge,Metropolitan,2024 Q4,74.4,8.4,42.3865,2025 Q1,74.285,66.841,78.988,0.0444,0,Low,8.687,6.244,10.817,74.7,75.971,65.008,75.436
+66,SWE-R06,Sweden Region 06,SWE,Sweden,High income,Beveridge,Urban,2024 Q4,73.7,8.1,34.7265,2025 Q1,74.765,67.321,79.469,0.0531,0,Low,8.854,6.41,10.984,62.8,69.733,58.771,69.199
+67,SWE-R07,Sweden Region 07,SWE,Sweden,High income,Beveridge,Mixed,2024 Q4,73.3,9.3,38.0877,2025 Q1,75.111,67.668,79.815,0.0586,0,Low,9.813,7.37,11.943,64.6,71.068,60.106,70.534
+68,SWE-R08,Sweden Region 08,SWE,Sweden,High income,Beveridge,Rural,2024 Q4,78.6,8.4,39.5732,2025 Q1,78.263,70.819,82.966,0.1174,0,Low,9.014,6.571,11.144,68.4,74.116,63.153,73.581
+69,NOR-R01,Norway Region 01,NOR,Norway,High income,Beveridge,Metropolitan,2024 Q4,72.4,7.7,30.1618,2025 Q1,73.331,65.887,78.035,0.0355,0,Low,8.592,6.149,10.722,60.8,69.197,58.234,68.662
+70,NOR-R02,Norway Region 02,NOR,Norway,High income,Beveridge,Urban,2024 Q4,69.5,7.6,29.167,2025 Q1,69.659,62.215,74.363,0.0199,0,Low,8.779,6.336,10.909,62.2,68.053,57.09,67.518
+71,NOR-R03,Norway Region 03,NOR,Norway,High income,Beveridge,Mixed,2024 Q4,72.8,8.0,29.5732,2025 Q1,73.558,66.114,78.261,0.0197,0,Low,9.264,6.821,11.394,54.7,60.933,49.97,60.398
+72,NOR-R04,Norway Region 04,NOR,Norway,High income,Beveridge,Rural,2024 Q4,72.4,8.7,31.5462,2025 Q1,71.108,63.664,75.812,0.013,0,Low,9.898,7.455,12.028,60.8,67.189,56.226,66.654
+73,NOR-R05,Norway Region 05,NOR,Norway,High income,Beveridge,Metropolitan,2024 Q4,65.4,8.5,26.8696,2025 Q1,71.707,64.263,76.411,0.0129,0,Low,9.047,6.603,11.177,63.9,71.513,60.55,70.979
+74,NOR-R06,Norway Region 06,NOR,Norway,High income,Beveridge,Urban,2024 Q4,72.0,7.0,31.9166,2025 Q1,72.988,65.544,77.691,0.0575,0,Low,7.955,5.511,10.085,66.1,71.967,61.004,71.433
+75,NOR-R07,Norway Region 07,NOR,Norway,High income,Beveridge,Mixed,2024 Q4,65.5,6.3,27.5899,2025 Q1,69.816,62.372,74.519,0.012,0,Low,7.633,5.19,9.763,60.4,67.2,56.237,66.666
+76,NOR-R08,Norway Region 08,NOR,Norway,High income,Beveridge,Rural,2024 Q4,67.8,6.3,25.8647,2025 Q1,71.074,63.63,75.777,0.0148,0,Low,7.281,4.838,9.411,59.0,66.529,55.566,65.995
+77,DNK-R01,Denmark Region 01,DNK,Denmark,High income,Beveridge,Metropolitan,2024 Q4,76.8,9.9,34.25,2025 Q1,77.565,70.121,82.268,0.116,0,Low,10.447,8.004,12.577,60.2,67.466,56.504,66.932
+78,DNK-R02,Denmark Region 02,DNK,Denmark,High income,Beveridge,Urban,2024 Q4,72.7,8.9,33.0949,2025 Q1,74.18,66.736,78.884,0.0646,0,Low,10.053,7.61,12.183,65.3,70.64,59.678,70.106
+79,DNK-R03,Denmark Region 03,DNK,Denmark,High income,Beveridge,Mixed,2024 Q4,78.6,7.2,38.0255,2025 Q1,77.678,70.234,82.381,0.1718,0,Moderate,8.545,6.102,10.675,67.3,67.331,56.369,66.797
+80,DNK-R04,Denmark Region 04,DNK,Denmark,High income,Beveridge,Rural,2024 Q4,79.7,9.5,35.4624,2025 Q1,78.128,70.684,82.832,0.1494,0,Moderate,10.311,7.868,12.441,55.7,64.74,53.777,64.206
+81,DNK-R05,Denmark Region 05,DNK,Denmark,High income,Beveridge,Metropolitan,2024 Q4,75.4,11.4,39.2058,2025 Q1,76.943,69.499,81.646,0.0598,0,Low,11.57,9.127,13.7,69.0,75.174,64.212,74.64
+82,DNK-R06,Denmark Region 06,DNK,Denmark,High income,Beveridge,Urban,2024 Q4,80.7,8.6,37.4643,2025 Q1,79.701,72.257,84.405,0.1687,0,Moderate,10.054,7.61,12.184,61.5,69.062,58.099,68.528
+83,DNK-R07,Denmark Region 07,DNK,Denmark,High income,Beveridge,Mixed,2024 Q4,74.6,7.6,32.8444,2025 Q1,76.735,69.291,81.439,0.0966,0,Low,8.819,6.376,10.949,63.7,71.526,60.563,70.992
+84,DNK-R08,Denmark Region 08,DNK,Denmark,High income,Beveridge,Rural,2024 Q4,82.0,7.9,36.7835,2025 Q1,80.004,72.56,84.708,0.1878,0,Moderate,8.575,6.132,10.705,59.5,68.823,57.861,68.289
+85,FIN-R01,Finland Region 01,FIN,Finland,High income,Beveridge,Metropolitan,2024 Q4,77.9,9.0,34.4702,2025 Q1,76.84,69.396,81.543,0.0935,0,Low,10.155,7.712,12.285,60.8,67.617,56.654,67.083
+86,FIN-R02,Finland Region 02,FIN,Finland,High income,Beveridge,Urban,2024 Q4,78.4,7.9,34.6017,2025 Q1,78.71,71.266,83.413,0.1453,0,Moderate,8.6,6.156,10.73,58.6,66.587,55.624,66.053
+87,FIN-R03,Finland Region 03,FIN,Finland,High income,Beveridge,Mixed,2024 Q4,74.6,8.1,31.4178,2025 Q1,76.269,68.825,80.972,0.0966,0,Low,8.295,5.852,10.425,58.1,66.512,55.549,65.978
+88,FIN-R04,Finland Region 04,FIN,Finland,High income,Beveridge,Rural,2024 Q4,71.5,9.3,25.3415,2025 Q1,73.608,66.164,78.311,0.0259,0,Low,10.291,7.848,12.421,50.1,60.867,49.904,60.333
+89,FIN-R05,Finland Region 05,FIN,Finland,High income,Beveridge,Metropolitan,2024 Q4,82.2,7.1,36.8157,2025 Q1,81.234,73.79,85.938,0.1695,0,Moderate,7.924,5.48,10.054,61.8,69.85,58.887,69.316
+90,FIN-R06,Finland Region 06,FIN,Finland,High income,Beveridge,Urban,2024 Q4,74.5,9.1,32.7682,2025 Q1,73.765,66.321,78.468,0.0423,0,Low,10.546,8.103,12.676,60.8,66.435,55.472,65.9
+91,FIN-R07,Finland Region 07,FIN,Finland,High income,Beveridge,Mixed,2024 Q4,79.2,9.9,34.2898,2025 Q1,78.007,70.563,82.71,0.2206,0,Moderate,10.608,8.165,12.738,56.5,64.638,53.675,64.103
+92,FIN-R08,Finland Region 08,FIN,Finland,High income,Beveridge,Rural,2024 Q4,80.4,8.3,33.0282,2025 Q1,79.732,72.288,84.436,0.1139,0,Low,9.041,6.598,11.171,55.5,65.701,54.739,65.167
+93,ESP-R01,Spain Region 01,ESP,Spain,High income,Beveridge,Metropolitan,2024 Q4,78.1,14.3,40.1392,2025 Q1,78.491,71.047,83.194,0.1191,0,Low,14.629,12.186,16.759,61.0,69.41,58.447,68.876
+94,ESP-R02,Spain Region 02,ESP,Spain,High income,Beveridge,Urban,2024 Q4,78.7,11.3,39.3435,2025 Q1,77.595,70.152,82.299,0.1878,0,Moderate,12.116,9.673,14.246,62.4,68.741,57.778,68.206
+95,ESP-R03,Spain Region 03,ESP,Spain,High income,Beveridge,Mixed,2024 Q4,80.7,11.7,42.2188,2025 Q1,80.191,72.747,84.895,0.2933,1,High,12.729,10.285,14.859,62.6,70.149,59.187,69.615
+96,ESP-R04,Spain Region 04,ESP,Spain,High income,Beveridge,Rural,2024 Q4,80.2,14.0,43.0474,2025 Q1,81.506,74.062,86.21,0.3063,1,High,14.011,11.568,16.141,66.6,72.273,61.31,71.738
+97,ESP-R05,Spain Region 05,ESP,Spain,High income,Beveridge,Metropolitan,2024 Q4,84.3,11.0,44.2241,2025 Q1,84.316,76.872,89.019,0.4308,1,High,12.46,10.016,14.59,63.0,70.576,59.613,70.042
+98,ESP-R06,Spain Region 06,ESP,Spain,High income,Beveridge,Urban,2024 Q4,81.2,10.7,40.3328,2025 Q1,80.804,73.36,85.508,0.2991,1,High,11.925,9.482,14.055,64.0,70.307,59.344,69.772
+99,ESP-R07,Spain Region 07,ESP,Spain,High income,Beveridge,Mixed,2024 Q4,82.8,11.8,43.2286,2025 Q1,82.968,75.524,87.672,0.3942,1,High,12.833,10.39,14.963,68.1,73.005,62.042,72.471
+100,ESP-R08,Spain Region 08,ESP,Spain,High income,Beveridge,Rural,2024 Q4,80.4,13.6,40.4292,2025 Q1,81.009,73.565,85.712,0.3061,1,High,13.431,10.988,15.561,60.0,68.094,57.131,67.56
+101,ITA-R01,Italy Region 01,ITA,Italy,High income,Beveridge,Metropolitan,2024 Q4,77.4,12.9,41.2855,2025 Q1,78.224,70.78,82.927,0.2479,0,Moderate,13.146,10.703,15.276,64.0,72.1,61.137,71.565
+102,ITA-R02,Italy Region 02,ITA,Italy,High income,Beveridge,Urban,2024 Q4,78.2,14.0,41.7004,2025 Q1,76.215,68.772,80.919,0.1183,0,Low,14.309,11.866,16.439,61.1,69.464,58.501,68.929
+103,ITA-R03,Italy Region 03,ITA,Italy,High income,Beveridge,Mixed,2024 Q4,74.0,12.8,35.9013,2025 Q1,74.409,66.965,79.113,0.0877,0,Low,13.598,11.155,15.728,59.1,67.187,56.225,66.653
+104,ITA-R04,Italy Region 04,ITA,Italy,High income,Beveridge,Rural,2024 Q4,71.0,11.4,32.657,2025 Q1,73.974,66.53,78.677,0.0566,0,Low,12.016,9.573,14.146,57.7,65.236,54.273,64.702
+105,ITA-R05,Italy Region 05,ITA,Italy,High income,Beveridge,Metropolitan,2024 Q4,74.6,14.7,41.5438,2025 Q1,75.44,67.997,80.144,0.1418,0,Moderate,15.21,12.766,17.34,65.6,70.979,60.016,70.445
+106,ITA-R06,Italy Region 06,ITA,Italy,High income,Beveridge,Urban,2024 Q4,75.7,13.4,37.4208,2025 Q1,78.534,71.09,83.238,0.1673,0,Moderate,13.07,10.627,15.2,63.9,71.435,60.472,70.901
+107,ITA-R07,Italy Region 07,ITA,Italy,High income,Beveridge,Mixed,2024 Q4,79.6,14.2,39.9749,2025 Q1,78.953,71.509,83.656,0.2813,1,High,16.274,13.83,18.404,60.7,67.562,56.6,67.028
+108,ITA-R08,Italy Region 08,ITA,Italy,High income,Beveridge,Rural,2024 Q4,77.6,18.3,46.9174,2025 Q1,78.421,70.977,83.125,0.1931,0,Moderate,16.876,14.433,19.006,69.4,74.284,63.321,73.75
+109,USA-R01,United States Region 01,USA,United States,High income,Private Insurance Led,Metropolitan,2024 Q4,73.3,7.0,32.7547,2025 Q1,70.82,63.376,75.524,0.0208,0,Low,7.518,5.075,9.648,69.1,72.72,61.757,72.185
+110,USA-R02,United States Region 02,USA,United States,High income,Private Insurance Led,Urban,2024 Q4,66.5,8.1,28.4154,2025 Q1,71.338,63.895,76.042,0.0186,0,Low,8.66,6.217,10.79,60.4,68.118,57.156,67.584
+111,USA-R03,United States Region 03,USA,United States,High income,Private Insurance Led,Mixed,2024 Q4,73.7,6.4,33.3119,2025 Q1,73.15,65.706,77.854,0.0344,0,Low,7.013,4.57,9.143,62.2,69.502,58.539,68.968
+112,USA-R04,United States Region 04,USA,United States,High income,Private Insurance Led,Rural,2024 Q4,57.4,8.3,24.5427,2025 Q1,63.123,55.679,67.827,0.0021,0,Low,9.045,6.602,11.175,63.7,72.021,61.059,71.487
+113,USA-R05,United States Region 05,USA,United States,High income,Private Insurance Led,Metropolitan,2024 Q4,74.6,6.8,36.5593,2025 Q1,74.596,67.152,79.3,0.0423,0,Low,7.578,5.135,9.708,66.1,72.298,61.335,71.764
+114,USA-R06,United States Region 06,USA,United States,High income,Private Insurance Led,Urban,2024 Q4,64.5,6.7,30.2875,2025 Q1,69.232,61.788,73.935,0.006,0,Low,7.76,5.317,9.89,70.0,73.013,62.051,72.479
+115,USA-R07,United States Region 07,USA,United States,High income,Private Insurance Led,Mixed,2024 Q4,75.2,7.5,35.1491,2025 Q1,73.722,66.278,78.426,0.0312,0,Low,8.41,5.966,10.54,62.2,70.389,59.427,69.855
+116,USA-R08,United States Region 08,USA,United States,High income,Private Insurance Led,Rural,2024 Q4,68.1,6.5,31.3043,2025 Q1,70.732,63.288,75.436,0.008,0,Low,7.539,5.096,9.669,70.4,72.175,61.212,71.641
+117,USA-R09,United States Region 09,USA,United States,High income,Private Insurance Led,Metropolitan,2024 Q4,68.6,8.1,31.9506,2025 Q1,68.69,61.246,73.394,0.0059,0,Low,9.016,6.573,11.146,67.2,72.148,61.185,71.614
+118,USA-R10,United States Region 10,USA,United States,High income,Private Insurance Led,Urban,2024 Q4,64.8,8.3,32.7874,2025 Q1,71.723,64.279,76.426,0.0064,0,Low,8.688,6.244,10.818,70.5,71.241,60.278,70.707
+119,USA-R11,United States Region 11,USA,United States,High income,Private Insurance Led,Mixed,2024 Q4,71.6,7.4,33.776,2025 Q1,70.062,62.618,74.765,0.0134,0,Low,8.056,5.612,10.186,67.6,72.669,61.707,72.135
+120,USA-R12,United States Region 12,USA,United States,High income,Private Insurance Led,Rural,2024 Q4,65.7,7.9,32.0201,2025 Q1,67.342,59.898,72.046,0.0079,0,Low,8.458,6.015,10.588,68.4,73.572,62.61,73.038
+121,CAN-R01,Canada Region 01,CAN,Canada,High income,National Health Insurance,Metropolitan,2024 Q4,80.4,10.5,40.8776,2025 Q1,79.938,72.494,84.641,0.0897,0,Low,11.376,8.933,13.506,69.9,71.916,60.953,71.382
+122,CAN-R02,Canada Region 02,CAN,Canada,High income,National Health Insurance,Urban,2024 Q4,68.7,8.5,35.22,2025 Q1,72.011,64.567,76.714,0.0294,0,Low,8.861,6.418,10.991,69.2,69.709,58.746,69.175
+123,CAN-R03,Canada Region 03,CAN,Canada,High income,National Health Insurance,Mixed,2024 Q4,70.9,7.9,31.3015,2025 Q1,71.614,64.17,76.317,0.0315,0,Low,9.197,6.754,11.327,64.4,71.491,60.528,70.957
+124,CAN-R04,Canada Region 04,CAN,Canada,High income,National Health Insurance,Rural,2024 Q4,70.1,8.5,31.2471,2025 Q1,71.418,63.974,76.121,0.0425,0,Low,8.633,6.19,10.763,64.3,70.388,59.425,69.853
+125,CAN-R05,Canada Region 05,CAN,Canada,High income,National Health Insurance,Metropolitan,2024 Q4,72.0,9.2,34.5109,2025 Q1,71.121,63.677,75.825,0.0278,0,Low,10.571,8.127,12.701,64.9,70.481,59.518,69.947
+126,CAN-R06,Canada Region 06,CAN,Canada,High income,National Health Insurance,Urban,2024 Q4,67.6,9.2,29.7684,2025 Q1,70.453,63.009,75.156,0.0098,0,Low,9.573,7.13,11.703,63.8,71.028,60.065,70.493
+127,CAN-R07,Canada Region 07,CAN,Canada,High income,National Health Insurance,Mixed,2024 Q4,76.3,10.2,37.607,2025 Q1,76.732,69.288,81.436,0.0559,0,Low,10.742,8.299,12.872,65.5,70.291,59.329,69.757
+128,CAN-R08,Canada Region 08,CAN,Canada,High income,National Health Insurance,Rural,2024 Q4,75.0,9.7,33.8058,2025 Q1,76.102,68.658,80.806,0.039,0,Low,10.172,7.729,12.302,63.7,69.81,58.847,69.276
+129,AUS-R01,Australia Region 01,AUS,Australia,High income,National Health Insurance,Metropolitan,2024 Q4,78.4,9.8,39.4803,2025 Q1,76.452,69.008,81.156,0.018,0,Low,11.071,8.628,13.201,62.3,69.159,58.196,68.625
+130,AUS-R02,Australia Region 02,AUS,Australia,High income,National Health Insurance,Urban,2024 Q4,79.6,10.8,42.1682,2025 Q1,77.434,69.99,82.138,0.0274,0,Low,11.524,9.081,13.654,57.0,64.276,53.313,63.742
+131,AUS-R03,Australia Region 03,AUS,Australia,High income,National Health Insurance,Mixed,2024 Q4,75.7,9.8,35.8289,2025 Q1,76.26,68.816,80.964,0.0134,0,Low,10.107,7.664,12.237,59.5,68.575,57.612,68.041
+132,AUS-R04,Australia Region 04,AUS,Australia,High income,National Health Insurance,Rural,2024 Q4,77.9,8.8,39.9162,2025 Q1,77.119,69.675,81.823,0.0216,0,Low,9.996,7.553,12.126,61.6,68.7,57.737,68.165
+133,AUS-R05,Australia Region 05,AUS,Australia,High income,National Health Insurance,Metropolitan,2024 Q4,75.7,8.7,39.7914,2025 Q1,77.384,69.94,82.088,0.0256,0,Low,9.809,7.366,11.939,64.3,71.561,60.598,71.026
+134,AUS-R06,Australia Region 06,AUS,Australia,High income,National Health Insurance,Urban,2024 Q4,75.7,7.3,35.0263,2025 Q1,76.604,69.16,81.307,0.0144,0,Low,8.523,6.08,10.653,62.5,69.159,58.197,68.625
+135,AUS-R07,Australia Region 07,AUS,Australia,High income,National Health Insurance,Mixed,2024 Q4,82.0,12.6,44.9859,2025 Q1,80.107,72.663,84.811,0.09,0,Low,12.657,10.214,14.787,66.1,68.8,57.837,68.266
+136,AUS-R08,Australia Region 08,AUS,Australia,High income,National Health Insurance,Rural,2024 Q4,81.6,10.1,45.1652,2025 Q1,78.849,71.405,83.552,0.0773,0,Low,10.54,8.097,12.67,62.4,68.166,57.203,67.632
+137,NZL-R01,New Zealand Region 01,NZL,New Zealand,High income,Beveridge,Metropolitan,2024 Q4,77.1,6.5,39.6162,2025 Q1,77.039,69.595,81.743,0.0805,0,Low,7.4,4.957,9.53,66.7,71.4,60.437,70.866
+138,NZL-R02,New Zealand Region 02,NZL,New Zealand,High income,Beveridge,Urban,2024 Q4,68.9,6.2,31.8252,2025 Q1,73.182,65.738,77.886,0.016,0,Low,6.714,4.27,8.844,63.8,70.525,59.563,69.991
+139,NZL-R03,New Zealand Region 03,NZL,New Zealand,High income,Beveridge,Mixed,2024 Q4,69.5,9.6,32.1023,2025 Q1,74.894,67.45,79.598,0.0178,0,Low,9.255,6.812,11.385,64.2,70.331,59.369,69.797
+140,NZL-R04,New Zealand Region 04,NZL,New Zealand,High income,Beveridge,Rural,2024 Q4,73.7,6.7,34.643,2025 Q1,76.146,68.702,80.849,0.0432,0,Low,7.264,4.821,9.394,65.1,71.807,60.844,71.272
+141,NZL-R05,New Zealand Region 05,NZL,New Zealand,High income,Beveridge,Metropolitan,2024 Q4,74.4,6.4,34.8582,2025 Q1,74.604,67.16,79.307,0.0346,0,Low,6.853,4.41,8.983,67.0,72.797,61.835,72.263
+142,NZL-R06,New Zealand Region 06,NZL,New Zealand,High income,Beveridge,Urban,2024 Q4,75.7,5.5,33.0702,2025 Q1,75.035,67.592,79.739,0.0218,0,Low,6.652,4.209,8.782,64.2,69.48,58.517,68.946
+143,NZL-R07,New Zealand Region 07,NZL,New Zealand,High income,Beveridge,Mixed,2024 Q4,79.4,6.8,40.5542,2025 Q1,77.445,70.001,82.148,0.0478,0,Low,7.075,4.631,9.205,68.7,74.159,63.196,73.625
+144,NZL-R08,New Zealand Region 08,NZL,New Zealand,High income,Beveridge,Rural,2024 Q4,72.3,6.0,31.2435,2025 Q1,74.441,66.997,79.145,0.0279,0,Low,6.937,4.493,9.067,62.7,68.194,57.231,67.66
+145,JPN-R01,Japan Region 01,JPN,Japan,High income,Bismarck,Metropolitan,2024 Q4,65.8,10.4,39.6467,2025 Q1,65.865,58.421,70.568,0.0231,0,Low,10.849,8.406,12.979,67.3,70.16,59.197,69.626
+146,JPN-R02,Japan Region 02,JPN,Japan,High income,Bismarck,Urban,2024 Q4,62.4,10.9,38.1826,2025 Q1,66.163,58.719,70.866,0.0142,0,Low,10.757,8.314,12.887,63.4,69.313,58.35,68.779
+147,JPN-R03,Japan Region 03,JPN,Japan,High income,Bismarck,Mixed,2024 Q4,62.4,8.7,37.2542,2025 Q1,66.769,59.325,71.472,0.0135,0,Low,9.827,7.384,11.957,65.7,70.714,59.751,70.18
+148,JPN-R04,Japan Region 04,JPN,Japan,High income,Bismarck,Rural,2024 Q4,76.2,10.1,40.2635,2025 Q1,75.442,67.998,80.145,0.0366,0,Low,10.854,8.411,12.984,57.1,64.382,53.419,63.848
+149,JPN-R05,Japan Region 05,JPN,Japan,High income,Bismarck,Metropolitan,2024 Q4,64.2,9.4,38.0267,2025 Q1,66.348,58.904,71.051,0.0112,0,Low,10.025,7.582,12.155,62.9,69.32,58.357,68.785
+150,JPN-R06,Japan Region 06,JPN,Japan,High income,Bismarck,Urban,2024 Q4,63.9,9.2,35.3068,2025 Q1,69.369,61.925,74.072,0.0167,0,Low,9.741,7.298,11.871,61.5,69.932,58.969,69.397
+151,JPN-R07,Japan Region 07,JPN,Japan,High income,Bismarck,Mixed,2024 Q4,63.8,10.3,36.577,2025 Q1,65.849,58.405,70.552,0.0061,0,Low,10.764,8.321,12.894,60.6,67.763,56.801,67.229
+152,JPN-R08,Japan Region 08,JPN,Japan,High income,Bismarck,Rural,2024 Q4,58.9,12.0,38.985,2025 Q1,63.364,55.92,68.068,0.0052,0,Low,12.098,9.654,14.228,66.4,71.681,60.719,71.147
+153,KOR-R01,South Korea Region 01,KOR,South Korea,High income,National Health Insurance,Metropolitan,2024 Q4,73.6,13.6,44.5816,2025 Q1,74.322,66.878,79.026,0.0502,0,Low,13.326,10.883,15.456,60.4,65.79,54.828,65.256
+154,KOR-R02,South Korea Region 02,KOR,South Korea,High income,National Health Insurance,Urban,2024 Q4,75.3,13.3,39.8251,2025 Q1,77.294,69.85,81.998,0.128,0,Low,13.214,10.771,15.344,51.6,60.514,49.551,59.98
+155,KOR-R03,South Korea Region 03,KOR,South Korea,High income,National Health Insurance,Mixed,2024 Q4,81.2,14.2,45.9342,2025 Q1,79.203,71.759,83.906,0.1164,0,Low,15.47,13.027,17.6,55.9,62.987,52.024,62.453
+156,KOR-R04,South Korea Region 04,KOR,South Korea,High income,National Health Insurance,Rural,2024 Q4,77.5,12.2,44.5952,2025 Q1,77.12,69.676,81.823,0.0604,0,Low,13.16,10.717,15.29,56.6,64.444,53.481,63.91
+157,KOR-R05,South Korea Region 05,KOR,South Korea,High income,National Health Insurance,Metropolitan,2024 Q4,75.0,13.5,43.8604,2025 Q1,76.153,68.709,80.857,0.103,0,Low,14.445,12.001,16.575,61.2,67.433,56.47,66.899
+158,KOR-R06,South Korea Region 06,KOR,South Korea,High income,National Health Insurance,Urban,2024 Q4,76.3,14.9,47.6964,2025 Q1,77.768,70.325,82.472,0.1398,0,Moderate,14.558,12.115,16.688,59.3,65.397,54.434,64.862
+159,KOR-R07,South Korea Region 07,KOR,South Korea,High income,National Health Insurance,Mixed,2024 Q4,75.1,14.4,43.9999,2025 Q1,77.265,69.821,81.969,0.0563,0,Low,14.406,11.963,16.536,57.7,63.43,52.468,62.896
+160,KOR-R08,South Korea Region 08,KOR,South Korea,High income,National Health Insurance,Rural,2024 Q4,74.8,17.9,45.1501,2025 Q1,77.056,69.613,81.76,0.0581,0,Low,16.741,14.298,18.871,61.0,68.572,57.609,68.038
+161,BRA-R01,Brazil Region 01,BRA,Brazil,Upper middle income,Beveridge,Metropolitan,2024 Q4,73.8,17.1,40.8631,2025 Q1,76.164,68.72,80.868,0.0949,0,Low,16.853,14.41,18.983,61.0,67.604,56.641,67.069
+162,BRA-R02,Brazil Region 02,BRA,Brazil,Upper middle income,Beveridge,Urban,2024 Q4,78.7,17.6,45.3316,2025 Q1,78.08,70.636,82.783,0.1284,0,Low,17.94,15.496,20.07,63.7,70.042,59.079,69.508
+163,BRA-R03,Brazil Region 03,BRA,Brazil,Upper middle income,Beveridge,Mixed,2024 Q4,82.9,16.9,49.0077,2025 Q1,82.23,74.786,86.933,0.1407,0,Moderate,16.151,13.708,18.281,61.3,67.357,56.394,66.822
+164,BRA-R04,Brazil Region 04,BRA,Brazil,Upper middle income,Beveridge,Rural,2024 Q4,78.6,14.4,43.4213,2025 Q1,78.838,71.394,83.541,0.0506,0,Low,15.436,12.992,17.566,64.9,71.454,60.491,70.92
+165,MEX-R01,Mexico Region 01,MEX,Mexico,Upper middle income,Bismarck,Metropolitan,2024 Q4,72.3,14.9,39.6612,2025 Q1,73.122,65.678,77.826,0.0246,0,Low,14.482,12.038,16.612,70.1,73.879,62.916,73.344
+166,MEX-R02,Mexico Region 02,MEX,Mexico,Upper middle income,Bismarck,Urban,2024 Q4,70.1,12.2,33.9934,2025 Q1,70.594,63.15,75.297,0.0213,0,Low,12.573,10.13,14.703,61.1,65.889,54.926,65.354
+167,MEX-R03,Mexico Region 03,MEX,Mexico,Upper middle income,Bismarck,Mixed,2024 Q4,63.8,13.6,31.6916,2025 Q1,66.297,58.854,71.001,0.0124,0,Low,13.098,10.655,15.228,56.8,65.594,54.631,65.06
+168,MEX-R04,Mexico Region 04,MEX,Mexico,Upper middle income,Bismarck,Rural,2024 Q4,75.9,12.2,36.9393,2025 Q1,75.133,67.689,79.836,0.0502,0,Low,13.278,10.835,15.408,62.2,65.058,54.095,64.523
+169,TUR-R01,Türkiye Region 01,TUR,Türkiye,Upper middle income,Bismarck,Metropolitan,2024 Q4,76.5,9.9,35.3816,2025 Q1,75.981,68.537,80.684,0.0891,0,Low,11.195,8.752,13.325,64.2,69.89,58.927,69.355
+170,TUR-R02,Türkiye Region 02,TUR,Türkiye,Upper middle income,Bismarck,Urban,2024 Q4,75.3,15.5,36.574,2025 Q1,76.454,69.01,81.158,0.076,0,Low,15.615,13.172,17.745,62.6,67.03,56.067,66.495
+171,TUR-R03,Türkiye Region 03,TUR,Türkiye,Upper middle income,Bismarck,Mixed,2024 Q4,73.7,13.8,36.228,2025 Q1,72.348,64.904,77.051,0.0473,0,Low,14.058,11.615,16.188,62.1,65.125,54.162,64.59
+172,TUR-R04,Türkiye Region 04,TUR,Türkiye,Upper middle income,Bismarck,Rural,2024 Q4,66.4,14.9,33.2056,2025 Q1,70.363,62.919,75.066,0.032,0,Low,14.556,12.112,16.686,65.6,70.185,59.222,69.651
+173,CHN-R01,China Region 01,CHN,China,Upper middle income,National Health Insurance,Metropolitan,2024 Q4,63.9,8.9,35.205,2025 Q1,65.972,58.528,70.675,0.0097,0,Low,10.845,8.401,12.975,61.4,68.684,57.721,68.15
+174,CHN-R02,China Region 02,CHN,China,Upper middle income,National Health Insurance,Urban,2024 Q4,66.0,10.0,36.3598,2025 Q1,70.524,63.08,75.227,0.0203,0,Low,10.85,8.407,12.98,65.3,69.779,58.816,69.245
+175,CHN-R03,China Region 03,CHN,China,Upper middle income,National Health Insurance,Mixed,2024 Q4,65.9,12.0,34.0569,2025 Q1,70.187,62.743,74.891,0.0097,0,Low,12.756,10.313,14.886,62.4,67.056,56.093,66.521
+176,CHN-R04,China Region 04,CHN,China,Upper middle income,National Health Insurance,Rural,2024 Q4,69.0,12.4,44.1189,2025 Q1,70.724,63.28,75.427,0.0334,0,Low,12.35,9.907,14.48,74.1,77.524,66.562,76.99
+177,ZAF-R01,South Africa Region 01,ZAF,South Africa,Upper middle income,Beveridge,Metropolitan,2024 Q4,74.2,15.3,38.0029,2025 Q1,73.817,66.374,78.521,0.0414,0,Low,16.906,14.463,19.036,62.8,68.182,57.219,67.648
+178,ZAF-R02,South Africa Region 02,ZAF,South Africa,Upper middle income,Beveridge,Urban,2024 Q4,68.5,18.0,35.766,2025 Q1,71.65,64.206,76.354,0.0213,0,Low,17.957,15.514,20.087,59.2,67.59,56.627,67.056
+179,ZAF-R03,South Africa Region 03,ZAF,South Africa,Upper middle income,Beveridge,Mixed,2024 Q4,73.4,18.9,40.2548,2025 Q1,72.964,65.52,77.668,0.029,0,Low,19.9,17.457,22.03,64.5,71.171,60.208,70.637
+180,ZAF-R04,South Africa Region 04,ZAF,South Africa,Upper middle income,Beveridge,Rural,2024 Q4,75.1,17.7,42.504,2025 Q1,76.591,69.147,81.294,0.0837,0,Low,16.206,13.763,18.336,67.4,72.32,61.357,71.785
+181,IND-R01,India Region 01,IND,India,Lower middle income,Out-of-Pocket Led,Metropolitan,2024 Q4,68.0,14.2,38.4251,2025 Q1,70.441,62.997,75.144,0.0225,0,Low,14.899,12.456,17.029,66.3,70.058,59.095,69.524
+182,IND-R02,India Region 02,IND,India,Lower middle income,Out-of-Pocket Led,Urban,2024 Q4,67.0,12.4,39.8784,2025 Q1,66.25,58.806,70.954,0.0191,0,Low,13.123,10.68,15.253,66.8,71.726,60.763,71.192
+183,IND-R03,India Region 03,IND,India,Lower middle income,Out-of-Pocket Led,Mixed,2024 Q4,65.0,16.6,38.5042,2025 Q1,64.87,57.426,69.573,0.0232,0,Low,16.74,14.296,18.87,61.7,67.139,56.176,66.604
+184,IND-R04,India Region 04,IND,India,Lower middle income,Out-of-Pocket Led,Rural,2024 Q4,60.1,13.1,35.2784,2025 Q1,63.3,55.857,68.004,0.0141,0,Low,13.316,10.873,15.446,66.7,71.332,60.369,70.797
+185,NGA-R01,Nigeria Region 01,NGA,Nigeria,Lower middle income,Out-of-Pocket Led,Metropolitan,2024 Q4,72.5,15.5,37.3561,2025 Q1,69.621,62.177,74.324,0.0409,0,Low,16.173,13.73,18.303,59.3,68.265,57.302,67.731
+186,NGA-R02,Nigeria Region 02,NGA,Nigeria,Lower middle income,Out-of-Pocket Led,Urban,2024 Q4,64.0,13.1,30.7893,2025 Q1,65.441,57.997,70.144,0.0172,0,Low,13.383,10.94,15.513,59.6,67.304,56.341,66.77
+187,NGA-R03,Nigeria Region 03,NGA,Nigeria,Lower middle income,Out-of-Pocket Led,Mixed,2024 Q4,63.3,13.4,31.0584,2025 Q1,67.812,60.368,72.516,0.0179,0,Low,13.703,11.26,15.833,60.5,68.982,58.019,68.448
+188,NGA-R04,Nigeria Region 04,NGA,Nigeria,Lower middle income,Out-of-Pocket Led,Rural,2024 Q4,66.7,13.8,39.1581,2025 Q1,65.008,57.564,69.711,0.0227,0,Low,13.757,11.314,15.887,65.6,72.083,61.12,71.548
+189,KEN-R01,Kenya Region 01,KEN,Kenya,Lower middle income,National Health Insurance,Metropolitan,2024 Q4,77.2,12.9,43.5038,2025 Q1,74.006,66.562,78.71,0.0716,0,Low,14.412,11.969,16.542,62.0,68.777,57.814,68.242
+190,KEN-R02,Kenya Region 02,KEN,Kenya,Lower middle income,National Health Insurance,Urban,2024 Q4,71.1,14.0,31.0274,2025 Q1,71.14,63.696,75.843,0.0279,0,Low,14.71,12.267,16.84,48.8,60.218,49.255,59.684
+191,KEN-R03,Kenya Region 03,KEN,Kenya,Lower middle income,National Health Insurance,Mixed,2024 Q4,72.9,12.7,39.4822,2025 Q1,71.774,64.331,76.478,0.0659,0,Low,14.305,11.861,16.435,66.1,70.782,59.82,70.248
+192,KEN-R04,Kenya Region 04,KEN,Kenya,Lower middle income,National Health Insurance,Rural,2024 Q4,68.9,12.6,36.5858,2025 Q1,71.044,63.6,75.748,0.0254,0,Low,13.242,10.799,15.372,64.1,70.567,59.604,70.033
+193,EGY-R01,Egypt Region 01,EGY,Egypt,Lower middle income,Out-of-Pocket Led,Metropolitan,2024 Q4,50.2,9.2,25.0779,2025 Q1,53.214,45.77,57.917,0.0006,0,Low,9.83,7.386,11.96,64.6,70.65,59.688,70.116
+194,EGY-R02,Egypt Region 02,EGY,Egypt,Lower middle income,Out-of-Pocket Led,Urban,2024 Q4,48.4,8.8,28.6391,2025 Q1,50.915,43.471,55.618,0.0004,0,Low,9.791,7.347,11.921,71.4,73.656,62.693,73.122
+195,EGY-R03,Egypt Region 03,EGY,Egypt,Lower middle income,Out-of-Pocket Led,Mixed,2024 Q4,58.0,9.2,27.2511,2025 Q1,57.803,50.359,62.506,0.0015,0,Low,10.238,7.794,12.368,61.8,67.374,56.411,66.84
+196,EGY-R04,Egypt Region 04,EGY,Egypt,Lower middle income,Out-of-Pocket Led,Rural,2024 Q4,50.0,9.9,23.7448,2025 Q1,55.868,48.424,60.572,0.0005,0,Low,10.565,8.122,12.695,59.7,64.559,53.596,64.024
+197,ETH-R01,Ethiopia Region 01,ETH,Ethiopia,Low income,Out-of-Pocket Led,Metropolitan,2024 Q4,69.3,15.1,41.1993,2025 Q1,66.221,58.777,70.925,0.0177,0,Low,16.36,13.916,18.49,61.0,68.066,57.104,67.532
+198,ETH-R02,Ethiopia Region 02,ETH,Ethiopia,Low income,Out-of-Pocket Led,Urban,2024 Q4,61.7,16.3,31.5903,2025 Q1,65.522,58.078,70.225,0.0127,0,Low,16.635,14.192,18.765,56.2,63.828,52.865,63.294
+199,ETH-R03,Ethiopia Region 03,ETH,Ethiopia,Low income,Out-of-Pocket Led,Mixed,2024 Q4,61.1,12.7,33.9952,2025 Q1,62.335,54.892,67.039,0.0047,0,Low,14.054,11.611,16.184,61.6,67.752,56.789,67.218
+200,ETH-R04,Ethiopia Region 04,ETH,Ethiopia,Low income,Out-of-Pocket Led,Rural,2024 Q4,66.7,12.9,34.1232,2025 Q1,69.092,61.648,73.795,0.0135,0,Low,13.292,10.849,15.422,59.7,65.38,54.417,64.845
+201,UGA-R01,Uganda Region 01,UGA,Uganda,Low income,Out-of-Pocket Led,Metropolitan,2024 Q4,56.9,16.2,33.9139,2025 Q1,61.502,54.058,66.205,0.0025,0,Low,16.345,13.902,18.475,63.1,67.969,57.007,67.435
+202,UGA-R02,Uganda Region 02,UGA,Uganda,Low income,Out-of-Pocket Led,Urban,2024 Q4,66.6,11.8,40.5207,2025 Q1,64.448,57.005,69.152,0.0076,0,Low,12.129,9.686,14.259,68.6,73.94,62.977,73.405
+203,UGA-R03,Uganda Region 03,UGA,Uganda,Low income,Out-of-Pocket Led,Mixed,2024 Q4,70.6,16.9,45.793,2025 Q1,66.423,58.979,71.126,0.0087,0,Low,17.722,15.279,19.852,64.8,69.525,58.562,68.991
+204,UGA-R04,Uganda Region 04,UGA,Uganda,Low income,Out-of-Pocket Led,Rural,2024 Q4,63.1,12.8,37.6278,2025 Q1,63.806,56.362,68.509,0.0021,0,Low,13.524,11.08,15.654,66.3,70.257,59.294,69.723
+205,MWI-R01,Malawi Region 01,MWI,Malawi,Low income,Beveridge,Metropolitan,2024 Q4,57.9,12.9,33.426,2025 Q1,59.099,51.655,63.803,0.003,0,Low,14.19,11.747,16.32,57.7,65.69,54.728,65.156
+206,MWI-R02,Malawi Region 02,MWI,Malawi,Low income,Beveridge,Urban,2024 Q4,59.8,17.5,35.4013,2025 Q1,60.4,52.956,65.104,0.0023,0,Low,17.461,15.017,19.591,58.4,65.509,54.547,64.975
+207,MWI-R03,Malawi Region 03,MWI,Malawi,Low income,Beveridge,Mixed,2024 Q4,64.4,11.2,36.9609,2025 Q1,63.205,55.761,67.908,0.0061,0,Low,13.198,10.755,15.328,66.2,70.946,59.983,70.411
+208,MWI-R04,Malawi Region 04,MWI,Malawi,Low income,Beveridge,Rural,2024 Q4,62.7,12.2,37.9612,2025 Q1,60.475,53.031,65.178,0.0023,0,Low,13.495,11.052,15.625,65.7,71.206,60.243,70.672
+209,RWA-R01,Rwanda Region 01,RWA,Rwanda,Low income,National Health Insurance,Metropolitan,2024 Q4,52.9,12.0,24.977,2025 Q1,60.0,52.556,64.704,0.0016,0,Low,12.126,9.683,14.256,53.2,62.053,51.09,61.519
+210,RWA-R02,Rwanda Region 02,RWA,Rwanda,Low income,National Health Insurance,Urban,2024 Q4,56.0,11.6,34.6023,2025 Q1,56.824,49.38,61.527,0.0013,0,Low,12.673,10.23,14.803,65.6,69.93,58.967,69.395
+211,RWA-R03,Rwanda Region 03,RWA,Rwanda,Low income,National Health Insurance,Mixed,2024 Q4,49.9,8.4,26.0188,2025 Q1,56.82,49.376,61.523,0.0008,0,Low,9.264,6.821,11.394,63.3,66.906,55.944,66.372
+212,RWA-R04,Rwanda Region 04,RWA,Rwanda,Low income,National Health Insurance,Rural,2024 Q4,60.3,10.0,36.6986,2025 Q1,59.267,51.823,63.97,0.0031,0,Low,10.324,7.881,12.454,65.1,67.059,56.097,66.525

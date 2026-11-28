@@ -1,0 +1,199 @@
+{
+  "has_measured_data": true,
+  "is_valid": true,
+  "provenance": "USER_SUPPLIED_OPERATIONAL_DATA",
+  "provenance_label": "User-supplied operational data",
+  "validation": {
+    "is_valid": true,
+    "errors": [],
+    "warnings": [],
+    "rows_submitted": 4,
+    "valid_rows": 4,
+    "duplicate_rows": 0
+  },
+  "summary": {
+    "source_filename": "sample_procurement_template.csv",
+    "analyzed_at_utc": "2026-11-28T15:48:02.023941+00:00",
+    "total_valid_orders": 4,
+    "total_expenditure_usd": 131000.0,
+    "total_quantity_ordered": 6100.0,
+    "total_quantity_received": 5930.0,
+    "total_unfulfilled_quantity": 170.0,
+    "overall_fill_rate_pct": 97.21,
+    "delivered_orders_evaluated": 4,
+    "mean_delivery_delay_days": 2.0,
+    "on_time_delivery_rate_pct": 50.0,
+    "supplier_concentration_hhi": 3699.28,
+    "savings_claim_notice": "No procurement savings claimed: no validated pre-intervention baseline prices were supplied."
+  },
+  "expenditure_trends": [
+    {
+      "order_month": "2024-10",
+      "orders_count": 2,
+      "expenditure_usd": 90500.0,
+      "quantity_ordered": 4000,
+      "quantity_received": 3920,
+      "unfulfilled_quantity": 80,
+      "mean_delay_days": 1.5
+    },
+    {
+      "order_month": "2024-11",
+      "orders_count": 2,
+      "expenditure_usd": 40500.0,
+      "quantity_ordered": 2100,
+      "quantity_received": 2010,
+      "unfulfilled_quantity": 90,
+      "mean_delay_days": 2.5
+    }
+  ],
+  "by_supplier": [
+    {
+      "supplier_name": "SafeCare Logistics",
+      "orders_count": 1,
+      "quantity_ordered": 3000,
+      "quantity_received": 3000,
+      "unfulfilled_quantity": 0,
+      "total_expenditure_usd": 72000.0,
+      "mean_fill_rate_pct": 100.0,
+      "mean_delay_days": -1.0,
+      "on_time_rate_pct": 100.0,
+      "expenditure_share_pct": 54.96
+    },
+    {
+      "supplier_name": "MediTech GmbH",
+      "orders_count": 1,
+      "quantity_ordered": 1500,
+      "quantity_received": 1500,
+      "unfulfilled_quantity": 0,
+      "total_expenditure_usd": 21300.0,
+      "mean_fill_rate_pct": 100.0,
+      "mean_delay_days": 0.0,
+      "on_time_rate_pct": 100.0,
+      "expenditure_share_pct": 16.26
+    },
+    {
+      "supplier_name": "BioCold Europe",
+      "orders_count": 1,
+      "quantity_ordered": 600,
+      "quantity_received": 510,
+      "unfulfilled_quantity": 90,
+      "total_expenditure_usd": 19200.0,
+      "mean_fill_rate_pct": 85.0,
+      "mean_delay_days": 5.0,
+      "on_time_rate_pct": 0.0,
+      "expenditure_share_pct": 14.66
+    },
+    {
+      "supplier_name": "MedSupply UK",
+      "orders_count": 1,
+      "quantity_ordered": 1000,
+      "quantity_received": 920,
+      "unfulfilled_quantity": 80,
+      "total_expenditure_usd": 18500.0,
+      "mean_fill_rate_pct": 92.0,
+      "mean_delay_days": 4.0,
+      "on_time_rate_pct": 0.0,
+      "expenditure_share_pct": 14.12
+    }
+  ],
+  "by_category": [
+    {
+      "item_category": "Antimicrobials",
+      "orders_count": 1,
+      "quantity_ordered": 1000,
+      "quantity_received": 920,
+      "unfulfilled_quantity": 80,
+      "expenditure_usd": 18500.0,
+      "mean_unit_price_usd": 18.5,
+      "min_unit_price_usd": 18.5,
+      "max_unit_price_usd": 18.5
+    },
+    {
+      "item_category": "Cold-Chain Biologics",
+      "orders_count": 1,
+      "quantity_ordered": 600,
+      "quantity_received": 510,
+      "unfulfilled_quantity": 90,
+      "expenditure_usd": 19200.0,
+      "mean_unit_price_usd": 32.0,
+      "min_unit_price_usd": 32.0,
+      "max_unit_price_usd": 32.0
+    },
+    {
+      "item_category": "PPE & Consumables",
+      "orders_count": 1,
+      "quantity_ordered": 3000,
+      "quantity_received": 3000,
+      "unfulfilled_quantity": 0,
+      "expenditure_usd": 72000.0,
+      "mean_unit_price_usd": 24.0,
+      "min_unit_price_usd": 24.0,
+      "max_unit_price_usd": 24.0
+    },
+    {
+      "item_category": "Surgical Supplies",
+      "orders_count": 1,
+      "quantity_ordered": 1500,
+      "quantity_received": 1500,
+      "unfulfilled_quantity": 0,
+      "expenditure_usd": 21300.0,
+      "mean_unit_price_usd": 14.2,
+      "min_unit_price_usd": 14.2,
+      "max_unit_price_usd": 14.2
+    }
+  ],
+  "preview_rows": [
+    {
+      "purchase_order_id": "PO-2024-101",
+      "system_code": "GBR-R01",
+      "order_date": "2024-10-05",
+      "item_code": "MED-001",
+      "item_category": "Antimicrobials",
+      "quantity_ordered": 1000,
+      "quantity_received": 920,
+      "unfulfilled_quantity": 80,
+      "effective_order_value_usd": 18500.0,
+      "supplier_name": "MedSupply UK",
+      "delivery_delay_days": 4
+    },
+    {
+      "purchase_order_id": "PO-2024-102",
+      "system_code": "GBR-R02",
+      "order_date": "2024-10-12",
+      "item_code": "PPE-014",
+      "item_category": "PPE & Consumables",
+      "quantity_ordered": 3000,
+      "quantity_received": 3000,
+      "unfulfilled_quantity": 0,
+      "effective_order_value_usd": 72000.0,
+      "supplier_name": "SafeCare Logistics",
+      "delivery_delay_days": -1
+    },
+    {
+      "purchase_order_id": "PO-2024-103",
+      "system_code": "FRA-R01",
+      "order_date": "2024-11-02",
+      "item_code": "INS-009",
+      "item_category": "Cold-Chain Biologics",
+      "quantity_ordered": 600,
+      "quantity_received": 510,
+      "unfulfilled_quantity": 90,
+      "effective_order_value_usd": 19200.0,
+      "supplier_name": "BioCold Europe",
+      "delivery_delay_days": 5
+    },
+    {
+      "purchase_order_id": "PO-2024-104",
+      "system_code": "DEU-R01",
+      "order_date": "2024-11-10",
+      "item_code": "SRG-022",
+      "item_category": "Surgical Supplies",
+      "quantity_ordered": 1500,
+      "quantity_received": 1500,
+      "unfulfilled_quantity": 0,
+      "effective_order_value_usd": 21300.0,
+      "supplier_name": "MediTech GmbH",
+      "delivery_delay_days": 0
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "has_measured_data": true,
+  "is_valid": true,
+  "provenance": "USER_SUPPLIED_OPERATIONAL_DATA",
+  "factor_provenance": "EXTERNALLY_SOURCED_REFERENCE_DATA",
+  "provenance_label": "User-supplied operational data + documented emission factors",
+  "boundary_disclosure": {
+    "included_sources": [
+      "Electricity consumption (Scope 2 operational proxy)",
+      "On-site fuel combustion (Scope 1 operational proxy)",
+      "Clinical & general waste treatment"
+    ],
+    "excluded_sources": [
+      "Anaesthetic gases & metered-dose inhalers (not measured in template)",
+      "Upstream pharmaceutical & medical device supply chain (Scope 3 not measured)",
+      "Staff & patient travel (not measured)"
+    ],
+    "statement": "Partial operational emissions covering ONLY included categories with documented emission factors ? NOT a complete hospital Scope 1/2/3 carbon footprint."
+  },
+  "factor_governance": [
+    {
+      "source_name": "ADEME Base Carbone 2024",
+      "reference": "User-supplied CSV emission_factor_source column",
+      "date": "2026-11-28",
+      "units": "kgCO2e/kWh (electricity), kgCO2e/L (fuel), kgCO2e/kg (waste)",
+      "geographic_applicability": "Applies strictly to systems explicitly tagged with this source in uploaded records"
+    },
+    {
+      "source_name": "UBA Germany Grid Factors 2024",
+      "reference": "User-supplied CSV emission_factor_source column",
+      "date": "2026-11-28",
+      "units": "kgCO2e/kWh (electricity), kgCO2e/L (fuel), kgCO2e/kg (waste)",
+      "geographic_applicability": "Applies strictly to systems explicitly tagged with this source in uploaded records"
+    },
+    {
+      "source_name": "UK DESNZ 2024 Conversion Factors",
+      "reference": "User-supplied CSV emission_factor_source column",
+      "date": "2026-11-28",
+      "units": "kgCO2e/kWh (electricity), kgCO2e/L (fuel), kgCO2e/kg (waste)",
+      "geographic_applicability": "Applies strictly to systems explicitly tagged with this source in uploaded records"
+    }
+  ],
+  "validation": {
+    "is_valid": true,
+    "errors": [],
+    "warnings": [],
+    "rows_submitted": 4,
+    "valid_rows": 4,
+    "duplicate_rows": 0
+  },
+  "summary": {
+    "source_filename": "sample_environmental_metrics_template.csv",
+    "analyzed_at_utc": "2026-11-28T15:48:10.251307+00:00",
+    "total_valid_records": 4,
+    "systems_covered": 3,
+    "total_electricity_kwh": 1640000.0,
+    "total_fuel_litres": 69500.0,
+    "total_water_m3": 38500.0,
+    "total_clinical_waste_kg": 54600.0,
+    "total_general_waste_kg": 101300.0,
+    "total_recycled_waste_kg": 55400.0,
+    "overall_recycling_rate_pct": 26.22,
+    "electricity_emissions_kgco2e": 362215.0,
+    "fuel_emissions_kgco2e": 186260.0,
+    "waste_emissions_kgco2e": 71714.0,
+    "total_measured_operational_emissions_kgco2e": 620189.0,
+    "mean_emissions_kgco2e_per_patient_activity": 3.9571,
+    "footprint_boundary_statement": "Partial operational emissions covering ONLY included categories with documented emission factors ? NOT a complete hospital Scope 1/2/3 carbon footprint."
+  },
+  "trends": [
+    {
+      "reporting_period": "2024-Q3",
+      "systems_reporting": 1,
+      "electricity_kwh": 420000,
+      "fuel_litres": 18500,
+      "water_m3": 9800,
+      "clinical_waste_kg": 14200,
+      "general_waste_kg": 26500,
+      "recycled_waste_kg": 11800,
+      "total_waste_kg": 52500.0,
+      "electricity_emissions_kgco2e": 86940.0,
+      "fuel_emissions_kgco2e": 49580.0,
+      "waste_emissions_kgco2e": 18722.0,
+      "total_emissions_kgco2e": 155242.0,
+      "mean_emissions_intensity": 4.03,
+      "recycled_waste_pct": 22.48
+    },
+    {
+      "reporting_period": "2024-Q4",
+      "systems_reporting": 3,
+      "electricity_kwh": 1220000,
+      "fuel_litres": 51000,
+      "water_m3": 28700,
+      "clinical_waste_kg": 40400,
+      "general_waste_kg": 74800,
+      "recycled_waste_kg": 43600,
+      "total_waste_kg": 158800.0,
+      "electricity_emissions_kgco2e": 275275.0,
+      "fuel_emissions_kgco2e": 136680.0,
+      "waste_emissions_kgco2e": 52992.0,
+      "total_emissions_kgco2e": 464947.0,
+      "mean_emissions_intensity": 3.93,
+      "recycled_waste_pct": 27.46
+    }
+  ],
+  "by_system": [
+    {
+      "system_code": "DEU-R01",
+      "periods": 1,
+      "electricity_kwh": 450000,
+      "fuel_litres": 19800,
+      "water_m3": 10400,
+      "total_waste_kg": 59100.0,
+      "recycled_waste_kg": 15800,
+      "total_emissions_kgco2e": 243982.0,
+      "mean_emissions_intensity": 5.92,
+      "recycled_waste_pct": 26.73
+    },
+    {
+      "system_code": "FRA-R01",
+      "periods": 1,
+      "electricity_kwh": 365000,
+      "fuel_litres": 14000,
+      "water_m3": 8900,
+      "total_waste_kg": 48200.0,
+      "recycled_waste_kg": 14200,
+      "total_emissions_kgco2e": 73600.0,
+      "mean_emissions_intensity": 2.11,
+      "recycled_waste_pct": 29.46
+    },
+    {
+      "system_code": "GBR-R01",
+      "periods": 2,
+      "electricity_kwh": 825000,
+      "fuel_litres": 35700,
+      "water_m3": 19200,
+      "total_waste_kg": 104000.0,
+      "recycled_waste_kg": 25400,
+      "total_emissions_kgco2e": 302607.0,
+      "mean_emissions_intensity": 3.9,
+      "recycled_waste_pct": 24.42
+    }
+  ],
+  "preview_rows": [
+    {
+      "system_code": "GBR-R01",
+      "reporting_period": "2024-Q3",
+      "electricity_consumption_kwh": 420000,
+      "fuel_consumption_litres": 18500,
+      "water_consumption_m3": 9800,
+      "total_waste_kg": 52500.0,
+      "recycled_waste_pct": 22.48,
+      "total_measured_operational_emissions_kgco2e": 155242.0,
+      "emissions_kgco2e_per_patient_activity": 4.0323,
+      "emission_factor_source": "UK DESNZ 2024 Conversion Factors"
+    },
+    {
+      "system_code": "GBR-R01",
+      "reporting_period": "2024-Q4",
+      "electricity_consumption_kwh": 405000,
+      "fuel_consumption_litres": 17200,
+      "water_consumption_m3": 9400,
+      "total_waste_kg": 51500.0,
+      "recycled_waste_pct": 26.41,
+      "total_measured_operational_emissions_kgco2e": 147365.0,
+      "emissions_kgco2e_per_patient_activity": 3.7593,
+      "emission_factor_source": "UK DESNZ 2024 Conversion Factors"
+    },
+    {
+      "system_code": "FRA-R01",
+      "reporting_period": "2024-Q4",
+      "electricity_consumption_kwh": 365000,
+      "fuel_consumption_litres": 14000,
+      "water_consumption_m3": 8900,
+      "total_waste_kg": 48200.0,
+      "recycled_waste_pct": 29.46,
+      "total_measured_operational_emissions_kgco2e": 73600.0,
+      "emissions_kgco2e_per_patient_activity": 2.1149,
+      "emission_factor_source": "ADEME Base Carbone 2024"
+    },
+    {
+      "system_code": "DEU-R01",
+      "reporting_period": "2024-Q4",
+      "electricity_consumption_kwh": 450000,
+      "fuel_consumption_litres": 19800,
+      "water_consumption_m3": 10400,
+      "total_waste_kg": 59100.0,
+      "recycled_waste_pct": 26.73,
+      "total_measured_operational_emissions_kgco2e": 243982.0,
+      "emissions_kgco2e_per_patient_activity": 5.9219,
+      "emission_factor_source": "UBA Germany Grid Factors 2024"
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fusion Health — AI Capacity & Zero-Waste Operations Copilot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans">
+  <!-- Top Bar -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-emerald-500 flex items-center justify-center font-bold text-slate-950">FH</div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">Fusion Health <span class="text-emerald-400 text-xs font-semibold uppercase ml-1 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700">AI Copilot</span></h1>
+          <p class="text-xs text-slate-400">Healthcare Capacity, Resource Efficiency & SDG-12 Zero-Waste Allocator · Team Fusion</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <label for="countrySelect" class="text-xs text-slate-300 font-medium">Scope:</label>
+        <select id="countrySelect" class="bg-slate-800 border border-slate-700 text-sm rounded-lg px-3 py-1.5 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+          <option value="ALL">All 32 Countries (212 Regions)</option>
+          {% for c in countries %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+        <a href="/docs" target="_blank" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg text-emerald-300 font-medium">REST API /docs</a>
+      </div>
+    </div>
+    <!-- Tabs -->
+    <div class="max-w-7xl mx-auto px-4 flex gap-2 border-t border-slate-800 overflow-x-auto">
+      <button onclick="switchTab('pulse')" id="tab-pulse" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-emerald-400 text-emerald-400">1. System Pulse & Recovery</button>
+      <button onclick="switchTab('efficiency')" id="tab-efficiency" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white">2. Efficiency & Archetypes</button>
+      <button onclick="switchTab('forecast')" id="tab-forecast" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white">3. 2025 Q1 ML Forecaster</button>
+      <button onclick="switchTab('allocator')" id="tab-allocator" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-white">4. JEV Zero-Waste Allocator</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- Top KPI Strip -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-slate-500 uppercase">2024 Mean ICU / Wait</p>
+        <p class="text-2xl font-bold mt-1 text-slate-900"><span id="kpi-icu">--</span>% <span class="text-sm font-normal text-slate-500">/ <span id="kpi-wait">--</span> wks</span></p>
+        <p class="text-xs text-slate-500 mt-1">Regions monitored: <span id="kpi-regions" class="font-semibold">--</span></p>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-slate-500 uppercase">Composite Strain Score</p>
+        <p class="text-2xl font-bold mt-1 text-amber-600"><span id="kpi-strain">--</span> <span class="text-sm font-normal text-slate-400">/ 100</span></p>
+        <p class="text-xs text-slate-500 mt-1">ML Resource Efficiency: <span id="kpi-eff" class="font-semibold text-emerald-700">--</span>/100</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-slate-500 uppercase">Avoidable Bed-Days (2024)</p>
+        <p class="text-2xl font-bold mt-1 text-rose-600"><span id="kpi-days">--</span>M</p>
+        <p class="text-xs text-slate-500 mt-1">Excess ALOS + 30d readmission proxy</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-slate-500 uppercase">Modeled SDG-12 Footprint</p>
+        <p class="text-2xl font-bold mt-1 text-emerald-700"><span id="kpi-co2">--</span> kt CO<sub>2</sub>e</p>
+        <p class="text-xs text-slate-500 mt-1">Clinical waste proxy: <span id="kpi-waste" class="font-semibold">--</span> kt/yr</p>
+      </div>
+    </section>
+
+    <!-- TAB 1: SYSTEM PULSE -->
+    <section id="panel-pulse" class="tab-panel space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+          <h2 class="font-bold text-slate-800 mb-1">Pandemic Shock & Acute Care Recovery (2018–2024)</h2>
+          <p class="text-xs text-slate-500 mb-2">Tracks ICU occupancy, ED 4-hour performance trough (2022 Q3), and elective waits.</p>
+          <div id="chart-quarterly" class="h-80"></div>
+        </div>
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+          <h2 class="font-bold text-slate-800 mb-1">UK vs. EU Structural Divergence (Elective Waits & Spending)</h2>
+          <p class="text-xs text-slate-500 mb-2">UK waits flipped from -1.1 wks vs. EU (2019) to +4.0 wks (2024) alongside a ~13.7% spend gap.</p>
+          <div id="chart-ukeu" class="h-80"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <h2 class="font-bold text-slate-800 mb-1">Workforce Strain: Clinical Vacancy Rate vs. Burnout Index</h2>
+        <p class="text-xs text-slate-500 mb-2">Annual Q4 staff survey across regions (pooled r = +0.58; strong positive slope across every income group).</p>
+        <div id="chart-workforce" class="h-80"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EFFICIENCY & ARCHETYPES -->
+    <section id="panel-efficiency" class="tab-panel hidden space-y-6">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+          <h2 class="font-bold text-slate-800 mb-1">ML Resource Efficiency vs. Health Spending (32 Countries, 2024)</h2>
+          <p class="text-xs text-slate-500 mb-2">Ridge residual efficiency score measures clinical throughput relative to spend, doctors, nurses & beds.</p>
+          <div id="chart-efficiency" class="h-96"></div>
+        </div>
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+          <h2 class="font-bold text-slate-800 mb-2">K-Means Recovery Archetypes</h2>
+          <p class="text-xs text-slate-500 mb-3">212 regions clustered by strain, efficiency, post-2019 wait delta, ALOS & burnout.</p>
+          <div id="archetype-cards" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 2025 Q1 ML FORECASTER -->
+    <section id="panel-forecast" class="tab-panel hidden space-y-6">
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-slate-900 text-white rounded-xl p-4">
+          <p class="text-xs uppercase text-emerald-400 font-semibold">ICU Occupancy Forecaster (2024 Holdout)</p>
+          <p class="text-2xl font-bold mt-1">MAE {{ metrics.icu.mae }}% <span class="text-sm text-emerald-400">(+{{ metrics.icu.improvement_pct }}% vs naive)</span></p>
+          <p class="text-xs text-slate-400 mt-1">RMSE: {{ metrics.icu.rmse }} · R²: {{ metrics.icu.r2 }}</p>
+        </div>
+        <div class="bg-slate-900 text-white rounded-xl p-4">
+          <p class="text-xs uppercase text-emerald-400 font-semibold">Elective Wait Forecaster (2024 Holdout)</p>
+          <p class="text-2xl font-bold mt-1">MAE {{ metrics.wait.mae }} wks <span class="text-sm text-emerald-400">(+{{ metrics.wait.improvement_pct }}% vs naive)</span></p>
+          <p class="text-xs text-slate-400 mt-1">RMSE: {{ metrics.wait.rmse }} · R²: {{ metrics.wait.r2 }}</p>
+        </div>
+        <div class="bg-slate-900 text-white rounded-xl p-4">
+          <p class="text-xs uppercase text-emerald-400 font-semibold">Composite Strain Forecaster (2024 Holdout)</p>
+          <p class="text-2xl font-bold mt-1">MAE {{ metrics.strain.mae }} pts <span class="text-sm text-emerald-400">(+{{ metrics.strain.improvement_pct }}% vs naive)</span></p>
+          <p class="text-xs text-slate-400 mt-1">RMSE: {{ metrics.strain.rmse }} · R²: {{ metrics.strain.r2 }}</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <h2 class="font-bold text-slate-800 mb-1">Top 25 Highest-Strain Regions Forecasted for 2025 Q1</h2>
+        <p class="text-xs text-slate-500 mb-3">HistGradientBoostingRegressor (chronological split, Q-1 / Q-4 lags + rolling trends).</p>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-600 uppercase">
+              <tr>
+                <th class="px-3 py-2">Region</th>
+                <th class="px-3 py-2">Country</th>
+                <th class="px-3 py-2">Archetype</th>
+                <th class="px-3 py-2">2024 ICU</th>
+                <th class="px-3 py-2 text-emerald-700">2025 Q1 Pred ICU</th>
+                <th class="px-3 py-2">2024 Wait</th>
+                <th class="px-3 py-2 text-emerald-700">2025 Q1 Pred Wait</th>
+                <th class="px-3 py-2 text-amber-700">Pred Strain</th>
+              </tr>
+            </thead>
+            <tbody id="forecast-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: JEV ZERO-WASTE ALLOCATOR -->
+    <section id="panel-allocator" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="font-bold text-slate-900 text-base">JEV Zero-Waste Surge Supply & Staffing Allocator</h2>
+            <p class="text-xs text-slate-500">4-Stage Deterministic Guardrail: enforces an anti-waste cap (prevents expired stock/over-procurement) + minimum equity floor (prevents regional starvation) with exact budget conservation.</p>
+          </div>
+          <button onclick="runAllocator()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2 rounded-lg shadow-sm">Run JEV Optimization</button>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5 bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700">Quarterly Surge Budget (Units): <span id="lbl-budget" class="text-emerald-700">1000</span></label>
+            <input id="inp-budget" type="range" min="100" max="5000" step="50" value="1000" oninput="document.getElementById('lbl-budget').textContent=this.value" class="w-full accent-emerald-600 mt-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700">Anti-Waste Cap Multiplier (× avg share): <span id="lbl-cap" class="text-emerald-700">1.6</span>x</label>
+            <input id="inp-cap" type="range" min="1.1" max="2.5" step="0.1" value="1.6" oninput="document.getElementById('lbl-cap').textContent=this.value" class="w-full accent-emerald-600 mt-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700">Equity Floor Multiplier (× avg share): <span id="lbl-floor" class="text-emerald-700">0.4</span>x</label>
+            <input id="inp-floor" type="range" min="0.1" max="0.8" step="0.05" value="0.4" oninput="document.getElementById('lbl-floor').textContent=this.value" class="w-full accent-emerald-600 mt-2" />
+          </div>
+        </div>
+      </div>
+
+      <!-- JEV Impact Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+          <p class="text-xs font-semibold text-emerald-800 uppercase">Over-Procurement Waste Cut</p>
+          <p class="text-2xl font-bold text-emerald-900 mt-1"><span id="jev-waste-pre">--</span> → 0 units</p>
+          <p class="text-xs text-emerald-700 mt-1"><span id="jev-waste-pct">--</span>% of naive spend saved from expiry</p>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+          <p class="text-xs font-semibold text-blue-800 uppercase">Starved Regions Protected</p>
+          <p class="text-2xl font-bold text-blue-900 mt-1"><span id="jev-starved-pre">--</span> → 0</p>
+          <p class="text-xs text-blue-700 mt-1">Min floor guaranteed: <span id="jev-floor-u">--</span> units/region</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <p class="text-xs font-semibold text-amber-800 uppercase">Net Extra Bed-Days Freed / Qtr</p>
+          <p class="text-2xl font-bold text-amber-900 mt-1">+<span id="jev-days">--</span></p>
+          <p class="text-xs text-amber-700 mt-1">Cap enforced: <span id="jev-cap-u">--</span> units/region</p>
+        </div>
+        <div class="bg-teal-50 border border-teal-200 rounded-xl p-4">
+          <p class="text-xs font-semibold text-teal-800 uppercase">Modeled Carbon & Waste Saved</p>
+          <p class="text-2xl font-bold text-teal-900 mt-1"><span id="jev-co2">--</span> t CO<sub>2</sub>e</p>
+          <p class="text-xs text-teal-700 mt-1">Clinical waste avoided: <span id="jev-cwaste">--</span> t/qtr</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <h2 class="font-bold text-slate-800 mb-1">Pre-JEV (Naive) vs. Post-JEV (Zero-Waste Guardrail) Top 20 Regions</h2>
+        <div id="chart-jev" class="h-80"></div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <h2 class="font-bold text-slate-800 mb-2">Allocation Audit Ledger (Top 30 Regions)</h2>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-600 uppercase">
+              <tr>
+                <th class="px-3 py-2">Region</th>
+                <th class="px-3 py-2">Country</th>
+                <th class="px-3 py-2">Pred Strain</th>
+                <th class="px-3 py-2">Pre-JEV Units</th>
+                <th class="px-3 py-2 text-emerald-700">Post-JEV Units</th>
+                <th class="px-3 py-2">Waste Prevented</th>
+                <th class="px-3 py-2">Guardrail Status</th>
+              </tr>
+            </thead>
+            <tbody id="jev-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pt-4 pb-8 border-t border-slate-200">
+      <strong>Synthetic Data Notice:</strong> All performance, workforce, and spending metrics are derived from the 10Alytics 2018–2024 synthetic healthcare dataset for challenge modeling only; do not cite as real-world evidence. Environmental impact uses NHS acute bed-day proxies (125 kg CO<sub>2</sub>e & 3.5 kg waste/bed-day).
+    </footer>
+  </main>
+
+  <script>
+    const FOOTER_ANNOTATION = [{
+      text: "Synthetic challenge dataset (2018–2024) — simulated figures, not real-world evidence.",
+      xref: "paper", yref: "paper", x: 0, y: -0.24, showarrow: false,
+      font: { size: 10, color: "#64748b" }
+    }];
+
+    let currentData = null;
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById("panel-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("border-emerald-400", "text-emerald-400", "font-semibold");
+        btn.classList.add("border-transparent", "text-slate-400");
+      });
+      const active = document.getElementById("tab-" + tab);
+      active.classList.add("border-emerald-400", "text-emerald-400", "font-semibold");
+      active.classList.remove("border-transparent", "text-slate-400");
+      window.dispatchEvent(new Event("resize"));
+      if (tab === "allocator") runAllocator();
+    }
+
+    async function loadDashboard() {
+      const country = document.getElementById("countrySelect").value;
+      const res = await fetch("/api/overview?country=" + encodeURIComponent(country));
+      currentData = await res.json();
+
+      const k = currentData.kpis;
+      document.getElementById("kpi-icu").textContent = k.avg_icu_2024;
+      document.getElementById("kpi-wait").textContent = k.avg_wait_2024;
+      document.getElementById("kpi-regions").textContent = k.regions_count;
+      document.getElementById("kpi-strain").textContent = k.avg_strain_2024;
+      document.getElementById("kpi-eff").textContent = k.avg_efficiency_2024;
+      document.getElementById("kpi-days").textContent = k.avoidable_bed_days_m;
+      document.getElementById("kpi-co2").textContent = k.avoidable_co2_kt.toLocaleString();
+      document.getElementById("kpi-waste").textContent = k.avoidable_waste_kt.toLocaleString();
+
+      renderQuarterly(currentData.quarterly);
+      renderUkEu(currentData.uk_eu);
+      renderWorkforce(currentData.workforce_scatter);
+      renderEfficiency(currentData.leaderboard);
+      renderArchetypes(currentData.archetypes);
+      renderForecasts(currentData.forecasts);
+      if (!document.getElementById("panel-allocator").classList.contains("hidden")) {
+        runAllocator();
+      }
+    }
+
+    function renderQuarterly(rows) {
+      const x = rows.map(r => r.year_quarter);
+      Plotly.newPlot("chart-quarterly", [
+        { x, y: rows.map(r => r.icu_occupancy_pct), name: "ICU Occupancy (%)", mode: "lines+markers", line: { color: "#e11d48", width: 2.5 } },
+        { x, y: rows.map(r => r.ed_4hr_pct), name: "ED 4-Hr Target (%)", mode: "lines+markers", line: { color: "#0284c7", width: 2.5 } },
+        { x, y: rows.map(r => r.elective_wait_weeks), name: "Elective Wait (wks)", yaxis: "y2", mode: "lines", line: { color: "#d97706", width: 2, dash: "dot" } }
+      ], {
+        margin: { t: 15, r: 45, b: 65, l: 45 },
+        legend: { orientation: "h", y: 1.12 },
+        yaxis: { title: "Percent (%)" },
+        yaxis2: { title: "Weeks", overlaying: "y", side: "right" },
+        annotations: FOOTER_ANNOTATION
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    function renderUkEu(rows) {
+      const x = rows.map(r => r.year);
+      Plotly.newPlot("chart-ukeu", [
+        { x, y: rows.map(r => r.uk_wait), name: "UK Elective Wait (wks)", type: "scatter", mode: "lines+markers", line: { color: "#dc2626", width: 3 } },
+        { x, y: rows.map(r => r.eu_wait), name: "EU Mean Wait (wks)", type: "scatter", mode: "lines+markers", line: { color: "#059669", width: 3 } },
+        { x, y: rows.map(r => r.uk_spend), name: "UK Spend ($/cap)", yaxis: "y2", type: "bar", opacity: 0.25, marker: { color: "#dc2626" } },
+        { x, y: rows.map(r => r.eu_spend), name: "EU Spend ($/cap)", yaxis: "y2", type: "bar", opacity: 0.25, marker: { color: "#059669" } }
+      ], {
+        barmode: "group",
+        margin: { t: 15, r: 55, b: 65, l: 45 },
+        legend: { orientation: "h", y: 1.15 },
+        yaxis: { title: "Elective Wait (Weeks)" },
+        yaxis2: { title: "USD / Capita", overlaying: "y", side: "right" },
+        annotations: FOOTER_ANNOTATION
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    function renderWorkforce(rows) {
+      Plotly.newPlot("chart-workforce", [{
+        x: rows.map(r => r.vacancy_rate_pct),
+        y: rows.map(r => r.burnout_index),
+        text: rows.map(r => `${r.system_name} (${r.year})`),
+        mode: "markers",
+        marker: { size: 6, opacity: 0.65, color: rows.map(r => r.year), colorscale: "Viridis", showscale: true, colorbar: { title: "Year" } }
+      }], {
+        margin: { t: 10, r: 20, b: 65, l: 50 },
+        xaxis: { title: "Clinical Vacancy Rate (%)" },
+        yaxis: { title: "Staff Burnout Index (0–100)" },
+        annotations: FOOTER_ANNOTATION
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    function renderEfficiency(rows) {
+      Plotly.newPlot("chart-efficiency", [{
+        x: rows.map(r => r.spend_usd),
+        y: rows.map(r => r.efficiency_score),
+        text: rows.map(r => `${r.country_name}<br>Efficiency: ${r.efficiency_score}<br>Strain: ${r.strain_score}<br>Wait: ${r.elective_wait} wks`),
+        mode: "markers+text",
+        textposition: "top center",
+        textfont: { size: 9 },
+        marker: {
+          size: rows.map(r => Math.max(10, r.strain_score / 2.2)),
+          color: rows.map(r => r.strain_score),
+          colorscale: "RdYlGn",
+          reversescale: true,
+          showscale: true,
+          colorbar: { title: "Strain" }
+        }
+      }], {
+        margin: { t: 15, r: 20, b: 65, l: 50 },
+        xaxis: { title: "Health Spending per Capita (USD, 2024)" },
+        yaxis: { title: "ML Resource Efficiency Score (0–100)" },
+        annotations: FOOTER_ANNOTATION
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    function renderArchetypes(rows) {
+      const container = document.getElementById("archetype-cards");
+      container.innerHTML = rows.map(r => `
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-xs text-slate-900">${r.archetype}</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">${r.regions} regions</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-2 text-xs text-slate-600">
+            <div>Strain: <strong>${r.avg_strain}</strong></div>
+            <div>Eff: <strong>${r.avg_efficiency}</strong></div>
+            <div>ALOS: <strong>${r.avg_alos}d</strong></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderForecasts(rows) {
+      const tbody = document.getElementById("forecast-tbody");
+      tbody.innerHTML = rows.slice(0, 25).map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2 font-medium text-slate-900">${r.system_name}</td>
+          <td class="px-3 py-2">${r.country_name}</td>
+          <td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${r.archetype}</span></td>
+          <td class="px-3 py-2">${r.icu_occupancy_pct}%</td>
+          <td class="px-3 py-2 font-semibold text-emerald-700">${r.pred_icu_2025q1}%</td>
+          <td class="px-3 py-2">${r.elective_wait_weeks} wks</td>
+          <td class="px-3 py-2 font-semibold text-emerald-700">${r.pred_wait_2025q1} wks</td>
+          <td class="px-3 py-2 font-bold text-amber-700">${r.pred_strain_2025q1}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function runAllocator() {
+      const payload = {
+        country: document.getElementById("countrySelect").value,
+        total_budget: parseFloat(document.getElementById("inp-budget").value),
+        cap_multiplier: parseFloat(document.getElementById("inp-cap").value),
+        floor_multiplier: parseFloat(document.getElementById("inp-floor").value),
+      };
+      const res = await fetch("/api/allocate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      const s = data.summary;
+
+      document.getElementById("jev-waste-pre").textContent = s.pre_waste_units;
+      document.getElementById("jev-waste-pct").textContent = s.pre_waste_pct;
+      document.getElementById("jev-starved-pre").textContent = s.pre_starved_regions;
+      document.getElementById("jev-floor-u").textContent = s.floor_per_region;
+      document.getElementById("jev-cap-u").textContent = s.cap_per_region;
+      document.getElementById("jev-days").textContent = s.net_bed_days_freed_qtr.toLocaleString();
+      document.getElementById("jev-co2").textContent = s.net_co2_tonnes_saved_qtr.toLocaleString();
+      document.getElementById("jev-cwaste").textContent = s.net_clinical_waste_tonnes_saved_qtr.toLocaleString();
+
+      const top = data.allocations.slice(0, 20);
+      Plotly.newPlot("chart-jev", [
+        { x: top.map(r => r.system_name), y: top.map(r => r.pre_jev_units), name: "Pre-JEV (Naive)", type: "bar", marker: { color: "#f43f5e" } },
+        { x: top.map(r => r.system_name), y: top.map(r => r.post_jev_units), name: "Post-JEV (Zero-Waste Guardrail)", type: "bar", marker: { color: "#10b981" } }
+      ], {
+        barmode: "group",
+        margin: { t: 15, r: 20, b: 100, l: 50 },
+        yaxis: { title: "Allocated Surge Units" },
+        shapes: [
+          { type: "line", xref: "paper", x0: 0, x1: 1, y0: s.cap_per_region, y1: s.cap_per_region, line: { color: "#dc2626", dash: "dash", width: 1.5 } },
+          { type: "line", xref: "paper", x0: 0, x1: 1, y0: s.floor_per_region, y1: s.floor_per_region, line: { color: "#2563eb", dash: "dot", width: 1.5 } }
+        ],
+        annotations: FOOTER_ANNOTATION
+      }, { responsive: true, displayModeBar: false });
+
+      const tbody = document.getElementById("jev-tbody");
+      tbody.innerHTML = data.allocations.slice(0, 30).map(r => {
+        const badge = r.status.startsWith("Capped")
+          ? "bg-rose-100 text-rose-800"
+          : r.status.startsWith("Protected")
+          ? "bg-blue-100 text-blue-800"
+          : "bg-emerald-100 text-emerald-800";
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2 font-medium text-slate-900">${r.system_name}</td>
+            <td class="px-3 py-2">${r.country_name}</td>
+            <td class="px-3 py-2">${r.strain_score}</td>
+            <td class="px-3 py-2">${r.pre_jev_units}</td>
+            <td class="px-3 py-2 font-bold text-emerald-700">${r.post_jev_units}</td>
+            <td class="px-3 py-2 text-rose-700">${r.waste_prevented_units}</td>
+            <td class="px-3 py-2"><span class="px-2 py-0.5 rounded font-medium ${badge}">${r.status}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("countrySelect").addEventListener("change", loadDashboard);
+    loadDashboard();
+  </script>
+</body>
+</html>

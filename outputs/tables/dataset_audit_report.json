@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-11-28T08:45:09.493939+00:00",
+  "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+  "table_summary": [
+    {
+      "table": "country",
+      "rows": 32,
+      "columns": 9,
+      "null_cells": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "table": "date",
+      "rows": 28,
+      "columns": 9,
+      "null_cells": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "table": "health_system",
+      "rows": 212,
+      "columns": 7,
+      "null_cells": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "table": "health_performance",
+      "rows": 5936,
+      "columns": 17,
+      "null_cells": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "table": "workforce",
+      "rows": 1484,
+      "columns": 10,
+      "null_cells": 0,
+      "duplicate_rows": 0
+    }
+  ],
+  "integrity_checks": {
+    "pk_country_unique": true,
+    "pk_date_unique": true,
+    "pk_system_unique": true,
+    "pk_perf_unique": true,
+    "pk_wf_unique": true,
+    "fk_integrity_all": true,
+    "country_path_consistent": true,
+    "workforce_q4_aligned": true,
+    "balanced_panel_perf": true,
+    "balanced_panel_wf": true,
+    "zero_nulls_all_tables": true,
+    "zero_duplicates_all_tables": true,
+    "pct_bounds_valid": true
+  },
+  "all_checks_passed": true
+}

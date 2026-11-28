@@ -1,0 +1,1229 @@
+{
+  "report_title": "HealthResilience AI ? Executive & Technical Governance Board Report",
+  "team": "Team Fusion",
+  "generated_at_utc": "2026-11-28T13:55:48.425700+00:00",
+  "coverage": {
+    "countries": 32,
+    "health_systems": 212,
+    "quarterly_records": 5936,
+    "annual_workforce_records": 1484,
+    "observation_window": "2018 Q1 - 2024 Q4",
+    "forecast_horizon": "2025 Q1"
+  },
+  "top_5_resilient_countries_2024q4": [
+    {
+      "country_rank_3p": 1,
+      "country_name": "Japan",
+      "iso3": "JPN",
+      "hri_3p_ces_score": 64.4897,
+      "hri_4d_score": 64.1077
+    },
+    {
+      "country_rank_3p": 2,
+      "country_name": "Norway",
+      "iso3": "NOR",
+      "hri_3p_ces_score": 62.7709,
+      "hri_4d_score": 68.7081
+    },
+    {
+      "country_rank_3p": 3,
+      "country_name": "Switzerland",
+      "iso3": "CHE",
+      "hri_3p_ces_score": 61.3005,
+      "hri_4d_score": 65.5064
+    },
+    {
+      "country_rank_3p": 4,
+      "country_name": "Austria",
+      "iso3": "AUT",
+      "hri_3p_ces_score": 59.4609,
+      "hri_4d_score": 61.6905
+    },
+    {
+      "country_rank_3p": 5,
+      "country_name": "Germany",
+      "iso3": "DEU",
+      "hri_3p_ces_score": 59.3275,
+      "hri_4d_score": 62.4889
+    }
+  ],
+  "bottom_5_resilient_countries_2024q4": [
+    {
+      "country_rank_3p": 28,
+      "country_name": "Malawi",
+      "iso3": "MWI",
+      "hri_3p_ces_score": 41.3771,
+      "hri_4d_score": 49.7136
+    },
+    {
+      "country_rank_3p": 29,
+      "country_name": "Brazil",
+      "iso3": "BRA",
+      "hri_3p_ces_score": 40.0913,
+      "hri_4d_score": 48.1863
+    },
+    {
+      "country_rank_3p": 30,
+      "country_name": "Kenya",
+      "iso3": "KEN",
+      "hri_3p_ces_score": 39.6347,
+      "hri_4d_score": 47.612
+    },
+    {
+      "country_rank_3p": 31,
+      "country_name": "Uganda",
+      "iso3": "UGA",
+      "hri_3p_ces_score": 38.5228,
+      "hri_4d_score": 46.3165
+    },
+    {
+      "country_rank_3p": 32,
+      "country_name": "United Kingdom",
+      "iso3": "GBR",
+      "hri_3p_ces_score": 36.8344,
+      "hri_4d_score": 48.5399
+    }
+  ],
+  "top_5_predicted_strain_systems_2025q1": [
+    {
+      "system_code": "ESP-R05",
+      "system_name": "Spain Region 05",
+      "country_name": "Spain",
+      "current_icu_occupancy_pct": 84.3,
+      "pred_icu_occupancy_pct": 84.316,
+      "pred_icu_high_strain_prob": 0.4308,
+      "pred_elective_wait_weeks": 12.46
+    },
+    {
+      "system_code": "ESP-R07",
+      "system_name": "Spain Region 07",
+      "country_name": "Spain",
+      "current_icu_occupancy_pct": 82.8,
+      "pred_icu_occupancy_pct": 82.968,
+      "pred_icu_high_strain_prob": 0.3942,
+      "pred_elective_wait_weeks": 12.833
+    },
+    {
+      "system_code": "ESP-R04",
+      "system_name": "Spain Region 04",
+      "country_name": "Spain",
+      "current_icu_occupancy_pct": 80.2,
+      "pred_icu_occupancy_pct": 81.506,
+      "pred_icu_high_strain_prob": 0.3063,
+      "pred_elective_wait_weeks": 14.011
+    },
+    {
+      "system_code": "ESP-R08",
+      "system_name": "Spain Region 08",
+      "country_name": "Spain",
+      "current_icu_occupancy_pct": 80.4,
+      "pred_icu_occupancy_pct": 81.009,
+      "pred_icu_high_strain_prob": 0.3061,
+      "pred_elective_wait_weeks": 13.431
+    },
+    {
+      "system_code": "ESP-R06",
+      "system_name": "Spain Region 06",
+      "country_name": "Spain",
+      "current_icu_occupancy_pct": 81.2,
+      "pred_icu_occupancy_pct": 80.804,
+      "pred_icu_high_strain_prob": 0.2991,
+      "pred_elective_wait_weeks": 11.925
+    }
+  ],
+  "ml_model_governance": {
+    "model_a_icu_occupancy": {
+      "selected_model": null,
+      "deployment_status": null,
+      "test_metrics": {
+        "mae": 3.1059,
+        "rmse": 3.9397,
+        "r2": 0.6924,
+        "mape_pct": 4.5153,
+        "mae_skill_vs_persistence": 0.1128,
+        "rmse_skill_vs_persistence": 0.1004
+      }
+    },
+    "model_b_icu_strain": {
+      "selected_model": null,
+      "deployment_status": null,
+      "test_metrics": {
+        "roc_auc": 0.9102,
+        "pr_auc": 0.066,
+        "f1": 0.1111,
+        "precision": 0.0714,
+        "recall": 0.25,
+        "accuracy": 0.9811,
+        "brier_score": 0.0097,
+        "threshold": 0.27,
+        "confusion_matrix": {
+          "tn": 831,
+          "fp": 13,
+          "fn": 3,
+          "tp": 1
+        }
+      }
+    },
+    "model_c_elective_wait": {
+      "selected_model": null,
+      "deployment_status": null,
+      "test_metrics": {
+        "mae": 1.0631,
+        "rmse": 1.3425,
+        "r2": 0.84,
+        "mape_pct": 9.5412,
+        "mae_skill_vs_persistence": 0.028,
+        "rmse_skill_vs_persistence": 0.0688
+      }
+    },
+    "model_d_workforce_burnout": {
+      "selected_model": null,
+      "deployment_status": null,
+      "test_metrics": {
+        "mae": 8.2774,
+        "rmse": 8.9635,
+        "r2": -2.887,
+        "mape_pct": 13.3847,
+        "mae_skill_vs_persistence": -0.8792,
+        "rmse_skill_vs_persistence": -0.6841
+      }
+    }
+  },
+  "optimisation_pandemic_surge_comparison": [
+    {
+      "strategy": "baseline",
+      "pop_weighted_hri_post": 46.0247,
+      "min_unit_hri_post": 37.1227,
+      "expected_system_hri_oos": 33.3086,
+      "cvar_10_system_hri_oos": 29.6182,
+      "expected_worst_unit_hri_oos": 16.6542,
+      "prob_majority_units_below_threshold": 1.0
+    },
+    {
+      "strategy": "equal_allocation",
+      "pop_weighted_hri_post": 53.1042,
+      "min_unit_hri_post": 45.5446,
+      "expected_system_hri_oos": 41.9757,
+      "cvar_10_system_hri_oos": 38.9642,
+      "expected_worst_unit_hri_oos": 32.4282,
+      "prob_majority_units_below_threshold": 0.735
+    },
+    {
+      "strategy": "population_proportional",
+      "pop_weighted_hri_post": 61.2602,
+      "min_unit_hri_post": 43.9985,
+      "expected_system_hri_oos": 51.5154,
+      "cvar_10_system_hri_oos": 48.9895,
+      "expected_worst_unit_hri_oos": 31.8425,
+      "prob_majority_units_below_threshold": 0.3075
+    },
+    {
+      "strategy": "vulnerability_based",
+      "pop_weighted_hri_post": 54.5072,
+      "min_unit_hri_post": 41.4352,
+      "expected_system_hri_oos": 43.7384,
+      "cvar_10_system_hri_oos": 40.8858,
+      "expected_worst_unit_hri_oos": 31.3965,
+      "prob_majority_units_below_threshold": 0.095
+    },
+    {
+      "strategy": "utilitarian",
+      "pop_weighted_hri_post": 62.1959,
+      "min_unit_hri_post": 41.7141,
+      "expected_system_hri_oos": 52.6635,
+      "cvar_10_system_hri_oos": 50.2683,
+      "expected_worst_unit_hri_oos": 30.9422,
+      "prob_majority_units_below_threshold": 0.1
+    },
+    {
+      "strategy": "atkinson_equity",
+      "pop_weighted_hri_post": 62.1398,
+      "min_unit_hri_post": 44.0153,
+      "expected_system_hri_oos": 52.6079,
+      "cvar_10_system_hri_oos": 50.2171,
+      "expected_worst_unit_hri_oos": 32.3904,
+      "prob_majority_units_below_threshold": 0.1725
+    },
+    {
+      "strategy": "maximin",
+      "pop_weighted_hri_post": 57.8899,
+      "min_unit_hri_post": 56.988,
+      "expected_system_hri_oos": 47.6684,
+      "cvar_10_system_hri_oos": 45.0672,
+      "expected_worst_unit_hri_oos": 40.465,
+      "prob_majority_units_below_threshold": 0.0775
+    },
+    {
+      "strategy": "stochastic_risk_robust",
+      "pop_weighted_hri_post": 62.183,
+      "min_unit_hri_post": 41.3967,
+      "expected_system_hri_oos": 52.6768,
+      "cvar_10_system_hri_oos": 50.3071,
+      "expected_worst_unit_hri_oos": 30.8059,
+      "prob_majority_units_below_threshold": 0.1
+    }
+  ],
+  "jev_audit_records_count": 6,
+  "latest_jev_audit_records": [
+    {
+      "decision_id": "DEC-C70389321C",
+      "verified_at_utc": "2026-11-28T12:55:19.747676+00:00",
+      "target_scope": "country",
+      "target_id": "GBR",
+      "target_name": "United Kingdom",
+      "decision_type": "resource_allocation",
+      "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
+      "strategy_used": "equal_allocation",
+      "jev_service_available": true,
+      "verification_status": "REQUIRES_REVIEW",
+      "is_verified": false,
+      "human_approval_required": true,
+      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
+      "sdk_version": "0.7.6",
+      "model_requested": "jev-1.13.0",
+      "model_resolved": "jev-1.13.0",
+      "verdict_confidence": 0.87,
+      "verdict_probabilities": {
+        "VERIFIED": 0.07,
+        "REQUIRES_REVIEW": 0.9,
+        "INSUFFICIENT_EVIDENCE": 0.0,
+        "REJECTED": 0.03
+      },
+      "evidence_sufficient_prob": 0.79,
+      "constraints_valid_prob": 0.98,
+      "audit_readiness_score": 1.03,
+      "deterministic_precheck_flags": [],
+      "error_message": null,
+      "evidence_packet": {
+        "decision_id": "DEC-C70389321C",
+        "created_at_utc": "2026-11-28T12:55:18.525916+00:00",
+        "target_scope": "country",
+        "target_id": "GBR",
+        "target_name": "United Kingdom",
+        "decision_type": "resource_allocation",
+        "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
+        "strategy_used": "equal_allocation",
+        "scenario_id": "climate_disaster",
+        "historical_evidence": {
+          "observation_quarter": "2024 Q4",
+          "iso3": "GBR",
+          "who_region": "European Region",
+          "income_group": "High income",
+          "n_systems": 12,
+          "total_population_thousands": 68499.0,
+          "mean_icu_occupancy_pct": 80.783,
+          "mean_ed_4hr_pct": 77.0,
+          "mean_elective_wait_weeks": 15.017,
+          "mean_burnout_index_causal": 69.85
+        },
+        "forecast_evidence": {
+          "forecast_horizon": "2025 Q1",
+          "mean_pred_icu_occupancy_pct": 80.734,
+          "max_pred_icu_high_strain_prob": 0.2703,
+          "mean_pred_elective_wait_weeks": 15.441,
+          "systems_elevated_or_high_risk": 1
+        },
+        "model_governance": {
+          "model_a_icu_occupancy": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 3.1059,
+              "rmse": 3.9397,
+              "r2": 0.6924,
+              "mape_pct": 4.5153,
+              "mae_skill_vs_persistence": 0.1128,
+              "rmse_skill_vs_persistence": 0.1004
+            }
+          },
+          "model_b_icu_strain": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "roc_auc": 0.9102,
+              "pr_auc": 0.066,
+              "f1": 0.1111,
+              "precision": 0.0714,
+              "recall": 0.25,
+              "accuracy": 0.9811,
+              "brier_score": 0.0097,
+              "threshold": 0.27,
+              "confusion_matrix": {
+                "tn": 831,
+                "fp": 13,
+                "fn": 3,
+                "tp": 1
+              }
+            }
+          },
+          "model_c_elective_wait": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 1.0631,
+              "rmse": 1.3425,
+              "r2": 0.84,
+              "mape_pct": 9.5412,
+              "mae_skill_vs_persistence": 0.028,
+              "rmse_skill_vs_persistence": 0.0688
+            }
+          },
+          "model_d_workforce_burnout": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 8.2774,
+              "rmse": 8.9635,
+              "r2": -2.887,
+              "mape_pct": 13.3847,
+              "mae_skill_vs_persistence": -0.8792,
+              "rmse_skill_vs_persistence": -0.6841
+            }
+          }
+        },
+        "resilience_evidence": {
+          "country_rank_3p_of_32": 32,
+          "hri_3p_ces_score": 36.8344,
+          "hri_4d_score": 48.5399,
+          "hri_vulnerability_adjusted": 33.4475,
+          "pillar_capacity": 22.5234,
+          "pillar_workforce": 41.2235,
+          "pillar_flow_utilisation": 69.9621
+        },
+        "optimisation_evidence": {
+          "strategy": "equal_allocation",
+          "solver_status": "analytic_equal_feasible",
+          "solver_success": true,
+          "summary_metrics": {
+            "strategy": "equal_allocation",
+            "solver_status": "analytic_equal_feasible",
+            "solver_success": true,
+            "budget_allocated": 320.0,
+            "mean_hri_post": 56.3402,
+            "pop_weighted_hri_post": 53.1042,
+            "pop_weighted_hri_gain": 7.0795,
+            "min_unit_hri_post": 45.5446,
+            "max_unit_hri_post": 69.4515,
+            "hri_std_across_units": 6.6779,
+            "units_below_critical_threshold": 0,
+            "is_feasible": true
+          },
+          "unit_allocation": {
+            "unit_id": "GBR",
+            "unit_code": "GBR",
+            "unit_name": "United Kingdom",
+            "group_label": "European Region",
+            "population_thousands": 68499.0,
+            "vulnerability_index": 0.6132,
+            "predicted_strain_prob": 0.17889166666666667,
+            "strategy": "equal_allocation",
+            "alloc_capacity": 3.3333,
+            "alloc_workforce": 3.3333,
+            "alloc_flow": 3.3333,
+            "alloc_total": 10.0,
+            "hri_baseline": 37.1227,
+            "hri_post_allocation": 46.9276,
+            "hri_gain": 9.805
+          }
+        },
+        "constraint_verification": {
+          "is_feasible": true,
+          "budget_used": 320.0,
+          "budget_limit": 320.0,
+          "budget_residual": 0.0,
+          "max_unit_cap_violation": 0.0,
+          "max_unit_floor_violation": 0.0,
+          "max_nonnegativity_violation": 0.0,
+          "flow_share_used": 0.333333,
+          "flow_share_limit": 0.45,
+          "flow_share_violation": 0.0,
+          "details": {
+            "tolerance": 0.001,
+            "enforce_unit_floor": true,
+            "n_units": 32
+          }
+        },
+        "budget_and_scenario_assumptions": {
+          "total_budget_hypothetical": 320.0,
+          "min_allocation_per_unit": 1.5,
+          "max_flow_pillar_budget_share": 0.45,
+          "scenario_id": "climate_disaster",
+          "are_costs_and_effects_hypothetical": true
+        },
+        "decision_justification": "United Kingdom ranks #32 on 2024 Q4 CES HRI (36.83) with severe elective waiting backlogs and ED 4-hour pressure.",
+        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
+      }
+    },
+    {
+      "decision_id": "DEC-CE63483DF9",
+      "verified_at_utc": "2026-11-28T12:02:20.951149+00:00",
+      "target_scope": "country",
+      "target_id": "GBR",
+      "target_name": "United Kingdom",
+      "decision_type": "resource_allocation",
+      "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
+      "strategy_used": "atkinson_equity",
+      "jev_service_available": true,
+      "verification_status": "REQUIRES_REVIEW",
+      "is_verified": false,
+      "human_approval_required": true,
+      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
+      "sdk_version": "0.7.6",
+      "model_requested": "jev-1.13.0",
+      "model_resolved": "jev-1.13.0",
+      "verdict_confidence": 0.85,
+      "verdict_probabilities": {
+        "VERIFIED": 0.09,
+        "REQUIRES_REVIEW": 0.89,
+        "INSUFFICIENT_EVIDENCE": 0.0,
+        "REJECTED": 0.02
+      },
+      "evidence_sufficient_prob": 0.8,
+      "constraints_valid_prob": 0.98,
+      "audit_readiness_score": 1.04,
+      "deterministic_precheck_flags": [],
+      "error_message": null,
+      "evidence_packet": {
+        "decision_id": "DEC-CE63483DF9",
+        "created_at_utc": "2026-11-28T12:02:19.489440+00:00",
+        "target_scope": "country",
+        "target_id": "GBR",
+        "target_name": "United Kingdom",
+        "decision_type": "resource_allocation",
+        "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
+        "strategy_used": "atkinson_equity",
+        "scenario_id": "pandemic_surge",
+        "historical_evidence": {
+          "observation_quarter": "2024 Q4",
+          "iso3": "GBR",
+          "who_region": "European Region",
+          "income_group": "High income",
+          "n_systems": 12,
+          "total_population_thousands": 68499.0,
+          "mean_icu_occupancy_pct": 80.783,
+          "mean_ed_4hr_pct": 77.0,
+          "mean_elective_wait_weeks": 15.017,
+          "mean_burnout_index_causal": 69.85
+        },
+        "forecast_evidence": {
+          "forecast_horizon": "2025 Q1",
+          "mean_pred_icu_occupancy_pct": 80.734,
+          "max_pred_icu_high_strain_prob": 0.2703,
+          "mean_pred_elective_wait_weeks": 15.441,
+          "systems_elevated_or_high_risk": 1
+        },
+        "model_governance": {
+          "model_a_icu_occupancy": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 3.1059,
+              "rmse": 3.9397,
+              "r2": 0.6924,
+              "mape_pct": 4.5153,
+              "mae_skill_vs_persistence": 0.1128,
+              "rmse_skill_vs_persistence": 0.1004
+            }
+          },
+          "model_b_icu_strain": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "roc_auc": 0.9102,
+              "pr_auc": 0.066,
+              "f1": 0.1111,
+              "precision": 0.0714,
+              "recall": 0.25,
+              "accuracy": 0.9811,
+              "brier_score": 0.0097,
+              "threshold": 0.27,
+              "confusion_matrix": {
+                "tn": 831,
+                "fp": 13,
+                "fn": 3,
+                "tp": 1
+              }
+            }
+          },
+          "model_c_elective_wait": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 1.0631,
+              "rmse": 1.3425,
+              "r2": 0.84,
+              "mape_pct": 9.5412,
+              "mae_skill_vs_persistence": 0.028,
+              "rmse_skill_vs_persistence": 0.0688
+            }
+          },
+          "model_d_workforce_burnout": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 8.2774,
+              "rmse": 8.9635,
+              "r2": -2.887,
+              "mape_pct": 13.3847,
+              "mae_skill_vs_persistence": -0.8792,
+              "rmse_skill_vs_persistence": -0.6841
+            }
+          }
+        },
+        "resilience_evidence": {
+          "country_rank_3p_of_32": 32,
+          "hri_3p_ces_score": 36.8344,
+          "hri_4d_score": 48.5399,
+          "hri_vulnerability_adjusted": 33.4475,
+          "pillar_capacity": 22.5234,
+          "pillar_workforce": 41.2235,
+          "pillar_flow_utilisation": 69.9621
+        },
+        "optimisation_evidence": {
+          "strategy": "atkinson_equity",
+          "solver_status": "slsqp_status_0",
+          "solver_success": true,
+          "summary_metrics": {
+            "strategy": "atkinson_equity",
+            "solver_status": "slsqp_status_0",
+            "solver_success": true,
+            "budget_allocated": 320.0,
+            "mean_hri_post": 57.4662,
+            "pop_weighted_hri_post": 62.1398,
+            "pop_weighted_hri_gain": 16.1151,
+            "min_unit_hri_post": 44.0153,
+            "max_unit_hri_post": 72.2478,
+            "hri_std_across_units": 6.2384,
+            "units_below_critical_threshold": 1,
+            "is_feasible": true
+          },
+          "unit_allocation": {
+            "unit_id": "GBR",
+            "unit_code": "GBR",
+            "unit_name": "United Kingdom",
+            "group_label": "European Region",
+            "population_thousands": 68499.0,
+            "vulnerability_index": 0.6132,
+            "predicted_strain_prob": 0.17889166666666667,
+            "strategy": "atkinson_equity",
+            "alloc_capacity": 10.301,
+            "alloc_workforce": 4.5929,
+            "alloc_flow": 0.0,
+            "alloc_total": 14.894,
+            "hri_baseline": 37.1227,
+            "hri_post_allocation": 54.6273,
+            "hri_gain": 17.5047
+          }
+        },
+        "constraint_verification": {
+          "is_feasible": true,
+          "budget_used": 320.0,
+          "budget_limit": 320.0,
+          "budget_residual": 0.0,
+          "max_unit_cap_violation": 0.0,
+          "max_unit_floor_violation": 0.0,
+          "max_nonnegativity_violation": 0.0,
+          "flow_share_used": 0.07571,
+          "flow_share_limit": 0.45,
+          "flow_share_violation": 0.0,
+          "details": {
+            "tolerance": 0.001,
+            "enforce_unit_floor": true,
+            "n_units": 32
+          }
+        },
+        "budget_and_scenario_assumptions": {
+          "total_budget_hypothetical": 320.0,
+          "min_allocation_per_unit": 1.5,
+          "max_flow_pillar_budget_share": 0.45,
+          "scenario_id": "pandemic_surge",
+          "are_costs_and_effects_hypothetical": true
+        },
+        "decision_justification": "United Kingdom ranks #32 on 2024 Q4 CES HRI (36.83) with severe elective waiting backlogs and ED 4-hour pressure.",
+        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
+      }
+    },
+    {
+      "decision_id": "DEC-DC21E4E31C",
+      "verified_at_utc": "2026-11-28T11:40:52.561396+00:00",
+      "target_scope": "country",
+      "target_id": "GBR",
+      "target_name": "United Kingdom",
+      "decision_type": "resource_allocation",
+      "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
+      "strategy_used": "atkinson_equity",
+      "jev_service_available": true,
+      "verification_status": "REQUIRES_REVIEW",
+      "is_verified": false,
+      "human_approval_required": true,
+      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
+      "sdk_version": "0.7.6",
+      "model_requested": "jev-1.13.0",
+      "model_resolved": "jev-1.13.0",
+      "verdict_confidence": 0.88,
+      "verdict_probabilities": {
+        "VERIFIED": 0.07,
+        "REQUIRES_REVIEW": 0.91,
+        "INSUFFICIENT_EVIDENCE": 0.0,
+        "REJECTED": 0.02
+      },
+      "evidence_sufficient_prob": 0.81,
+      "constraints_valid_prob": 0.98,
+      "audit_readiness_score": 1.04,
+      "deterministic_precheck_flags": [],
+      "error_message": null,
+      "evidence_packet": {
+        "decision_id": "DEC-DC21E4E31C",
+        "created_at_utc": "2026-11-28T11:40:50.228011+00:00",
+        "target_scope": "country",
+        "target_id": "GBR",
+        "target_name": "United Kingdom",
+        "decision_type": "resource_allocation",
+        "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
+        "strategy_used": "atkinson_equity",
+        "scenario_id": "pandemic_surge",
+        "historical_evidence": {
+          "observation_quarter": "2024 Q4",
+          "iso3": "GBR",
+          "who_region": "European Region",
+          "income_group": "High income",
+          "n_systems": 12,
+          "total_population_thousands": 68499.0,
+          "mean_icu_occupancy_pct": 80.783,
+          "mean_ed_4hr_pct": 77.0,
+          "mean_elective_wait_weeks": 15.017,
+          "mean_burnout_index_causal": 69.85
+        },
+        "forecast_evidence": {
+          "forecast_horizon": "2025 Q1",
+          "mean_pred_icu_occupancy_pct": 80.734,
+          "max_pred_icu_high_strain_prob": 0.2703,
+          "mean_pred_elective_wait_weeks": 15.441,
+          "systems_elevated_or_high_risk": 1
+        },
+        "model_governance": {
+          "model_a_icu_occupancy": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 3.1059,
+              "rmse": 3.9397,
+              "r2": 0.6924,
+              "mape_pct": 4.5153,
+              "mae_skill_vs_persistence": 0.1128,
+              "rmse_skill_vs_persistence": 0.1004
+            }
+          },
+          "model_b_icu_strain": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "roc_auc": 0.9102,
+              "pr_auc": 0.066,
+              "f1": 0.1111,
+              "precision": 0.0714,
+              "recall": 0.25,
+              "accuracy": 0.9811,
+              "brier_score": 0.0097,
+              "threshold": 0.27,
+              "confusion_matrix": {
+                "tn": 831,
+                "fp": 13,
+                "fn": 3,
+                "tp": 1
+              }
+            }
+          },
+          "model_c_elective_wait": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 1.0631,
+              "rmse": 1.3425,
+              "r2": 0.84,
+              "mape_pct": 9.5412,
+              "mae_skill_vs_persistence": 0.028,
+              "rmse_skill_vs_persistence": 0.0688
+            }
+          },
+          "model_d_workforce_burnout": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 8.2774,
+              "rmse": 8.9635,
+              "r2": -2.887,
+              "mape_pct": 13.3847,
+              "mae_skill_vs_persistence": -0.8792,
+              "rmse_skill_vs_persistence": -0.6841
+            }
+          }
+        },
+        "resilience_evidence": {
+          "country_rank_3p_of_32": 32,
+          "hri_3p_ces_score": 36.8344,
+          "hri_4d_score": 48.5399,
+          "hri_vulnerability_adjusted": 33.4475,
+          "pillar_capacity": 22.5234,
+          "pillar_workforce": 41.2235,
+          "pillar_flow_utilisation": 69.9621
+        },
+        "optimisation_evidence": {
+          "strategy": "atkinson_equity",
+          "solver_status": "slsqp_status_0",
+          "solver_success": true,
+          "summary_metrics": {
+            "strategy": "atkinson_equity",
+            "solver_status": "slsqp_status_0",
+            "solver_success": true,
+            "budget_allocated": 320.0,
+            "mean_hri_post": 57.4662,
+            "pop_weighted_hri_post": 62.1398,
+            "pop_weighted_hri_gain": 16.1151,
+            "min_unit_hri_post": 44.0153,
+            "max_unit_hri_post": 72.2478,
+            "hri_std_across_units": 6.2384,
+            "units_below_critical_threshold": 1,
+            "is_feasible": true
+          },
+          "unit_allocation": {
+            "unit_id": "GBR",
+            "unit_code": "GBR",
+            "unit_name": "United Kingdom",
+            "group_label": "European Region",
+            "population_thousands": 68499.0,
+            "vulnerability_index": 0.6132,
+            "predicted_strain_prob": 0.17889166666666667,
+            "strategy": "atkinson_equity",
+            "alloc_capacity": 10.301,
+            "alloc_workforce": 4.5929,
+            "alloc_flow": 0.0,
+            "alloc_total": 14.894,
+            "hri_baseline": 37.1227,
+            "hri_post_allocation": 54.6273,
+            "hri_gain": 17.5047
+          }
+        },
+        "constraint_verification": {
+          "is_feasible": true,
+          "budget_used": 320.0,
+          "budget_limit": 320.0,
+          "budget_residual": 0.0,
+          "max_unit_cap_violation": 0.0,
+          "max_unit_floor_violation": 0.0,
+          "max_nonnegativity_violation": 0.0,
+          "flow_share_used": 0.07571,
+          "flow_share_limit": 0.45,
+          "flow_share_violation": 0.0,
+          "details": {
+            "tolerance": 0.001,
+            "enforce_unit_floor": true,
+            "n_units": 32
+          }
+        },
+        "budget_and_scenario_assumptions": {
+          "total_budget_hypothetical": 320.0,
+          "min_allocation_per_unit": 1.5,
+          "max_flow_pillar_budget_share": 0.45,
+          "scenario_id": "pandemic_surge",
+          "are_costs_and_effects_hypothetical": true
+        },
+        "decision_justification": "United Kingdom ranks #32 on 2024 Q4 CES HRI (36.83) with severe elective waiting backlogs and ED 4-hour pressure.",
+        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
+      }
+    },
+    {
+      "decision_id": "DEC-D2D318420E",
+      "verified_at_utc": "2026-11-28T11:34:03.184095+00:00",
+      "target_scope": "country",
+      "target_id": "GBR",
+      "target_name": "United Kingdom",
+      "decision_type": "resource_allocation",
+      "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
+      "strategy_used": "atkinson_equity",
+      "jev_service_available": true,
+      "verification_status": "REQUIRES_REVIEW",
+      "is_verified": false,
+      "human_approval_required": true,
+      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
+      "sdk_version": "0.7.6",
+      "model_requested": "jev-1.13.0",
+      "model_resolved": "jev-1.13.0",
+      "verdict_confidence": 0.85,
+      "verdict_probabilities": {
+        "VERIFIED": 0.09,
+        "REQUIRES_REVIEW": 0.89,
+        "INSUFFICIENT_EVIDENCE": 0.0,
+        "REJECTED": 0.02
+      },
+      "evidence_sufficient_prob": 0.81,
+      "constraints_valid_prob": 0.98,
+      "audit_readiness_score": 1.09,
+      "deterministic_precheck_flags": [],
+      "error_message": null,
+      "evidence_packet": {
+        "decision_id": "DEC-D2D318420E",
+        "created_at_utc": "2026-11-28T11:34:00.556709+00:00",
+        "target_scope": "country",
+        "target_id": "GBR",
+        "target_name": "United Kingdom",
+        "decision_type": "resource_allocation",
+        "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
+        "strategy_used": "atkinson_equity",
+        "scenario_id": "pandemic_surge",
+        "historical_evidence": {
+          "observation_quarter": "2024 Q4",
+          "iso3": "GBR",
+          "who_region": "European Region",
+          "income_group": "High income",
+          "n_systems": 12,
+          "total_population_thousands": 68499.0,
+          "mean_icu_occupancy_pct": 80.783,
+          "mean_ed_4hr_pct": 77.0,
+          "mean_elective_wait_weeks": 15.017,
+          "mean_burnout_index_causal": 69.85
+        },
+        "forecast_evidence": {
+          "forecast_horizon": "2025 Q1",
+          "mean_pred_icu_occupancy_pct": 80.734,
+          "max_pred_icu_high_strain_prob": 0.2703,
+          "mean_pred_elective_wait_weeks": 15.441,
+          "systems_elevated_or_high_risk": 1
+        },
+        "model_governance": {
+          "model_a_icu_occupancy": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 3.1059,
+              "rmse": 3.9397,
+              "r2": 0.6924,
+              "mape_pct": 4.5153,
+              "mae_skill_vs_persistence": 0.1128,
+              "rmse_skill_vs_persistence": 0.1004
+            }
+          },
+          "model_b_icu_strain": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "roc_auc": 0.9102,
+              "pr_auc": 0.066,
+              "f1": 0.1111,
+              "precision": 0.0714,
+              "recall": 0.25,
+              "accuracy": 0.9811,
+              "brier_score": 0.0097,
+              "threshold": 0.27,
+              "confusion_matrix": {
+                "tn": 831,
+                "fp": 13,
+                "fn": 3,
+                "tp": 1
+              }
+            }
+          },
+          "model_c_elective_wait": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 1.0631,
+              "rmse": 1.3425,
+              "r2": 0.84,
+              "mape_pct": 9.5412,
+              "mae_skill_vs_persistence": 0.028,
+              "rmse_skill_vs_persistence": 0.0688
+            }
+          },
+          "model_d_workforce_burnout": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 8.2774,
+              "rmse": 8.9635,
+              "r2": -2.887,
+              "mape_pct": 13.3847,
+              "mae_skill_vs_persistence": -0.8792,
+              "rmse_skill_vs_persistence": -0.6841
+            }
+          }
+        },
+        "resilience_evidence": {
+          "country_rank_3p_of_32": 32,
+          "hri_3p_ces_score": 36.8344,
+          "hri_4d_score": 48.5399,
+          "hri_vulnerability_adjusted": 33.4475,
+          "pillar_capacity": 22.5234,
+          "pillar_workforce": 41.2235,
+          "pillar_flow_utilisation": 69.9621
+        },
+        "optimisation_evidence": {
+          "strategy": "atkinson_equity",
+          "solver_status": "slsqp_status_0",
+          "solver_success": true,
+          "summary_metrics": {
+            "strategy": "atkinson_equity",
+            "solver_status": "slsqp_status_0",
+            "solver_success": true,
+            "budget_allocated": 320.0,
+            "mean_hri_post": 57.4662,
+            "pop_weighted_hri_post": 62.1398,
+            "pop_weighted_hri_gain": 16.1151,
+            "min_unit_hri_post": 44.0153,
+            "max_unit_hri_post": 72.2478,
+            "hri_std_across_units": 6.2384,
+            "units_below_critical_threshold": 1,
+            "is_feasible": true
+          },
+          "unit_allocation": {
+            "unit_id": "GBR",
+            "unit_code": "GBR",
+            "unit_name": "United Kingdom",
+            "group_label": "European Region",
+            "population_thousands": 68499.0,
+            "vulnerability_index": 0.6132,
+            "predicted_strain_prob": 0.17889166666666667,
+            "strategy": "atkinson_equity",
+            "alloc_capacity": 10.301,
+            "alloc_workforce": 4.5929,
+            "alloc_flow": 0.0,
+            "alloc_total": 14.894,
+            "hri_baseline": 37.1227,
+            "hri_post_allocation": 54.6273,
+            "hri_gain": 17.5047
+          }
+        },
+        "constraint_verification": {
+          "is_feasible": true,
+          "budget_used": 320.0,
+          "budget_limit": 320.0,
+          "budget_residual": 0.0,
+          "max_unit_cap_violation": 0.0,
+          "max_unit_floor_violation": 0.0,
+          "max_nonnegativity_violation": 0.0,
+          "flow_share_used": 0.07571,
+          "flow_share_limit": 0.45,
+          "flow_share_violation": 0.0,
+          "details": {
+            "tolerance": 0.001,
+            "enforce_unit_floor": true,
+            "n_units": 32
+          }
+        },
+        "budget_and_scenario_assumptions": {
+          "total_budget_hypothetical": 320.0,
+          "min_allocation_per_unit": 1.5,
+          "max_flow_pillar_budget_share": 0.45,
+          "scenario_id": "pandemic_surge",
+          "are_costs_and_effects_hypothetical": true
+        },
+        "decision_justification": "United Kingdom ranks #32 on 2024 Q4 CES HRI (36.83) with severe elective waiting backlogs and ED 4-hour pressure.",
+        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
+      }
+    },
+    {
+      "decision_id": "DEC-B564FDE834",
+      "verified_at_utc": "2026-11-28T11:21:05.025578+00:00",
+      "target_scope": "country",
+      "target_id": "GBR",
+      "target_name": "United Kingdom",
+      "decision_type": "resource_allocation",
+      "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and flow pillars.",
+      "strategy_used": "atkinson_equity",
+      "jev_service_available": true,
+      "verification_status": "REQUIRES_REVIEW",
+      "is_verified": false,
+      "human_approval_required": true,
+      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
+      "sdk_version": "0.7.6",
+      "model_requested": "jev-1.13.0",
+      "model_resolved": "jev-1.13.0",
+      "verdict_confidence": 0.87,
+      "verdict_probabilities": {
+        "VERIFIED": 0.07,
+        "REQUIRES_REVIEW": 0.9,
+        "INSUFFICIENT_EVIDENCE": 0.0,
+        "REJECTED": 0.03
+      },
+      "evidence_sufficient_prob": 0.8,
+      "constraints_valid_prob": 0.98,
+      "audit_readiness_score": 1.05,
+      "deterministic_precheck_flags": [],
+      "error_message": null,
+      "evidence_packet": {
+        "decision_id": "DEC-B564FDE834",
+        "created_at_utc": "2026-11-28T11:21:03.686486+00:00",
+        "target_scope": "country",
+        "target_id": "GBR",
+        "target_name": "United Kingdom",
+        "decision_type": "resource_allocation",
+        "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and flow pillars.",
+        "strategy_used": "atkinson_equity",
+        "scenario_id": "pandemic_surge",
+        "historical_evidence": {
+          "observation_quarter": "2024 Q4",
+          "iso3": "GBR",
+          "who_region": "European Region",
+          "income_group": "High income",
+          "n_systems": 12,
+          "total_population_thousands": 68499.0,
+          "mean_icu_occupancy_pct": 80.783,
+          "mean_ed_4hr_pct": 77.0,
+          "mean_elective_wait_weeks": 15.017,
+          "mean_burnout_index_causal": 69.85
+        },
+        "forecast_evidence": {
+          "forecast_horizon": "2025 Q1",
+          "mean_pred_icu_occupancy_pct": 80.734,
+          "max_pred_icu_high_strain_prob": 0.2703,
+          "mean_pred_elective_wait_weeks": 15.441,
+          "systems_elevated_or_high_risk": 1
+        },
+        "model_governance": {
+          "model_a_icu_occupancy": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 3.1059,
+              "rmse": 3.9397,
+              "r2": 0.6924,
+              "mape_pct": 4.5153,
+              "mae_skill_vs_persistence": 0.1128,
+              "rmse_skill_vs_persistence": 0.1004
+            }
+          },
+          "model_b_icu_strain": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "roc_auc": 0.9102,
+              "pr_auc": 0.066,
+              "f1": 0.1111,
+              "precision": 0.0714,
+              "recall": 0.25,
+              "accuracy": 0.9811,
+              "brier_score": 0.0097,
+              "threshold": 0.27,
+              "confusion_matrix": {
+                "tn": 831,
+                "fp": 13,
+                "fn": 3,
+                "tp": 1
+              }
+            }
+          },
+          "model_c_elective_wait": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 1.0631,
+              "rmse": 1.3425,
+              "r2": 0.84,
+              "mape_pct": 9.5412,
+              "mae_skill_vs_persistence": 0.028,
+              "rmse_skill_vs_persistence": 0.0688
+            }
+          },
+          "model_d_workforce_burnout": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 8.2774,
+              "rmse": 8.9635,
+              "r2": -2.887,
+              "mape_pct": 13.3847,
+              "mae_skill_vs_persistence": -0.8792,
+              "rmse_skill_vs_persistence": -0.6841
+            }
+          }
+        },
+        "resilience_evidence": {
+          "country_rank_3p_of_32": 32,
+          "hri_3p_ces_score": 36.8344,
+          "hri_4d_score": 48.5399,
+          "hri_vulnerability_adjusted": 33.4475,
+          "pillar_capacity": 22.5234,
+          "pillar_workforce": 41.2235,
+          "pillar_flow_utilisation": 69.9621
+        },
+        "optimisation_evidence": {
+          "strategy": "atkinson_equity",
+          "solver_status": "slsqp_status_0",
+          "solver_success": true,
+          "summary_metrics": {
+            "strategy": "atkinson_equity",
+            "solver_status": "slsqp_status_0",
+            "solver_success": true,
+            "budget_allocated": 320.0,
+            "mean_hri_post": 57.4662,
+            "pop_weighted_hri_post": 62.1398,
+            "pop_weighted_hri_gain": 16.1151,
+            "min_unit_hri_post": 44.0153,
+            "max_unit_hri_post": 72.2478,
+            "hri_std_across_units": 6.2384,
+            "units_below_critical_threshold": 1,
+            "is_feasible": true
+          },
+          "unit_allocation": {
+            "unit_id": "GBR",
+            "unit_code": "GBR",
+            "unit_name": "United Kingdom",
+            "group_label": "European Region",
+            "population_thousands": 68499.0,
+            "vulnerability_index": 0.6132,
+            "predicted_strain_prob": 0.17889166666666667,
+            "strategy": "atkinson_equity",
+            "alloc_capacity": 10.301,
+            "alloc_workforce": 4.5929,
+            "alloc_flow": 0.0,
+            "alloc_total": 14.894,
+            "hri_baseline": 37.1227,
+            "hri_post_allocation": 54.6273,
+            "hri_gain": 17.5047
+          }
+        },
+        "constraint_verification": {
+          "is_feasible": true,
+          "budget_used": 320.0,
+          "budget_limit": 320.0,
+          "budget_residual": 0.0,
+          "max_unit_cap_violation": 0.0,
+          "max_unit_floor_violation": 0.0,
+          "max_nonnegativity_violation": 0.0,
+          "flow_share_used": 0.07571,
+          "flow_share_limit": 0.45,
+          "flow_share_violation": 0.0,
+          "details": {
+            "tolerance": 0.001,
+            "enforce_unit_floor": true,
+            "n_units": 32
+          }
+        },
+        "budget_and_scenario_assumptions": {
+          "total_budget_hypothetical": 320.0,
+          "min_allocation_per_unit": 1.5,
+          "max_flow_pillar_budget_share": 0.45,
+          "scenario_id": "pandemic_surge",
+          "are_costs_and_effects_hypothetical": true
+        },
+        "decision_justification": "United Kingdom ranks #32 on 2024 Q4 CES HRI (36.83) with elevated elective waiting times.",
+        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
+      }
+    }
+  ],
+  "disclosures": {
+    "synthetic_data": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+    "hri_methodology": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+    "optimisation_assumptions": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
+  }
+}

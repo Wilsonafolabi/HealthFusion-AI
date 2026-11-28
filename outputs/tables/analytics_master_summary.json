@@ -1,0 +1,60 @@
+{
+  "generated_at_utc": "2026-11-28T09:12:45.153145+00:00",
+  "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+  "dataset_scope": {
+    "quarterly_rows": 5936,
+    "annual_workforce_rows": 1484,
+    "countries": 32,
+    "health_systems": 212,
+    "quarters": 28
+  },
+  "tracks": {
+    "track1_pandemic_capacity": {
+      "peak_icu_quarter": "2021 Q1",
+      "peak_icu_pct": 84.04,
+      "peak_wait_quarter": "2021 Q3",
+      "peak_wait_weeks": 17.8,
+      "post_vs_pre_wait_scar_weeks": 3.086,
+      "post_vs_pre_ed4hr_scar_pp": -10.816,
+      "figure": "C:\\Users\\Administrator\\Desktop\\10ANALYTICS\\fusion-health\\outputs\\figures\\fig_track1_pandemic_trajectories.png"
+    },
+    "track2_uk_eu_benchmark": {
+      "uk_systems_count": 12,
+      "eu_systems_count": 80,
+      "wait_gap_uk_minus_eu_2018_weeks": -1.16,
+      "wait_gap_uk_minus_eu_2024_weeks": 4.0,
+      "vacancy_gap_uk_minus_eu_2024_pp": 6.43,
+      "spend_gap_uk_minus_eu_2024_usd": -819.7,
+      "figure": "C:\\Users\\Administrator\\Desktop\\10ANALYTICS\\fusion-health\\outputs\\figures\\fig_track2_uk_vs_eu_oecd.png"
+    },
+    "track3_workforce_burnout": {
+      "n_q4_observations": 1484,
+      "burnout_mean_2018": 58.06,
+      "burnout_mean_2024": 63.68,
+      "vacancy_mean_2018": 6.77,
+      "vacancy_mean_2024": 7.99,
+      "vacancy_burnout_2024_r": 0.491,
+      "ols_wait_r2": 0.4683,
+      "ols_ed4hr_r2": 0.7306,
+      "figure": "C:\\Users\\Administrator\\Desktop\\10ANALYTICS\\fusion-health\\outputs\\figures\\fig_track3_workforce_burnout.png"
+    },
+    "track4_efficiency_sustainability": {
+      "total_avoidable_bed_days_2024_m": 1366.0,
+      "total_avoidable_co2_2024_kt": 170749.4,
+      "total_avoidable_waste_2024_kt": 4780.98,
+      "pareto_top_20pct_waste_share_pct": 93.3,
+      "top_throughput_model": "Private Insurance Led",
+      "kruskal_throughput_p": 0.0,
+      "figure": "C:\\Users\\Administrator\\Desktop\\10ANALYTICS\\fusion-health\\outputs\\figures\\fig_track4_efficiency_sustainability.png"
+    },
+    "track5_disease_equity": {
+      "rural_minus_metro_doctors_per_1000": -0.047,
+      "rural_minus_metro_wait_weeks": -0.148,
+      "rural_minus_metro_beds_per_1000": 0.002,
+      "gini_doctors_per_1000": 0.2748,
+      "gini_beds_per_1000": 0.3883,
+      "highest_mortality_who_region": "European Region",
+      "figure": "C:\\Users\\Administrator\\Desktop\\10ANALYTICS\\fusion-health\\outputs\\figures\\fig_track5_disease_equity.png"
+    }
+  }
+}

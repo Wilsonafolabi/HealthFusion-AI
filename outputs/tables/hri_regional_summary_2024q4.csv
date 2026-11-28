@@ -1,0 +1,12 @@
+who_region,income_group,n_countries,n_systems,mean_hri_4d,mean_hri_3p_ces,std_hri_3p_ces,mean_pillar_capacity,mean_pillar_workforce,mean_pillar_flow
+Western Pacific Region,High income,4,32,59.1005,55.2889,6.9077,51.35,63.2322,61.8824
+Region of the Americas,High income,2,20,60.4563,53.0846,5.0345,38.5804,57.8948,76.4113
+European Region,High income,13,108,59.4165,52.41,8.8452,35.97,65.497,71.6357
+Eastern Mediterranean Region,Lower middle income,1,4,55.984,47.3689,6.8605,56.0705,32.9517,68.8057
+European Region,Upper middle income,1,4,56.5988,45.7925,1.7671,34.9846,41.555,79.4289
+Western Pacific Region,Upper middle income,1,4,49.9282,45.5072,4.0249,49.3644,35.6985,58.1465
+African Region,Upper middle income,1,4,52.9359,43.5408,3.7055,33.1877,39.6912,73.5821
+South-East Asia Region,Lower middle income,1,4,49.8254,42.5006,3.7149,42.3426,32.0062,64.8426
+Region of the Americas,Upper middle income,2,8,51.1196,42.412,5.4741,28.6388,48.1707,67.8287
+African Region,Low income,4,16,49.0981,41.7352,5.0803,44.6471,30.2483,62.6842
+African Region,Lower middle income,2,8,47.9032,41.0242,3.9238,33.8647,37.1307,63.277

@@ -1,0 +1,180 @@
+{
+  "simulation_banner": "SIMULATED SCENARIO ? NOT AN OBSERVED HISTORICAL RESULT.",
+  "provenance": "SIMULATED_RESULT",
+  "assumption_provenance": "HYPOTHETICAL_SCENARIO_ASSUMPTION",
+  "provenance_label": "Simulated scenario ? NOT an observed historical result",
+  "scenario_id": "existing_procurement_approach",
+  "scenario_label": "1. Existing Procurement Approach (Baseline Assumptions)",
+  "scenario_description": "Unadjusted baseline ordering cadence, current lead times, and baseline expiry/damage assumptions.",
+  "parameters_used": {
+    "scenario_id": "existing_procurement_approach",
+    "available_supply_budget_usd": 350000.0,
+    "opening_inventory_units": 3000.0,
+    "expected_daily_demand_units": 110.0,
+    "horizon_days": 90,
+    "supplier_lead_time_days": 21.0,
+    "reorder_threshold_units": 2200.0,
+    "procurement_quantity_units": 10500.0,
+    "unit_cost_usd": 25.0,
+    "expected_expiry_pct": 6.5,
+    "expected_damage_pct": 2.5,
+    "recycling_rate_pct": 18.0,
+    "hypothetical_intervention_cost_usd": 0.0,
+    "hypothetical_intervention_effectiveness_pct": 0.0
+  },
+  "outcomes": {
+    "ending_stock_units": 3372.25,
+    "total_procured_units": 10500.0,
+    "orders_placed": 1,
+    "total_consumed_units": 9671.26,
+    "total_unmet_demand_units": 228.74,
+    "service_level_pct": 97.69,
+    "stockout_days": 3,
+    "expired_units": 329.69,
+    "damaged_units": 126.8,
+    "total_waste_units": 456.49,
+    "simulated_waste_rate_pct": 3.38,
+    "recycled_waste_units": 82.17,
+    "procurement_spend_usd": 262500.0,
+    "intervention_cost_usd": 0.0,
+    "waste_financial_loss_usd": 11412.24,
+    "total_program_cost_usd": 262500.0,
+    "budget_remaining_usd": 87500.0,
+    "within_budget": true
+  },
+  "trajectory": [
+    {
+      "day": 1,
+      "closing_stock_units": 2887.11,
+      "cumulative_consumed_units": 110.0,
+      "cumulative_waste_units": 2.89,
+      "stockout_days_to_date": 0
+    },
+    {
+      "day": 5,
+      "closing_stock_units": 2436.68,
+      "cumulative_consumed_units": 550.0,
+      "cumulative_waste_units": 13.32,
+      "stockout_days_to_date": 0
+    },
+    {
+      "day": 10,
+      "closing_stock_units": 1876.17,
+      "cumulative_consumed_units": 1100.0,
+      "cumulative_waste_units": 23.83,
+      "stockout_days_to_date": 0
+    },
+    {
+      "day": 15,
+      "closing_stock_units": 1318.45,
+      "cumulative_consumed_units": 1650.0,
+      "cumulative_waste_units": 31.55,
+      "stockout_days_to_date": 0
+    },
+    {
+      "day": 20,
+      "closing_stock_units": 763.52,
+      "cumulative_consumed_units": 2200.0,
+      "cumulative_waste_units": 36.48,
+      "stockout_days_to_date": 0
+    },
+    {
+      "day": 25,
+      "closing_stock_units": 211.36,
+      "cumulative_consumed_units": 2750.0,
+      "cumulative_waste_units": 38.64,
+      "stockout_days_to_date": 0
+    },
+    {
+      "day": 30,
+      "closing_stock_units": 10379.61,
+      "cumulative_consumed_units": 3071.26,
+      "cumulative_waste_units": 49.13,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 35,
+      "closing_stock_units": 9779.46,
+      "cumulative_consumed_units": 3621.26,
+      "cumulative_waste_units": 99.28,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 40,
+      "closing_stock_units": 9182.31,
+      "cumulative_consumed_units": 4171.26,
+      "cumulative_waste_units": 146.43,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 45,
+      "closing_stock_units": 8588.14,
+      "cumulative_consumed_units": 4721.26,
+      "cumulative_waste_units": 190.6,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 50,
+      "closing_stock_units": 7996.93,
+      "cumulative_consumed_units": 5271.26,
+      "cumulative_waste_units": 231.81,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 55,
+      "closing_stock_units": 7408.68,
+      "cumulative_consumed_units": 5821.26,
+      "cumulative_waste_units": 270.07,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 60,
+      "closing_stock_units": 6823.35,
+      "cumulative_consumed_units": 6371.26,
+      "cumulative_waste_units": 305.39,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 65,
+      "closing_stock_units": 6240.95,
+      "cumulative_consumed_units": 6921.26,
+      "cumulative_waste_units": 337.79,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 70,
+      "closing_stock_units": 5661.46,
+      "cumulative_consumed_units": 7471.26,
+      "cumulative_waste_units": 367.28,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 75,
+      "closing_stock_units": 5084.86,
+      "cumulative_consumed_units": 8021.26,
+      "cumulative_waste_units": 393.89,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 80,
+      "closing_stock_units": 4511.13,
+      "cumulative_consumed_units": 8571.26,
+      "cumulative_waste_units": 417.61,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 85,
+      "closing_stock_units": 3940.27,
+      "cumulative_consumed_units": 9121.26,
+      "cumulative_waste_units": 438.48,
+      "stockout_days_to_date": 3
+    },
+    {
+      "day": 90,
+      "closing_stock_units": 3372.25,
+      "cumulative_consumed_units": 9671.26,
+      "cumulative_waste_units": 456.49,
+      "stockout_days_to_date": 3
+    }
+  ]
+}

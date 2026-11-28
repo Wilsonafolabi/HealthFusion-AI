@@ -1,0 +1,508 @@
+{
+  "generated_at_utc": "2026-11-28T10:08:52.387694+00:00",
+  "random_seed": 42,
+  "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+  "datasets": {
+    "quarterly": {
+      "panel": "panel_quarterly",
+      "icu_strain_threshold": 85.0,
+      "icu_strain_threshold_basis": "clinical_fixed_85pct",
+      "train_rows": 3392,
+      "val_rows": 848,
+      "test_rows": 848,
+      "live_rows": 212,
+      "train_feature_quarters": [
+        "2018 Q4",
+        "2022 Q3"
+      ],
+      "train_target_quarters": [
+        "2019 Q1",
+        "2022 Q4"
+      ],
+      "val_target_quarters": [
+        "2023 Q1",
+        "2023 Q4"
+      ],
+      "test_target_quarters": [
+        "2024 Q1",
+        "2024 Q4"
+      ],
+      "live_feature_quarter": "2024 Q4",
+      "live_forecast_horizon": "2025 Q1",
+      "train_positive_rate_model_b": 0.163,
+      "val_positive_rate_model_b": 0.0083,
+      "test_positive_rate_model_b": 0.0047
+    },
+    "annual_workforce": {
+      "panel": "panel_annual_workforce",
+      "train_rows": 848,
+      "val_rows": 212,
+      "test_rows": 212,
+      "live_rows": 212,
+      "train_target_years": [
+        2019,
+        2022
+      ],
+      "val_target_year": 2023,
+      "test_target_year": 2024,
+      "live_feature_year": 2024,
+      "live_forecast_horizon": "2025"
+    }
+  },
+  "train_only_strain_bounds": {
+    "icu_occupancy_pct": [
+      42.8,
+      94.2
+    ],
+    "elective_wait_weeks": [
+      4.5,
+      45.2
+    ],
+    "ed_breach_pct": [
+      7.4,
+      68.2
+    ],
+    "burnout_index": [
+      48.1,
+      82.3
+    ],
+    "avg_length_of_stay_days": [
+      3.4,
+      21.1
+    ]
+  },
+  "figures": {
+    "model_comparison": "outputs\\figures\\fig_ml_model_comparison.png",
+    "shap_summary": "outputs\\figures\\fig_ml_shap_summary.png",
+    "diagnostics": "outputs\\figures\\fig_ml_calibration_residuals.png"
+  },
+  "models": {
+    "model_a_icu_occupancy": {
+      "artifact_path": "models\\model_a_icu_occupancy.joblib",
+      "task_type": "regression",
+      "target_col": "target_icu_occupancy_pct",
+      "selected_model_name": "RandomForest",
+      "selected_hyperparams": {},
+      "feature_count": 42,
+      "val_metrics": {
+        "mae": 3.0785,
+        "rmse": 3.8891,
+        "r2": 0.6836,
+        "mape_pct": 4.4052,
+        "mae_skill_vs_persistence": 0.1085,
+        "rmse_skill_vs_persistence": 0.1087
+      },
+      "test_metrics": {
+        "mae": 3.1059,
+        "rmse": 3.9397,
+        "r2": 0.6924,
+        "mape_pct": 4.5153,
+        "mae_skill_vs_persistence": 0.1128,
+        "rmse_skill_vs_persistence": 0.1004
+      },
+      "persistence_val_metrics": {
+        "mae": 3.4531,
+        "rmse": 4.3632,
+        "r2": 0.6018,
+        "mape_pct": 4.897,
+        "mae_skill_vs_persistence": 0.0,
+        "rmse_skill_vs_persistence": 0.0
+      },
+      "persistence_test_metrics": {
+        "mae": 3.5006,
+        "rmse": 4.3795,
+        "r2": 0.6199,
+        "mape_pct": 5.0178,
+        "mae_skill_vs_persistence": 0.0,
+        "rmse_skill_vs_persistence": 0.0
+      },
+      "prediction_interval_90": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "residual_q_low": -7.4439,
+        "residual_q_high": 4.7035,
+        "empirical_coverage": 0.8844,
+        "mean_interval_width": 12.1474
+      },
+      "decision_threshold": null,
+      "strain_threshold_icu_pct": null,
+      "verdict": {
+        "beats_persistence_rmse": true,
+        "beats_persistence_mae": true,
+        "rmse_improvement_pct": 10.04,
+        "mae_improvement_pct": 11.28,
+        "deployment_status": "recommended_over_persistence",
+        "honest_assessment": "RandomForest outperforms persistence on held-out 2024 test (RMSE +10.04%, MAE +11.28%)."
+      },
+      "shap_explainer": "TreeExplainer",
+      "top_5_shap_features": [
+        {
+          "rank": 1,
+          "feature": "icu_occupancy_pct",
+          "mean_abs_shap": 5.367535,
+          "mean_signed_shap": -4.32846,
+          "std_shap": 5.689596
+        },
+        {
+          "rank": 2,
+          "feature": "icu_occupancy_pct_diff1",
+          "mean_abs_shap": 0.657718,
+          "mean_signed_shap": -0.086382,
+          "std_shap": 0.779089
+        },
+        {
+          "rank": 3,
+          "feature": "elective_wait_weeks_dev_roll4",
+          "mean_abs_shap": 0.4522,
+          "mean_signed_shap": -0.323244,
+          "std_shap": 0.399586
+        },
+        {
+          "rank": 4,
+          "feature": "ed_4hr_pct",
+          "mean_abs_shap": 0.207801,
+          "mean_signed_shap": -0.120474,
+          "std_shap": 0.298367
+        },
+        {
+          "rank": 5,
+          "feature": "quarter_sin",
+          "mean_abs_shap": 0.178817,
+          "mean_signed_shap": -0.029097,
+          "std_shap": 0.223597
+        }
+      ]
+    },
+    "model_b_icu_strain": {
+      "artifact_path": "models\\model_b_icu_strain.joblib",
+      "task_type": "classification",
+      "target_col": "target_icu_high_strain",
+      "selected_model_name": "LogisticRegression",
+      "selected_hyperparams": {
+        "C": 0.02,
+        "class_weight": null
+      },
+      "feature_count": 42,
+      "val_metrics": {
+        "roc_auc": 0.9531,
+        "pr_auc": 0.1808,
+        "f1": 0.3158,
+        "precision": 0.25,
+        "recall": 0.4286,
+        "accuracy": 0.9847,
+        "brier_score": 0.0103,
+        "threshold": 0.27,
+        "confusion_matrix": {
+          "tn": 832,
+          "fp": 9,
+          "fn": 4,
+          "tp": 3
+        }
+      },
+      "test_metrics": {
+        "roc_auc": 0.9102,
+        "pr_auc": 0.066,
+        "f1": 0.1111,
+        "precision": 0.0714,
+        "recall": 0.25,
+        "accuracy": 0.9811,
+        "brier_score": 0.0097,
+        "threshold": 0.27,
+        "confusion_matrix": {
+          "tn": 831,
+          "fp": 13,
+          "fn": 3,
+          "tp": 1
+        }
+      },
+      "persistence_val_metrics": {
+        "roc_auc": 0.9647,
+        "pr_auc": 0.1919,
+        "f1": 0.3,
+        "precision": 0.2308,
+        "recall": 0.4286,
+        "accuracy": 0.9835,
+        "brier_score": 0.0165,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 831,
+          "fp": 10,
+          "fn": 4,
+          "tp": 3
+        }
+      },
+      "persistence_test_metrics": {
+        "roc_auc": 0.8729,
+        "pr_auc": 0.0313,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.9906,
+        "brier_score": 0.0094,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 840,
+          "fp": 4,
+          "fn": 4,
+          "tp": 0
+        }
+      },
+      "prediction_interval_90": null,
+      "decision_threshold": 0.27,
+      "strain_threshold_icu_pct": 85.0,
+      "verdict": {
+        "beats_persistence_roc_auc": true,
+        "beats_persistence_f1": true,
+        "deployment_status": "recommended_over_persistence",
+        "honest_assessment": "LogisticRegression beats persistence on 2024 test (ROC-AUC 0.9102 vs 0.8729; F1 0.1111 vs 0.0000)."
+      },
+      "shap_explainer": "LinearExplainer",
+      "top_5_shap_features": [
+        {
+          "rank": 1,
+          "feature": "icu_occupancy_pct",
+          "mean_abs_shap": 1.068327,
+          "mean_signed_shap": -0.85928,
+          "std_shap": 1.119411
+        },
+        {
+          "rank": 2,
+          "feature": "ed_4hr_pct_diff1",
+          "mean_abs_shap": 0.306346,
+          "mean_signed_shap": -0.160377,
+          "std_shap": 0.349409
+        },
+        {
+          "rank": 3,
+          "feature": "icu_occupancy_pct_diff1",
+          "mean_abs_shap": 0.299893,
+          "mean_signed_shap": 0.051851,
+          "std_shap": 0.377688
+        },
+        {
+          "rank": 4,
+          "feature": "respiratory_illness_pct",
+          "mean_abs_shap": 0.229437,
+          "mean_signed_shap": -0.171122,
+          "std_shap": 0.266153
+        },
+        {
+          "rank": 5,
+          "feature": "nurses_per_1000_causal",
+          "mean_abs_shap": 0.227525,
+          "mean_signed_shap": 0.02622,
+          "std_shap": 0.268473
+        }
+      ],
+      "class_balance_by_split": {
+        "train": {
+          "positives": 553,
+          "n": 3392,
+          "rate": 0.163031
+        },
+        "val": {
+          "positives": 7,
+          "n": 848,
+          "rate": 0.008255
+        },
+        "test": {
+          "positives": 4,
+          "n": 848,
+          "rate": 0.004717
+        }
+      }
+    },
+    "model_c_elective_wait": {
+      "artifact_path": "models\\model_c_elective_wait.joblib",
+      "task_type": "regression",
+      "target_col": "target_elective_wait_weeks",
+      "selected_model_name": "GradientBoosting",
+      "selected_hyperparams": {},
+      "feature_count": 42,
+      "val_metrics": {
+        "mae": 1.1101,
+        "rmse": 1.4145,
+        "r2": 0.8633,
+        "mape_pct": 9.023,
+        "mae_skill_vs_persistence": 0.0772,
+        "rmse_skill_vs_persistence": 0.1014
+      },
+      "test_metrics": {
+        "mae": 1.0631,
+        "rmse": 1.3425,
+        "r2": 0.84,
+        "mape_pct": 9.5412,
+        "mae_skill_vs_persistence": 0.028,
+        "rmse_skill_vs_persistence": 0.0688
+      },
+      "persistence_val_metrics": {
+        "mae": 1.2029,
+        "rmse": 1.5741,
+        "r2": 0.8308,
+        "mape_pct": 9.4939,
+        "mae_skill_vs_persistence": 0.0,
+        "rmse_skill_vs_persistence": 0.0
+      },
+      "persistence_test_metrics": {
+        "mae": 1.0938,
+        "rmse": 1.4417,
+        "r2": 0.8154,
+        "mape_pct": 9.428,
+        "mae_skill_vs_persistence": 0.0,
+        "rmse_skill_vs_persistence": 0.0
+      },
+      "prediction_interval_90": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "residual_q_low": -2.4432,
+        "residual_q_high": 2.13,
+        "empirical_coverage": 0.9281,
+        "mean_interval_width": 4.5732
+      },
+      "decision_threshold": null,
+      "strain_threshold_icu_pct": null,
+      "verdict": {
+        "beats_persistence_rmse": true,
+        "beats_persistence_mae": true,
+        "rmse_improvement_pct": 6.88,
+        "mae_improvement_pct": 2.81,
+        "deployment_status": "recommended_over_persistence",
+        "honest_assessment": "GradientBoosting outperforms persistence on held-out 2024 test (RMSE +6.88%, MAE +2.81%)."
+      },
+      "shap_explainer": "TreeExplainer",
+      "top_5_shap_features": [
+        {
+          "rank": 1,
+          "feature": "elective_wait_weeks",
+          "mean_abs_shap": 2.677417,
+          "mean_signed_shap": -0.790262,
+          "std_shap": 3.07496
+        },
+        {
+          "rank": 2,
+          "feature": "is_acute_pandemic_int",
+          "mean_abs_shap": 0.249121,
+          "mean_signed_shap": -0.249121,
+          "std_shap": 0.071389
+        },
+        {
+          "rank": 3,
+          "feature": "ed_4hr_pct_diff4",
+          "mean_abs_shap": 0.204009,
+          "mean_signed_shap": 0.199154,
+          "std_shap": 0.076534
+        },
+        {
+          "rank": 4,
+          "feature": "elective_wait_weeks_diff1",
+          "mean_abs_shap": 0.177254,
+          "mean_signed_shap": 0.070815,
+          "std_shap": 0.212852
+        },
+        {
+          "rank": 5,
+          "feature": "quarter_cos",
+          "mean_abs_shap": 0.132985,
+          "mean_signed_shap": -0.001468,
+          "std_shap": 0.168915
+        }
+      ]
+    },
+    "model_d_workforce_burnout": {
+      "artifact_path": "models\\model_d_workforce_burnout.joblib",
+      "task_type": "regression",
+      "target_col": "target_burnout_index",
+      "selected_model_name": "LightGBM",
+      "selected_hyperparams": {},
+      "feature_count": 26,
+      "val_metrics": {
+        "mae": 6.1827,
+        "rmse": 6.8925,
+        "r2": -1.8356,
+        "mape_pct": 9.3778,
+        "mae_skill_vs_persistence": -0.2336,
+        "rmse_skill_vs_persistence": -0.1924
+      },
+      "test_metrics": {
+        "mae": 8.2774,
+        "rmse": 8.9635,
+        "r2": -2.887,
+        "mape_pct": 13.3847,
+        "mae_skill_vs_persistence": -0.8792,
+        "rmse_skill_vs_persistence": -0.6841
+      },
+      "persistence_val_metrics": {
+        "mae": 5.0118,
+        "rmse": 5.7802,
+        "r2": -0.9943,
+        "mape_pct": 7.5528,
+        "mae_skill_vs_persistence": 0.0,
+        "rmse_skill_vs_persistence": 0.0
+      },
+      "persistence_test_metrics": {
+        "mae": 4.4047,
+        "rmse": 5.3223,
+        "r2": -0.3704,
+        "mape_pct": 7.1242,
+        "mae_skill_vs_persistence": 0.0,
+        "rmse_skill_vs_persistence": 0.0
+      },
+      "prediction_interval_90": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "residual_q_low": -10.9628,
+        "residual_q_high": -0.5343,
+        "empirical_coverage": 0.8019,
+        "mean_interval_width": 10.4285
+      },
+      "decision_threshold": null,
+      "strain_threshold_icu_pct": null,
+      "verdict": {
+        "beats_persistence_rmse": false,
+        "beats_persistence_mae": false,
+        "rmse_improvement_pct": -68.41,
+        "mae_improvement_pct": -87.92,
+        "deployment_status": "persistence_preferred_advisory_only",
+        "honest_assessment": "LightGBM does NOT outperform persistence on 2024 test (RMSE -68.41%, MAE -87.92%); retain strictly as an analytical audit/advisory signal."
+      },
+      "shap_explainer": "TreeExplainer",
+      "top_5_shap_features": [
+        {
+          "rank": 1,
+          "feature": "burnout_index",
+          "mean_abs_shap": 3.601353,
+          "mean_signed_shap": 3.135417,
+          "std_shap": 2.654991
+        },
+        {
+          "rank": 2,
+          "feature": "burnout_index_diff1",
+          "mean_abs_shap": 2.184406,
+          "mean_signed_shap": 2.182233,
+          "std_shap": 0.519079
+        },
+        {
+          "rank": 3,
+          "feature": "international_recruit_pct",
+          "mean_abs_shap": 0.305063,
+          "mean_signed_shap": 0.004691,
+          "std_shap": 0.392391
+        },
+        {
+          "rank": 4,
+          "feature": "mortality_per_1000",
+          "mean_abs_shap": 0.275229,
+          "mean_signed_shap": 0.028261,
+          "std_shap": 0.339982
+        },
+        {
+          "rank": 5,
+          "feature": "icu_occupancy_pct",
+          "mean_abs_shap": 0.233471,
+          "mean_signed_shap": -0.178672,
+          "std_shap": 0.225576
+        }
+      ]
+    }
+  }
+}

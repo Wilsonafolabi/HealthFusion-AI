@@ -1,0 +1,17 @@
+pandemic_phase,area_type,icu_occupancy_pct,ed_4hr_pct,elective_wait_weeks,excess_mortality_per_100k,respiratory_illness_pct,avg_length_of_stay_days,strain_score
+Pre-Pandemic,Metropolitan,71.844,81.164,9.259,0.117,8.771,7.264,30.152
+Pre-Pandemic,Urban,72.289,81.577,9.099,0.207,8.965,7.294,29.868
+Pre-Pandemic,Mixed,72.531,80.872,9.236,-0.135,8.78,7.387,30.419
+Pre-Pandemic,Rural,72.573,80.757,9.02,0.118,9.017,7.351,30.646
+Acute Pandemic,Metropolitan,81.295,77.775,15.393,22.442,10.528,7.331,42.695
+Acute Pandemic,Urban,81.961,77.827,15.084,22.622,10.755,7.308,42.481
+Acute Pandemic,Mixed,81.919,77.171,15.188,22.423,10.623,7.419,42.958
+Acute Pandemic,Rural,82.084,76.929,14.98,22.521,10.854,7.336,42.862
+Recovery,Metropolitan,76.114,65.259,15.201,19.792,9.266,7.272,46.125
+Recovery,Urban,76.286,65.847,14.974,19.918,9.448,7.309,45.352
+Recovery,Mixed,76.383,64.747,15.146,19.665,9.28,7.392,46.123
+Recovery,Rural,76.333,64.526,14.805,19.98,9.538,7.286,45.895
+Post-Pandemic,Metropolitan,71.894,70.296,12.355,10.238,8.713,7.292,39.88
+Post-Pandemic,Urban,72.166,70.845,12.128,10.642,8.92,7.304,39.271
+Post-Pandemic,Mixed,72.295,70.187,12.413,9.976,8.773,7.356,39.771
+Post-Pandemic,Rural,72.254,69.778,12.062,10.442,9.026,7.33,39.847

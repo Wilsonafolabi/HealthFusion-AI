@@ -1,0 +1,6 @@
+strategy,budget_used,budget_limit,is_feasible,mean_hri_post,min_unit_hri_post,mean_hri_gain
+baseline,0.0,320.0,True,49.18,36.83,0.0
+supply_priority,320.0,320.0,True,52.57,41.53,3.39
+demand_based,320.0,320.0,True,52.57,41.53,3.39
+waste_reduction,320.0,320.0,True,52.57,41.53,3.39
+user_defined_scenario,320.0,320.0,True,52.57,41.53,3.39

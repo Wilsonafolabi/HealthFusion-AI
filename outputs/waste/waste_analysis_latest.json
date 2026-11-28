@@ -1,0 +1,197 @@
+{
+  "has_measured_data": true,
+  "is_valid": true,
+  "provenance": "USER_SUPPLIED_OPERATIONAL_DATA",
+  "provenance_label": "User-supplied operational data",
+  "formula_metadata": {
+    "waste_quantity_formula": "quantity_expired + quantity_damaged + effective_discarded (double-counting guarded)",
+    "waste_rate_formula": "waste_quantity / validated_denominator * 100",
+    "consumption_utilisation_formula": "quantity_consumed / validated_denominator * 100",
+    "financial_waste_formula": "waste_quantity * unit_cost_usd",
+    "denominator_breakdown": {
+      "quantity_purchased": 4
+    }
+  },
+  "validation": {
+    "is_valid": true,
+    "errors": [],
+    "warnings": [],
+    "rows_submitted": 4,
+    "valid_rows": 4,
+    "duplicate_rows": 0,
+    "double_counted_rows_guarded": 0
+  },
+  "summary": {
+    "source_filename": "sample_waste_tracking_template.csv",
+    "analyzed_at_utc": "2026-11-28T15:48:05.529578+00:00",
+    "total_valid_records": 4,
+    "total_quantity_purchased": 10400.0,
+    "total_quantity_consumed": 9320.0,
+    "total_quantity_expired": 130.0,
+    "total_quantity_damaged": 100.0,
+    "total_effective_discarded": 55.0,
+    "total_waste_quantity": 285.0,
+    "total_denominator_quantity": 10400.0,
+    "overall_waste_rate_pct": 2.74,
+    "overall_consumption_utilisation_pct": 89.62,
+    "total_financial_waste_usd": 6818.6
+  },
+  "by_category": [
+    {
+      "item_category": "Antimicrobials",
+      "records": 1,
+      "quantity_purchased": 1600,
+      "quantity_consumed": 1350,
+      "quantity_expired": 45,
+      "quantity_damaged": 15,
+      "effective_discarded": 10.0,
+      "waste_quantity": 70.0,
+      "denominator_quantity": 1600.0,
+      "financial_waste_usd": 1295.0,
+      "waste_rate_pct": 4.38
+    },
+    {
+      "item_category": "Cold-Chain Biologics",
+      "records": 1,
+      "quantity_purchased": 1400,
+      "quantity_consumed": 1220,
+      "quantity_expired": 65,
+      "quantity_damaged": 15,
+      "effective_discarded": 12.0,
+      "waste_quantity": 92.0,
+      "denominator_quantity": 1400.0,
+      "financial_waste_usd": 2944.0,
+      "waste_rate_pct": 6.57
+    },
+    {
+      "item_category": "PPE & Consumables",
+      "records": 1,
+      "quantity_purchased": 5200,
+      "quantity_consumed": 4800,
+      "quantity_expired": 0,
+      "quantity_damaged": 60,
+      "effective_discarded": 25.0,
+      "waste_quantity": 85.0,
+      "denominator_quantity": 5200.0,
+      "financial_waste_usd": 2040.0,
+      "waste_rate_pct": 1.63
+    },
+    {
+      "item_category": "Surgical Supplies",
+      "records": 1,
+      "quantity_purchased": 2200,
+      "quantity_consumed": 1950,
+      "quantity_expired": 20,
+      "quantity_damaged": 10,
+      "effective_discarded": 8.0,
+      "waste_quantity": 38.0,
+      "denominator_quantity": 2200.0,
+      "financial_waste_usd": 539.6,
+      "waste_rate_pct": 1.73
+    }
+  ],
+  "by_system": [
+    {
+      "system_code": "FRA-R01",
+      "records": 1,
+      "quantity_consumed": 1220,
+      "quantity_expired": 65,
+      "quantity_damaged": 15,
+      "waste_quantity": 92.0,
+      "denominator_quantity": 1400.0,
+      "financial_waste_usd": 2944.0,
+      "waste_rate_pct": 6.57
+    },
+    {
+      "system_code": "GBR-R02",
+      "records": 1,
+      "quantity_consumed": 4800,
+      "quantity_expired": 0,
+      "quantity_damaged": 60,
+      "waste_quantity": 85.0,
+      "denominator_quantity": 5200.0,
+      "financial_waste_usd": 2040.0,
+      "waste_rate_pct": 1.63
+    },
+    {
+      "system_code": "GBR-R01",
+      "records": 1,
+      "quantity_consumed": 1350,
+      "quantity_expired": 45,
+      "quantity_damaged": 15,
+      "waste_quantity": 70.0,
+      "denominator_quantity": 1600.0,
+      "financial_waste_usd": 1295.0,
+      "waste_rate_pct": 4.38
+    },
+    {
+      "system_code": "DEU-R01",
+      "records": 1,
+      "quantity_consumed": 1950,
+      "quantity_expired": 20,
+      "quantity_damaged": 10,
+      "waste_quantity": 38.0,
+      "denominator_quantity": 2200.0,
+      "financial_waste_usd": 539.6,
+      "waste_rate_pct": 1.73
+    }
+  ],
+  "preview_rows": [
+    {
+      "system_code": "GBR-R01",
+      "reporting_date": "2024-11-30",
+      "item_code": "MED-001",
+      "item_category": "Antimicrobials",
+      "quantity_consumed": 1350,
+      "quantity_expired": 45,
+      "quantity_damaged": 15,
+      "effective_discarded": 10.0,
+      "waste_quantity": 70.0,
+      "denominator_source": "quantity_purchased",
+      "waste_rate_pct": 4.38,
+      "financial_waste_usd": 1295.0
+    },
+    {
+      "system_code": "FRA-R01",
+      "reporting_date": "2024-11-30",
+      "item_code": "INS-009",
+      "item_category": "Cold-Chain Biologics",
+      "quantity_consumed": 1220,
+      "quantity_expired": 65,
+      "quantity_damaged": 15,
+      "effective_discarded": 12.0,
+      "waste_quantity": 92.0,
+      "denominator_source": "quantity_purchased",
+      "waste_rate_pct": 6.57,
+      "financial_waste_usd": 2944.0
+    },
+    {
+      "system_code": "GBR-R02",
+      "reporting_date": "2024-11-30",
+      "item_code": "PPE-014",
+      "item_category": "PPE & Consumables",
+      "quantity_consumed": 4800,
+      "quantity_expired": 0,
+      "quantity_damaged": 60,
+      "effective_discarded": 25.0,
+      "waste_quantity": 85.0,
+      "denominator_source": "quantity_purchased",
+      "waste_rate_pct": 1.63,
+      "financial_waste_usd": 2040.0
+    },
+    {
+      "system_code": "DEU-R01",
+      "reporting_date": "2024-11-30",
+      "item_code": "SRG-022",
+      "item_category": "Surgical Supplies",
+      "quantity_consumed": 1950,
+      "quantity_expired": 20,
+      "quantity_damaged": 10,
+      "effective_discarded": 8.0,
+      "waste_quantity": 38.0,
+      "denominator_source": "quantity_purchased",
+      "waste_rate_pct": 1.73,
+      "financial_waste_usd": 539.6
+    }
+  ]
+}

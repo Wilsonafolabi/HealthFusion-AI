@@ -1,0 +1,5 @@
+area_type,beds_per_1000,elective_wait_weeks,ed_4hr_pct,icu_occupancy_pct,mortality_per_1000,excess_mortality_per_100k,strain_score,doctors_per_1000,nurses_per_1000,vacancy_rate_pct,burnout_index
+Metropolitan,3.659,11.731,71.581,71.538,8.533,7.113,37.968,3.178,9.508,8.479,64.617
+Urban,3.631,11.547,71.909,71.573,8.525,7.517,37.281,3.125,9.324,7.681,63.296
+Mixed,3.598,11.896,71.472,71.969,8.473,6.739,38.009,3.146,9.328,7.706,62.904
+Rural,3.661,11.583,71.025,72.062,8.445,7.232,38.159,3.132,9.298,8.108,63.883

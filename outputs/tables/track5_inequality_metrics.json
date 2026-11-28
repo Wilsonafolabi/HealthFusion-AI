@@ -1,0 +1,55 @@
+{
+  "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+  "rural_vs_metropolitan_2024": {
+    "beds_per_1000": {
+      "metro_mean": 3.659,
+      "rural_mean": 3.661,
+      "rural_minus_metro": 0.002,
+      "welch_p": 0.997489
+    },
+    "doctors_per_1000": {
+      "metro_mean": 3.178,
+      "rural_mean": 3.132,
+      "rural_minus_metro": -0.047,
+      "welch_p": 0.878582
+    },
+    "nurses_per_1000": {
+      "metro_mean": 9.508,
+      "rural_mean": 9.298,
+      "rural_minus_metro": -0.21,
+      "welch_p": 0.836778
+    },
+    "elective_wait_weeks": {
+      "metro_mean": 11.731,
+      "rural_mean": 11.583,
+      "rural_minus_metro": -0.148,
+      "welch_p": 0.807117
+    },
+    "ed_4hr_pct": {
+      "metro_mean": 71.581,
+      "rural_mean": 71.025,
+      "rural_minus_metro": -0.556,
+      "welch_p": 0.719894
+    },
+    "mortality_per_1000": {
+      "metro_mean": 8.533,
+      "rural_mean": 8.445,
+      "rural_minus_metro": -0.088,
+      "welch_p": 0.798809
+    },
+    "strain_score": {
+      "metro_mean": 37.968,
+      "rural_mean": 38.159,
+      "rural_minus_metro": 0.191,
+      "welch_p": 0.8478
+    }
+  },
+  "gini_across_212_systems_2024": {
+    "beds_per_1000": 0.3883,
+    "doctors_per_1000": 0.2748,
+    "nurses_per_1000": 0.3071,
+    "elective_wait_weeks": 0.1565,
+    "mortality_per_1000": 0.1197,
+    "strain_score": 0.0741
+  }
+}

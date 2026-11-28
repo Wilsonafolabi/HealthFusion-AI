@@ -1,0 +1,7 @@
+scheme_id,label,ces_rho,mean_country_hri_3p,std_country_hri_3p,spearman_r_vs_baseline,kendall_tau_vs_baseline,mean_abs_rank_shift,max_abs_rank_shift,top5_country_overlap_of_5,bottom5_country_overlap_of_5
+baseline_balanced,Baseline Balanced (4D Spec + 3P CES rho=-0.5),-0.5,49.1841,7.6927,1.0,1.0,0.0,0,5,5
+equal_weights,Equal Weights (25%x4 / 33.3%x3),-0.5,49.8436,7.4901,0.9996,0.996,0.0625,1,5,5
+capacity_heavy,Capacity-Prioritised (45% Capacity),-0.5,46.5577,7.6677,0.8926,0.7419,3.1875,10,4,4
+workforce_heavy,Workforce-Prioritised (45% Workforce),-0.5,50.2799,9.2537,0.9685,0.871,1.625,6,5,4
+linear_substitutable,"Linear Substitutable CES (rho=+1.0, Arithmetic Mean)",1.0,53.1252,7.3113,0.9817,0.8952,1.25,4,5,3
+bottleneck_strict,Strict Bottleneck Penalty CES (rho=-2.0),-2.0,45.6395,8.1557,0.9718,0.8871,1.4375,7,5,4

@@ -1,0 +1,33 @@
+country_rank_3p,iso3,country_name,who_region,income_group,healthcare_model,n_systems,total_population_thousands,hri_dim_capacity_resilience,hri_dim_service_recovery,hri_dim_workforce_resilience,hri_dim_resource_utilisation,hri_pillar_capacity,hri_pillar_workforce,hri_pillar_flow_utilisation,hri_4d_score,hri_3p_ces_score,hri_3p_pop_weighted,hri_vulnerability_adjusted,vulnerability_index
+1,JPN,Japan,Western Pacific Region,High income,Bismarck,8.0,124500.0,81.0691,63.5839,61.8242,42.1749,81.0691,61.8242,53.9499,64.1077,64.4897,64.7216,58.9738,0.5711
+2,NOR,Norway,European Region,High income,Beveridge,8.0,5500.0,42.4641,82.0922,83.5547,72.786,42.4641,83.5547,77.9044,68.7081,62.7709,62.6155,58.8045,0.4221
+3,CHE,Switzerland,European Region,High income,Bismarck,8.0,8900.0,43.2687,79.0307,80.5003,63.2151,43.2687,80.5003,71.9137,65.5064,61.3005,60.6304,57.6802,0.3913
+4,AUT,Austria,European Region,High income,Bismarck,8.0,9100.0,48.9733,66.7044,68.1627,66.4087,48.9733,68.1627,66.5713,61.6905,59.4609,58.7225,54.8173,0.5195
+5,DEU,Germany,European Region,High income,Bismarck,8.0,83300.0,46.2657,78.8267,68.9142,58.37,46.2657,68.9142,69.6212,62.4889,59.3275,60.0614,53.2459,0.6841
+6,IRL,Ireland,European Region,High income,Beveridge,8.0,5300.0,43.2806,72.0332,66.4162,77.2606,43.2806,66.4162,74.3855,63.0486,58.1644,59.091,54.9616,0.3672
+7,NLD,Netherlands,European Region,High income,Bismarck,8.0,17900.0,43.3067,69.75,65.7118,77.9874,43.3067,65.7118,73.4568,62.4549,57.6324,56.319,54.2413,0.3911
+8,KOR,South Korea,Western Pacific Region,High income,National Health Insurance,8.0,51700.0,60.8485,64.6306,61.8881,24.7889,60.8485,61.8881,46.7019,54.842,56.0829,55.8546,51.7883,0.5105
+9,USA,United States,Region of the Americas,High income,Private Insurance Led,12.0,336801.0,41.2397,79.3473,59.4172,74.4946,41.2397,59.4172,77.1636,61.9619,55.2344,54.8506,50.9415,0.5161
+10,FIN,Finland,European Region,High income,Beveridge,8.0,5600.0,31.5757,87.5638,73.5155,69.4627,31.5757,73.5155,79.4183,63.6351,53.3195,52.309,48.4475,0.6079
+11,FRA,France,European Region,High income,Bismarck,8.0,68400.0,39.8651,70.0168,61.3898,63.5607,39.8651,61.3898,67.1115,57.5233,53.1904,53.5992,49.8693,0.416
+12,NZL,New Zealand,Western Pacific Region,High income,Beveridge,8.0,5200.0,33.1895,83.476,62.3734,72.56,33.1895,62.3734,78.5638,60.9312,51.6606,51.3437,48.577,0.3971
+13,CAN,Canada,Region of the Americas,High income,National Health Insurance,8.0,40000.0,34.5915,82.5474,55.6113,66.404,34.5915,55.6113,75.2829,58.1979,49.8599,49.376,46.1375,0.4956
+14,AUS,Australia,Western Pacific Region,High income,National Health Insurance,8.0,26700.0,30.2928,64.9036,66.843,72.4827,30.2928,66.843,68.3142,56.5211,48.9226,49.2743,45.5206,0.4644
+15,DNK,Denmark,European Region,High income,Beveridge,8.0,5900.0,27.658,80.1391,69.5301,69.9094,27.658,69.5301,75.5357,59.6966,48.5829,49.4264,45.7413,0.391
+16,SWE,Sweden,European Region,High income,Beveridge,8.0,10500.0,29.9421,69.3427,62.2701,75.5167,29.9421,62.2701,72.121,56.9892,47.9969,47.3227,44.3192,0.5104
+17,ITA,Italy,European Region,High income,Beveridge,8.0,59000.0,31.3919,71.6595,61.1669,58.8455,31.3919,61.1669,65.8932,54.3933,47.8658,47.4938,43.5928,0.5953
+18,EGY,Egypt,Eastern Mediterranean Region,Lower middle income,Out-of-Pocket Led,4.0,114500.0,56.0705,62.0296,32.9517,77.0876,56.0705,32.9517,68.8057,55.984,47.3689,45.861,44.6376,0.3823
+19,TUR,Türkiye,European Region,Upper middle income,Bismarck,4.0,85300.0,34.9846,74.3166,41.5551,85.6773,34.9846,41.5551,79.4289,56.5987,45.7925,45.1963,42.3287,0.5032
+20,CHN,China,Western Pacific Region,Upper middle income,National Health Insurance,4.0,1410700.0,49.3644,63.244,35.6985,51.9163,49.3644,35.6985,58.1465,49.9282,45.5072,45.987,41.8935,0.532
+21,MEX,Mexico,Region of the Americas,Upper middle income,Bismarck,4.0,129700.0,32.5332,67.5335,44.8129,81.0322,32.5332,44.8129,73.6079,54.053,44.7326,44.2878,41.5201,0.4792
+22,RWA,Rwanda,African Region,Low income,National Health Insurance,4.0,14000.0,52.7587,52.804,30.8491,75.9967,52.7587,30.8491,63.2407,51.9402,44.6961,46.5688,44.2044,0.0753
+23,ZAF,South Africa,African Region,Upper middle income,Beveridge,4.0,63200.0,33.1877,63.6556,39.6912,85.7144,33.1877,39.6912,73.5821,52.9359,43.5408,44.4622,40.6253,0.4508
+24,ESP,Spain,European Region,High income,Beveridge,8.0,48400.0,23.8179,73.6467,61.2421,61.5552,23.8179,61.2421,68.2056,53.1786,42.6711,42.7344,38.5658,0.6429
+25,IND,India,South-East Asia Region,Lower middle income,Out-of-Pocket Led,4.0,1438100.0,42.3426,54.392,32.0062,77.6155,42.3426,32.0062,64.8426,49.8254,42.5006,41.406,40.1828,0.3618
+26,NGA,Nigeria,African Region,Lower middle income,Out-of-Pocket Led,4.0,227900.0,36.6826,61.5663,37.6021,61.9872,36.6826,37.6021,61.7557,48.1943,42.4138,42.6393,41.6045,0.1285
+27,ETH,Ethiopia,African Region,Low income,Out-of-Pocket Led,4.0,128700.0,38.7638,54.5442,35.1714,71.8208,38.7638,35.1714,62.3187,48.4222,42.345,41.1705,41.5851,0.1194
+28,MWI,Malawi,African Region,Low income,Beveridge,4.0,21100.0,47.0095,49.7239,27.9464,80.9659,47.0095,27.9464,63.7828,49.7136,41.3771,42.741,40.1156,0.2046
+29,BRA,Brazil,Region of the Americas,Upper middle income,Beveridge,4.0,211100.0,24.7443,54.599,51.5285,71.1555,24.7443,51.5285,62.0495,48.1863,40.0913,41.1876,37.7704,0.3873
+30,KEN,Kenya,African Region,Lower middle income,National Health Insurance,4.0,55300.0,31.0468,60.1132,36.6593,70.5244,31.0468,36.6593,64.7982,47.612,39.6347,39.4631,38.3933,0.2089
+31,UGA,Uganda,African Region,Low income,Out-of-Pocket Led,4.0,48700.0,40.0566,46.1534,27.0265,80.0229,40.0566,27.0265,61.3946,46.3165,38.5228,39.9036,38.1312,0.0679
+32,GBR,United Kingdom,European Region,High income,Beveridge,12.0,68499.0,22.5234,68.8892,41.2235,71.2734,22.5234,41.2235,69.9621,48.5399,36.8344,36.9667,33.4475,0.6132

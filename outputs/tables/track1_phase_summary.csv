@@ -1,0 +1,5 @@
+pandemic_phase,icu_occupancy_pct,ed_4hr_pct,elective_wait_weeks,excess_mortality_per_100k,respiratory_illness_pct,avg_length_of_stay_days,strain_score
+Pre-Pandemic,71.165,79.579,9.566,0.115,8.675,6.972,30.123
+Acute Pandemic,81.316,75.793,15.737,24.337,10.456,6.993,43.093
+Recovery,75.204,63.257,15.714,19.103,9.177,6.965,45.97
+Post-Pandemic,71.01,68.471,12.73,10.037,8.651,6.97,39.648

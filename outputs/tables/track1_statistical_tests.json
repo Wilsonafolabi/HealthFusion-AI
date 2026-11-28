@@ -1,0 +1,50 @@
+{
+  "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+  "paired_system_tests_n212": {
+    "icu_occupancy_pct": {
+      "pre_mean": 72.309,
+      "acute_mean": 81.815,
+      "post_mean": 72.152,
+      "acute_minus_pre": 9.506,
+      "acute_wilcoxon_p": 1.812194172628381e-36,
+      "post_minus_pre_scar": -0.157,
+      "post_wilcoxon_p": 0.1284325672284377
+    },
+    "ed_4hr_pct": {
+      "pre_mean": 81.093,
+      "acute_mean": 77.426,
+      "post_mean": 70.276,
+      "acute_minus_pre": -3.667,
+      "acute_wilcoxon_p": 2.260502059465401e-36,
+      "post_minus_pre_scar": -10.816,
+      "post_wilcoxon_p": 1.550216208855191e-36
+    },
+    "elective_wait_weeks": {
+      "pre_mean": 9.153,
+      "acute_mean": 15.161,
+      "post_mean": 12.24,
+      "acute_minus_pre": 6.008,
+      "acute_wilcoxon_p": 1.550138489361304e-36,
+      "post_minus_pre_scar": 3.086,
+      "post_wilcoxon_p": 6.312992155505248e-35
+    },
+    "excess_mortality_per_100k": {
+      "pre_mean": 0.077,
+      "acute_mean": 22.502,
+      "post_mean": 10.325,
+      "acute_minus_pre": 22.425,
+      "acute_wilcoxon_p": 1.617718467220261e-36,
+      "post_minus_pre_scar": 10.248,
+      "post_wilcoxon_p": 7.87549221945763e-36
+    },
+    "strain_score": {
+      "pre_mean": 30.271,
+      "acute_mean": 42.749,
+      "post_mean": 39.692,
+      "acute_minus_pre": 12.478,
+      "acute_wilcoxon_p": 1.550235639322377e-36,
+      "post_minus_pre_scar": 9.421,
+      "post_wilcoxon_p": 1.550235639322377e-36
+    }
+  }
+}

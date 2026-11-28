@@ -1,0 +1,320 @@
+{
+  "has_measured_data": true,
+  "is_valid": true,
+  "provenance": "USER_SUPPLIED_OPERATIONAL_DATA",
+  "provenance_label": "User-supplied operational data",
+  "validation": {
+    "is_valid": true,
+    "errors": [],
+    "warnings": [],
+    "rows_submitted": 5,
+    "valid_rows": 5,
+    "duplicate_rows": 0,
+    "unreconciled_rows": 0
+  },
+  "summary": {
+    "source_filename": "sample_supply_inventory_template.csv",
+    "analyzed_at_utc": "2026-11-28T15:47:44.136019+00:00",
+    "total_valid_records": 5,
+    "systems_covered": 4,
+    "items_covered": 4,
+    "total_opening_stock": 9390.0,
+    "total_quantity_received": 7100.0,
+    "total_quantity_consumed": 10600.0,
+    "total_quantity_expired": 155.0,
+    "total_quantity_damaged": 110.0,
+    "total_closing_stock": 5625.0,
+    "total_closing_value_usd": 111186.5,
+    "mean_stock_coverage_days": 13.33,
+    "items_below_reorder_count": 3,
+    "stockout_events_count": 1,
+    "stockout_rate_pct": 20.0,
+    "reconciled_rows_count": 5,
+    "unreconciled_rows_count": 0
+  },
+  "by_category": [
+    {
+      "item_category": "Antimicrobials",
+      "item_records": 2,
+      "opening_stock": 1790,
+      "quantity_received": 2200,
+      "quantity_consumed": 2630,
+      "quantity_expired": 70,
+      "quantity_damaged": 25,
+      "closing_stock": 1265,
+      "closing_value_usd": 23402.5,
+      "mean_coverage_days": 11.86,
+      "reorder_alerts": 2,
+      "stockout_events": 0
+    },
+    {
+      "item_category": "Cold-Chain Biologics",
+      "item_records": 1,
+      "opening_stock": 900,
+      "quantity_received": 400,
+      "quantity_consumed": 1220,
+      "quantity_expired": 65,
+      "quantity_damaged": 15,
+      "closing_stock": 0,
+      "closing_value_usd": 0.0,
+      "mean_coverage_days": 0.0,
+      "reorder_alerts": 1,
+      "stockout_events": 1
+    },
+    {
+      "item_category": "PPE & Consumables",
+      "item_records": 1,
+      "opening_stock": 4500,
+      "quantity_received": 3000,
+      "quantity_consumed": 4800,
+      "quantity_expired": 0,
+      "quantity_damaged": 60,
+      "closing_stock": 2640,
+      "closing_value_usd": 63360.0,
+      "mean_coverage_days": 16.5,
+      "reorder_alerts": 0,
+      "stockout_events": 0
+    },
+    {
+      "item_category": "Surgical Supplies",
+      "item_records": 1,
+      "opening_stock": 2200,
+      "quantity_received": 1500,
+      "quantity_consumed": 1950,
+      "quantity_expired": 20,
+      "quantity_damaged": 10,
+      "closing_stock": 1720,
+      "closing_value_usd": 24424.0,
+      "mean_coverage_days": 26.46,
+      "reorder_alerts": 0,
+      "stockout_events": 0
+    }
+  ],
+  "by_system": [
+    {
+      "country_code": "FRA",
+      "system_code": "FRA-R01",
+      "records": 1,
+      "total_closing_stock": 0,
+      "closing_value_usd": 0.0,
+      "mean_coverage_days": 0.0,
+      "items_below_reorder": 1,
+      "stockout_events": 1,
+      "unreconciled_rows": 0,
+      "supply_risk_score": 100.0
+    },
+    {
+      "country_code": "GBR",
+      "system_code": "GBR-R01",
+      "records": 2,
+      "total_closing_stock": 1265,
+      "closing_value_usd": 23402.5,
+      "mean_coverage_days": 11.86,
+      "items_below_reorder": 2,
+      "stockout_events": 0,
+      "unreconciled_rows": 0,
+      "supply_risk_score": 50.0
+    },
+    {
+      "country_code": "DEU",
+      "system_code": "DEU-R01",
+      "records": 1,
+      "total_closing_stock": 1720,
+      "closing_value_usd": 24424.0,
+      "mean_coverage_days": 26.46,
+      "items_below_reorder": 0,
+      "stockout_events": 0,
+      "unreconciled_rows": 0,
+      "supply_risk_score": 0.0
+    },
+    {
+      "country_code": "GBR",
+      "system_code": "GBR-R02",
+      "records": 1,
+      "total_closing_stock": 2640,
+      "closing_value_usd": 63360.0,
+      "mean_coverage_days": 16.5,
+      "items_below_reorder": 0,
+      "stockout_events": 0,
+      "unreconciled_rows": 0,
+      "supply_risk_score": 0.0
+    }
+  ],
+  "by_supplier": [
+    {
+      "supplier_name": "BioCold Europe",
+      "items_supplied": 1,
+      "total_received": 400,
+      "mean_lead_time_days": 12.0,
+      "min_lead_time_days": 12,
+      "max_lead_time_days": 12
+    },
+    {
+      "supplier_name": "MedSupply UK",
+      "items_supplied": 2,
+      "total_received": 2200,
+      "mean_lead_time_days": 14.0,
+      "min_lead_time_days": 14,
+      "max_lead_time_days": 14
+    },
+    {
+      "supplier_name": "MediTech GmbH",
+      "items_supplied": 1,
+      "total_received": 1500,
+      "mean_lead_time_days": 9.0,
+      "min_lead_time_days": 9,
+      "max_lead_time_days": 9
+    },
+    {
+      "supplier_name": "SafeCare Logistics",
+      "items_supplied": 1,
+      "total_received": 3000,
+      "mean_lead_time_days": 7.0,
+      "min_lead_time_days": 7,
+      "max_lead_time_days": 7
+    }
+  ],
+  "stockout_history": [
+    {
+      "reporting_date": "2024-11-01",
+      "records_evaluated": 4,
+      "stockout_events": 1,
+      "reorder_alerts": 2,
+      "closing_stock": 4950,
+      "quantity_consumed": 9320,
+      "stockout_rate_pct": 25.0
+    },
+    {
+      "reporting_date": "2024-12-01",
+      "records_evaluated": 1,
+      "stockout_events": 0,
+      "reorder_alerts": 1,
+      "closing_stock": 675,
+      "quantity_consumed": 1280,
+      "stockout_rate_pct": 0.0
+    }
+  ],
+  "reorder_items": [
+    {
+      "country_code": "FRA",
+      "system_code": "FRA-R01",
+      "reporting_date": "2024-11-01",
+      "item_code": "INS-009",
+      "item_name": "Insulin Glargine Pen",
+      "item_category": "Cold-Chain Biologics",
+      "closing_stock": 0,
+      "reorder_level": 450,
+      "stock_coverage_days": 0.0,
+      "supplier_lead_time_days": 12,
+      "is_stockout": true
+    },
+    {
+      "country_code": "GBR",
+      "system_code": "GBR-R01",
+      "reporting_date": "2024-11-01",
+      "item_code": "MED-001",
+      "item_name": "Meropenem 1g IV Vial",
+      "item_category": "Antimicrobials",
+      "closing_stock": 590,
+      "reorder_level": 750,
+      "stock_coverage_days": 10.73,
+      "supplier_lead_time_days": 14,
+      "is_stockout": false
+    },
+    {
+      "country_code": "GBR",
+      "system_code": "GBR-R01",
+      "reporting_date": "2024-12-01",
+      "item_code": "MED-001",
+      "item_name": "Meropenem 1g IV Vial",
+      "item_category": "Antimicrobials",
+      "closing_stock": 675,
+      "reorder_level": 750,
+      "stock_coverage_days": 12.98,
+      "supplier_lead_time_days": 14,
+      "is_stockout": false
+    }
+  ],
+  "preview_rows": [
+    {
+      "system_code": "GBR-R01",
+      "reporting_date": "2024-11-01",
+      "item_code": "MED-001",
+      "item_name": "Meropenem 1g IV Vial",
+      "item_category": "Antimicrobials",
+      "opening_stock": 1200,
+      "quantity_received": 800,
+      "quantity_consumed": 1350,
+      "closing_stock": 590,
+      "expected_closing_stock": 590,
+      "is_reconciled": true,
+      "stock_coverage_days": 10.73,
+      "reorder_alert": true,
+      "is_stockout": false
+    },
+    {
+      "system_code": "GBR-R02",
+      "reporting_date": "2024-11-01",
+      "item_code": "PPE-014",
+      "item_name": "N95 Surgical Respirator Box",
+      "item_category": "PPE & Consumables",
+      "opening_stock": 4500,
+      "quantity_received": 3000,
+      "quantity_consumed": 4800,
+      "closing_stock": 2640,
+      "expected_closing_stock": 2640,
+      "is_reconciled": true,
+      "stock_coverage_days": 16.5,
+      "reorder_alert": false,
+      "is_stockout": false
+    },
+    {
+      "system_code": "FRA-R01",
+      "reporting_date": "2024-11-01",
+      "item_code": "INS-009",
+      "item_name": "Insulin Glargine Pen",
+      "item_category": "Cold-Chain Biologics",
+      "opening_stock": 900,
+      "quantity_received": 400,
+      "quantity_consumed": 1220,
+      "closing_stock": 0,
+      "expected_closing_stock": 0,
+      "is_reconciled": true,
+      "stock_coverage_days": 0.0,
+      "reorder_alert": true,
+      "is_stockout": true
+    },
+    {
+      "system_code": "DEU-R01",
+      "reporting_date": "2024-11-01",
+      "item_code": "SRG-022",
+      "item_name": "Sterile Sutures Kit",
+      "item_category": "Surgical Supplies",
+      "opening_stock": 2200,
+      "quantity_received": 1500,
+      "quantity_consumed": 1950,
+      "closing_stock": 1720,
+      "expected_closing_stock": 1720,
+      "is_reconciled": true,
+      "stock_coverage_days": 26.46,
+      "reorder_alert": false,
+      "is_stockout": false
+    },
+    {
+      "system_code": "GBR-R01",
+      "reporting_date": "2024-12-01",
+      "item_code": "MED-001",
+      "item_name": "Meropenem 1g IV Vial",
+      "item_category": "Antimicrobials",
+      "opening_stock": 590,
+      "quantity_received": 1400,
+      "quantity_consumed": 1280,
+      "closing_stock": 675,
+      "expected_closing_stock": 675,
+      "is_reconciled": true,
+      "stock_coverage_days": 12.98,
+      "reorder_alert": true,
+      "is_stockout": false
+    }
+  ]
+}

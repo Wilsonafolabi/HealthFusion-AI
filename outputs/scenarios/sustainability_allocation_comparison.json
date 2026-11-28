@@ -1,0 +1,1502 @@
+{
+  "simulation_banner": "SIMULATED SCENARIO ? NOT AN OBSERVED HISTORICAL RESULT.",
+  "provenance": "SIMULATED_RESULT",
+  "input_data_provenance": "HYPOTHETICAL_SCENARIO_ASSUMPTION",
+  "uses_uploaded_supply_data": false,
+  "uses_uploaded_waste_data": false,
+  "disclaimer": "Uses uploaded operational supply/waste records where available; otherwise driven strictly by hypothetical scenario weights without claiming real inventory measurement.",
+  "constraints": {
+    "total_budget": 320.0,
+    "min_allocation_per_unit": 1.5,
+    "max_allocation_per_unit": 35.0
+  },
+  "strategy_comparison": [
+    {
+      "strategy": "baseline",
+      "budget_used": 0.0,
+      "budget_limit": 320.0,
+      "is_feasible": true,
+      "mean_hri_post": 49.18,
+      "min_unit_hri_post": 36.83,
+      "mean_hri_gain": 0.0
+    },
+    {
+      "strategy": "supply_priority",
+      "budget_used": 320.0,
+      "budget_limit": 320.0,
+      "is_feasible": true,
+      "mean_hri_post": 52.57,
+      "min_unit_hri_post": 41.53,
+      "mean_hri_gain": 3.39
+    },
+    {
+      "strategy": "demand_based",
+      "budget_used": 320.0,
+      "budget_limit": 320.0,
+      "is_feasible": true,
+      "mean_hri_post": 52.57,
+      "min_unit_hri_post": 41.53,
+      "mean_hri_gain": 3.39
+    },
+    {
+      "strategy": "waste_reduction",
+      "budget_used": 320.0,
+      "budget_limit": 320.0,
+      "is_feasible": true,
+      "mean_hri_post": 52.57,
+      "min_unit_hri_post": 41.53,
+      "mean_hri_gain": 3.39
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "budget_used": 320.0,
+      "budget_limit": 320.0,
+      "is_feasible": true,
+      "mean_hri_post": 52.57,
+      "min_unit_hri_post": 41.53,
+      "mean_hri_gain": 3.39
+    }
+  ],
+  "unit_allocations": [
+    {
+      "strategy": "baseline",
+      "iso3": "JPN",
+      "country_name": "Japan",
+      "allocation": 0.0,
+      "baseline_hri": 64.49,
+      "simulated_post_hri": 64.49,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "NOR",
+      "country_name": "Norway",
+      "allocation": 0.0,
+      "baseline_hri": 62.77,
+      "simulated_post_hri": 62.77,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "CHE",
+      "country_name": "Switzerland",
+      "allocation": 0.0,
+      "baseline_hri": 61.3,
+      "simulated_post_hri": 61.3,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "AUT",
+      "country_name": "Austria",
+      "allocation": 0.0,
+      "baseline_hri": 59.46,
+      "simulated_post_hri": 59.46,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "DEU",
+      "country_name": "Germany",
+      "allocation": 0.0,
+      "baseline_hri": 59.33,
+      "simulated_post_hri": 59.33,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "IRL",
+      "country_name": "Ireland",
+      "allocation": 0.0,
+      "baseline_hri": 58.16,
+      "simulated_post_hri": 58.16,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "NLD",
+      "country_name": "Netherlands",
+      "allocation": 0.0,
+      "baseline_hri": 57.63,
+      "simulated_post_hri": 57.63,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "KOR",
+      "country_name": "South Korea",
+      "allocation": 0.0,
+      "baseline_hri": 56.08,
+      "simulated_post_hri": 56.08,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "USA",
+      "country_name": "United States",
+      "allocation": 0.0,
+      "baseline_hri": 55.23,
+      "simulated_post_hri": 55.23,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "FIN",
+      "country_name": "Finland",
+      "allocation": 0.0,
+      "baseline_hri": 53.32,
+      "simulated_post_hri": 53.32,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "FRA",
+      "country_name": "France",
+      "allocation": 0.0,
+      "baseline_hri": 53.19,
+      "simulated_post_hri": 53.19,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "NZL",
+      "country_name": "New Zealand",
+      "allocation": 0.0,
+      "baseline_hri": 51.66,
+      "simulated_post_hri": 51.66,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "CAN",
+      "country_name": "Canada",
+      "allocation": 0.0,
+      "baseline_hri": 49.86,
+      "simulated_post_hri": 49.86,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "AUS",
+      "country_name": "Australia",
+      "allocation": 0.0,
+      "baseline_hri": 48.92,
+      "simulated_post_hri": 48.92,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "DNK",
+      "country_name": "Denmark",
+      "allocation": 0.0,
+      "baseline_hri": 48.58,
+      "simulated_post_hri": 48.58,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "SWE",
+      "country_name": "Sweden",
+      "allocation": 0.0,
+      "baseline_hri": 48.0,
+      "simulated_post_hri": 48.0,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "ITA",
+      "country_name": "Italy",
+      "allocation": 0.0,
+      "baseline_hri": 47.87,
+      "simulated_post_hri": 47.87,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "EGY",
+      "country_name": "Egypt",
+      "allocation": 0.0,
+      "baseline_hri": 47.37,
+      "simulated_post_hri": 47.37,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "TUR",
+      "country_name": "T\u00fcrkiye",
+      "allocation": 0.0,
+      "baseline_hri": 45.79,
+      "simulated_post_hri": 45.79,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "CHN",
+      "country_name": "China",
+      "allocation": 0.0,
+      "baseline_hri": 45.51,
+      "simulated_post_hri": 45.51,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "MEX",
+      "country_name": "Mexico",
+      "allocation": 0.0,
+      "baseline_hri": 44.73,
+      "simulated_post_hri": 44.73,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "RWA",
+      "country_name": "Rwanda",
+      "allocation": 0.0,
+      "baseline_hri": 44.7,
+      "simulated_post_hri": 44.7,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "ZAF",
+      "country_name": "South Africa",
+      "allocation": 0.0,
+      "baseline_hri": 43.54,
+      "simulated_post_hri": 43.54,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "ESP",
+      "country_name": "Spain",
+      "allocation": 0.0,
+      "baseline_hri": 42.67,
+      "simulated_post_hri": 42.67,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "IND",
+      "country_name": "India",
+      "allocation": 0.0,
+      "baseline_hri": 42.5,
+      "simulated_post_hri": 42.5,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "NGA",
+      "country_name": "Nigeria",
+      "allocation": 0.0,
+      "baseline_hri": 42.41,
+      "simulated_post_hri": 42.41,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "ETH",
+      "country_name": "Ethiopia",
+      "allocation": 0.0,
+      "baseline_hri": 42.34,
+      "simulated_post_hri": 42.34,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "MWI",
+      "country_name": "Malawi",
+      "allocation": 0.0,
+      "baseline_hri": 41.38,
+      "simulated_post_hri": 41.38,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "BRA",
+      "country_name": "Brazil",
+      "allocation": 0.0,
+      "baseline_hri": 40.09,
+      "simulated_post_hri": 40.09,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "KEN",
+      "country_name": "Kenya",
+      "allocation": 0.0,
+      "baseline_hri": 39.63,
+      "simulated_post_hri": 39.63,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "UGA",
+      "country_name": "Uganda",
+      "allocation": 0.0,
+      "baseline_hri": 38.52,
+      "simulated_post_hri": 38.52,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "baseline",
+      "iso3": "GBR",
+      "country_name": "United Kingdom",
+      "allocation": 0.0,
+      "baseline_hri": 36.83,
+      "simulated_post_hri": 36.83,
+      "simulated_hri_gain": 0.0
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "JPN",
+      "country_name": "Japan",
+      "allocation": 7.44,
+      "baseline_hri": 64.49,
+      "simulated_post_hri": 66.4,
+      "simulated_hri_gain": 1.91
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "NOR",
+      "country_name": "Norway",
+      "allocation": 7.73,
+      "baseline_hri": 62.77,
+      "simulated_post_hri": 64.83,
+      "simulated_hri_gain": 2.06
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "CHE",
+      "country_name": "Switzerland",
+      "allocation": 7.97,
+      "baseline_hri": 61.3,
+      "simulated_post_hri": 63.49,
+      "simulated_hri_gain": 2.19
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "AUT",
+      "country_name": "Austria",
+      "allocation": 8.28,
+      "baseline_hri": 59.46,
+      "simulated_post_hri": 61.82,
+      "simulated_hri_gain": 2.36
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "DEU",
+      "country_name": "Germany",
+      "allocation": 8.3,
+      "baseline_hri": 59.33,
+      "simulated_post_hri": 61.7,
+      "simulated_hri_gain": 2.37
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "IRL",
+      "country_name": "Ireland",
+      "allocation": 8.5,
+      "baseline_hri": 58.16,
+      "simulated_post_hri": 60.64,
+      "simulated_hri_gain": 2.48
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "NLD",
+      "country_name": "Netherlands",
+      "allocation": 8.59,
+      "baseline_hri": 57.63,
+      "simulated_post_hri": 60.16,
+      "simulated_hri_gain": 2.53
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "KOR",
+      "country_name": "South Korea",
+      "allocation": 8.85,
+      "baseline_hri": 56.08,
+      "simulated_post_hri": 58.76,
+      "simulated_hri_gain": 2.67
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "USA",
+      "country_name": "United States",
+      "allocation": 8.99,
+      "baseline_hri": 55.23,
+      "simulated_post_hri": 57.99,
+      "simulated_hri_gain": 2.75
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "FIN",
+      "country_name": "Finland",
+      "allocation": 9.31,
+      "baseline_hri": 53.32,
+      "simulated_post_hri": 56.26,
+      "simulated_hri_gain": 2.94
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "FRA",
+      "country_name": "France",
+      "allocation": 9.33,
+      "baseline_hri": 53.19,
+      "simulated_post_hri": 56.14,
+      "simulated_hri_gain": 2.95
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "NZL",
+      "country_name": "New Zealand",
+      "allocation": 9.59,
+      "baseline_hri": 51.66,
+      "simulated_post_hri": 54.77,
+      "simulated_hri_gain": 3.11
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "CAN",
+      "country_name": "Canada",
+      "allocation": 9.89,
+      "baseline_hri": 49.86,
+      "simulated_post_hri": 53.15,
+      "simulated_hri_gain": 3.29
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "AUS",
+      "country_name": "Australia",
+      "allocation": 10.04,
+      "baseline_hri": 48.92,
+      "simulated_post_hri": 52.31,
+      "simulated_hri_gain": 3.38
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "DNK",
+      "country_name": "Denmark",
+      "allocation": 10.1,
+      "baseline_hri": 48.58,
+      "simulated_post_hri": 52.0,
+      "simulated_hri_gain": 3.42
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "SWE",
+      "country_name": "Sweden",
+      "allocation": 10.2,
+      "baseline_hri": 48.0,
+      "simulated_post_hri": 51.48,
+      "simulated_hri_gain": 3.48
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "ITA",
+      "country_name": "Italy",
+      "allocation": 10.22,
+      "baseline_hri": 47.87,
+      "simulated_post_hri": 51.36,
+      "simulated_hri_gain": 3.49
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "EGY",
+      "country_name": "Egypt",
+      "allocation": 10.3,
+      "baseline_hri": 47.37,
+      "simulated_post_hri": 50.91,
+      "simulated_hri_gain": 3.55
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "TUR",
+      "country_name": "T\u00fcrkiye",
+      "allocation": 10.57,
+      "baseline_hri": 45.79,
+      "simulated_post_hri": 49.5,
+      "simulated_hri_gain": 3.71
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "CHN",
+      "country_name": "China",
+      "allocation": 10.62,
+      "baseline_hri": 45.51,
+      "simulated_post_hri": 49.25,
+      "simulated_hri_gain": 3.74
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "MEX",
+      "country_name": "Mexico",
+      "allocation": 10.74,
+      "baseline_hri": 44.73,
+      "simulated_post_hri": 48.56,
+      "simulated_hri_gain": 3.82
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "RWA",
+      "country_name": "Rwanda",
+      "allocation": 10.75,
+      "baseline_hri": 44.7,
+      "simulated_post_hri": 48.52,
+      "simulated_hri_gain": 3.83
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "ZAF",
+      "country_name": "South Africa",
+      "allocation": 10.94,
+      "baseline_hri": 43.54,
+      "simulated_post_hri": 47.49,
+      "simulated_hri_gain": 3.95
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "ESP",
+      "country_name": "Spain",
+      "allocation": 11.09,
+      "baseline_hri": 42.67,
+      "simulated_post_hri": 46.72,
+      "simulated_hri_gain": 4.05
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "IND",
+      "country_name": "India",
+      "allocation": 11.12,
+      "baseline_hri": 42.5,
+      "simulated_post_hri": 46.57,
+      "simulated_hri_gain": 4.06
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "NGA",
+      "country_name": "Nigeria",
+      "allocation": 11.13,
+      "baseline_hri": 42.41,
+      "simulated_post_hri": 46.49,
+      "simulated_hri_gain": 4.07
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "ETH",
+      "country_name": "Ethiopia",
+      "allocation": 11.14,
+      "baseline_hri": 42.34,
+      "simulated_post_hri": 46.43,
+      "simulated_hri_gain": 4.08
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "MWI",
+      "country_name": "Malawi",
+      "allocation": 11.31,
+      "baseline_hri": 41.38,
+      "simulated_post_hri": 45.56,
+      "simulated_hri_gain": 4.19
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "BRA",
+      "country_name": "Brazil",
+      "allocation": 11.52,
+      "baseline_hri": 40.09,
+      "simulated_post_hri": 44.42,
+      "simulated_hri_gain": 4.33
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "KEN",
+      "country_name": "Kenya",
+      "allocation": 11.6,
+      "baseline_hri": 39.63,
+      "simulated_post_hri": 44.01,
+      "simulated_hri_gain": 4.38
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "UGA",
+      "country_name": "Uganda",
+      "allocation": 11.78,
+      "baseline_hri": 38.52,
+      "simulated_post_hri": 43.03,
+      "simulated_hri_gain": 4.5
+    },
+    {
+      "strategy": "supply_priority",
+      "iso3": "GBR",
+      "country_name": "United Kingdom",
+      "allocation": 12.07,
+      "baseline_hri": 36.83,
+      "simulated_post_hri": 41.53,
+      "simulated_hri_gain": 4.69
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "JPN",
+      "country_name": "Japan",
+      "allocation": 7.44,
+      "baseline_hri": 64.49,
+      "simulated_post_hri": 66.4,
+      "simulated_hri_gain": 1.91
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "NOR",
+      "country_name": "Norway",
+      "allocation": 7.73,
+      "baseline_hri": 62.77,
+      "simulated_post_hri": 64.83,
+      "simulated_hri_gain": 2.06
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "CHE",
+      "country_name": "Switzerland",
+      "allocation": 7.97,
+      "baseline_hri": 61.3,
+      "simulated_post_hri": 63.49,
+      "simulated_hri_gain": 2.19
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "AUT",
+      "country_name": "Austria",
+      "allocation": 8.28,
+      "baseline_hri": 59.46,
+      "simulated_post_hri": 61.82,
+      "simulated_hri_gain": 2.36
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "DEU",
+      "country_name": "Germany",
+      "allocation": 8.3,
+      "baseline_hri": 59.33,
+      "simulated_post_hri": 61.7,
+      "simulated_hri_gain": 2.37
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "IRL",
+      "country_name": "Ireland",
+      "allocation": 8.5,
+      "baseline_hri": 58.16,
+      "simulated_post_hri": 60.64,
+      "simulated_hri_gain": 2.48
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "NLD",
+      "country_name": "Netherlands",
+      "allocation": 8.59,
+      "baseline_hri": 57.63,
+      "simulated_post_hri": 60.16,
+      "simulated_hri_gain": 2.53
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "KOR",
+      "country_name": "South Korea",
+      "allocation": 8.85,
+      "baseline_hri": 56.08,
+      "simulated_post_hri": 58.76,
+      "simulated_hri_gain": 2.67
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "USA",
+      "country_name": "United States",
+      "allocation": 8.99,
+      "baseline_hri": 55.23,
+      "simulated_post_hri": 57.99,
+      "simulated_hri_gain": 2.75
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "FIN",
+      "country_name": "Finland",
+      "allocation": 9.31,
+      "baseline_hri": 53.32,
+      "simulated_post_hri": 56.26,
+      "simulated_hri_gain": 2.94
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "FRA",
+      "country_name": "France",
+      "allocation": 9.33,
+      "baseline_hri": 53.19,
+      "simulated_post_hri": 56.14,
+      "simulated_hri_gain": 2.95
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "NZL",
+      "country_name": "New Zealand",
+      "allocation": 9.59,
+      "baseline_hri": 51.66,
+      "simulated_post_hri": 54.77,
+      "simulated_hri_gain": 3.11
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "CAN",
+      "country_name": "Canada",
+      "allocation": 9.89,
+      "baseline_hri": 49.86,
+      "simulated_post_hri": 53.15,
+      "simulated_hri_gain": 3.29
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "AUS",
+      "country_name": "Australia",
+      "allocation": 10.04,
+      "baseline_hri": 48.92,
+      "simulated_post_hri": 52.31,
+      "simulated_hri_gain": 3.38
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "DNK",
+      "country_name": "Denmark",
+      "allocation": 10.1,
+      "baseline_hri": 48.58,
+      "simulated_post_hri": 52.0,
+      "simulated_hri_gain": 3.42
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "SWE",
+      "country_name": "Sweden",
+      "allocation": 10.2,
+      "baseline_hri": 48.0,
+      "simulated_post_hri": 51.48,
+      "simulated_hri_gain": 3.48
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "ITA",
+      "country_name": "Italy",
+      "allocation": 10.22,
+      "baseline_hri": 47.87,
+      "simulated_post_hri": 51.36,
+      "simulated_hri_gain": 3.49
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "EGY",
+      "country_name": "Egypt",
+      "allocation": 10.3,
+      "baseline_hri": 47.37,
+      "simulated_post_hri": 50.91,
+      "simulated_hri_gain": 3.55
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "TUR",
+      "country_name": "T\u00fcrkiye",
+      "allocation": 10.57,
+      "baseline_hri": 45.79,
+      "simulated_post_hri": 49.5,
+      "simulated_hri_gain": 3.71
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "CHN",
+      "country_name": "China",
+      "allocation": 10.62,
+      "baseline_hri": 45.51,
+      "simulated_post_hri": 49.25,
+      "simulated_hri_gain": 3.74
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "MEX",
+      "country_name": "Mexico",
+      "allocation": 10.74,
+      "baseline_hri": 44.73,
+      "simulated_post_hri": 48.56,
+      "simulated_hri_gain": 3.82
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "RWA",
+      "country_name": "Rwanda",
+      "allocation": 10.75,
+      "baseline_hri": 44.7,
+      "simulated_post_hri": 48.52,
+      "simulated_hri_gain": 3.83
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "ZAF",
+      "country_name": "South Africa",
+      "allocation": 10.94,
+      "baseline_hri": 43.54,
+      "simulated_post_hri": 47.49,
+      "simulated_hri_gain": 3.95
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "ESP",
+      "country_name": "Spain",
+      "allocation": 11.09,
+      "baseline_hri": 42.67,
+      "simulated_post_hri": 46.72,
+      "simulated_hri_gain": 4.05
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "IND",
+      "country_name": "India",
+      "allocation": 11.12,
+      "baseline_hri": 42.5,
+      "simulated_post_hri": 46.57,
+      "simulated_hri_gain": 4.06
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "NGA",
+      "country_name": "Nigeria",
+      "allocation": 11.13,
+      "baseline_hri": 42.41,
+      "simulated_post_hri": 46.49,
+      "simulated_hri_gain": 4.07
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "ETH",
+      "country_name": "Ethiopia",
+      "allocation": 11.14,
+      "baseline_hri": 42.34,
+      "simulated_post_hri": 46.43,
+      "simulated_hri_gain": 4.08
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "MWI",
+      "country_name": "Malawi",
+      "allocation": 11.31,
+      "baseline_hri": 41.38,
+      "simulated_post_hri": 45.56,
+      "simulated_hri_gain": 4.19
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "BRA",
+      "country_name": "Brazil",
+      "allocation": 11.52,
+      "baseline_hri": 40.09,
+      "simulated_post_hri": 44.42,
+      "simulated_hri_gain": 4.33
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "KEN",
+      "country_name": "Kenya",
+      "allocation": 11.6,
+      "baseline_hri": 39.63,
+      "simulated_post_hri": 44.01,
+      "simulated_hri_gain": 4.38
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "UGA",
+      "country_name": "Uganda",
+      "allocation": 11.78,
+      "baseline_hri": 38.52,
+      "simulated_post_hri": 43.03,
+      "simulated_hri_gain": 4.5
+    },
+    {
+      "strategy": "demand_based",
+      "iso3": "GBR",
+      "country_name": "United Kingdom",
+      "allocation": 12.07,
+      "baseline_hri": 36.83,
+      "simulated_post_hri": 41.53,
+      "simulated_hri_gain": 4.69
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "JPN",
+      "country_name": "Japan",
+      "allocation": 7.44,
+      "baseline_hri": 64.49,
+      "simulated_post_hri": 66.4,
+      "simulated_hri_gain": 1.91
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "NOR",
+      "country_name": "Norway",
+      "allocation": 7.73,
+      "baseline_hri": 62.77,
+      "simulated_post_hri": 64.83,
+      "simulated_hri_gain": 2.06
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "CHE",
+      "country_name": "Switzerland",
+      "allocation": 7.97,
+      "baseline_hri": 61.3,
+      "simulated_post_hri": 63.49,
+      "simulated_hri_gain": 2.19
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "AUT",
+      "country_name": "Austria",
+      "allocation": 8.28,
+      "baseline_hri": 59.46,
+      "simulated_post_hri": 61.82,
+      "simulated_hri_gain": 2.36
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "DEU",
+      "country_name": "Germany",
+      "allocation": 8.3,
+      "baseline_hri": 59.33,
+      "simulated_post_hri": 61.7,
+      "simulated_hri_gain": 2.37
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "IRL",
+      "country_name": "Ireland",
+      "allocation": 8.5,
+      "baseline_hri": 58.16,
+      "simulated_post_hri": 60.64,
+      "simulated_hri_gain": 2.48
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "NLD",
+      "country_name": "Netherlands",
+      "allocation": 8.59,
+      "baseline_hri": 57.63,
+      "simulated_post_hri": 60.16,
+      "simulated_hri_gain": 2.53
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "KOR",
+      "country_name": "South Korea",
+      "allocation": 8.85,
+      "baseline_hri": 56.08,
+      "simulated_post_hri": 58.76,
+      "simulated_hri_gain": 2.67
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "USA",
+      "country_name": "United States",
+      "allocation": 8.99,
+      "baseline_hri": 55.23,
+      "simulated_post_hri": 57.99,
+      "simulated_hri_gain": 2.75
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "FIN",
+      "country_name": "Finland",
+      "allocation": 9.31,
+      "baseline_hri": 53.32,
+      "simulated_post_hri": 56.26,
+      "simulated_hri_gain": 2.94
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "FRA",
+      "country_name": "France",
+      "allocation": 9.33,
+      "baseline_hri": 53.19,
+      "simulated_post_hri": 56.14,
+      "simulated_hri_gain": 2.95
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "NZL",
+      "country_name": "New Zealand",
+      "allocation": 9.59,
+      "baseline_hri": 51.66,
+      "simulated_post_hri": 54.77,
+      "simulated_hri_gain": 3.11
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "CAN",
+      "country_name": "Canada",
+      "allocation": 9.89,
+      "baseline_hri": 49.86,
+      "simulated_post_hri": 53.15,
+      "simulated_hri_gain": 3.29
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "AUS",
+      "country_name": "Australia",
+      "allocation": 10.04,
+      "baseline_hri": 48.92,
+      "simulated_post_hri": 52.31,
+      "simulated_hri_gain": 3.38
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "DNK",
+      "country_name": "Denmark",
+      "allocation": 10.1,
+      "baseline_hri": 48.58,
+      "simulated_post_hri": 52.0,
+      "simulated_hri_gain": 3.42
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "SWE",
+      "country_name": "Sweden",
+      "allocation": 10.2,
+      "baseline_hri": 48.0,
+      "simulated_post_hri": 51.48,
+      "simulated_hri_gain": 3.48
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "ITA",
+      "country_name": "Italy",
+      "allocation": 10.22,
+      "baseline_hri": 47.87,
+      "simulated_post_hri": 51.36,
+      "simulated_hri_gain": 3.49
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "EGY",
+      "country_name": "Egypt",
+      "allocation": 10.3,
+      "baseline_hri": 47.37,
+      "simulated_post_hri": 50.91,
+      "simulated_hri_gain": 3.55
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "TUR",
+      "country_name": "T\u00fcrkiye",
+      "allocation": 10.57,
+      "baseline_hri": 45.79,
+      "simulated_post_hri": 49.5,
+      "simulated_hri_gain": 3.71
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "CHN",
+      "country_name": "China",
+      "allocation": 10.62,
+      "baseline_hri": 45.51,
+      "simulated_post_hri": 49.25,
+      "simulated_hri_gain": 3.74
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "MEX",
+      "country_name": "Mexico",
+      "allocation": 10.74,
+      "baseline_hri": 44.73,
+      "simulated_post_hri": 48.56,
+      "simulated_hri_gain": 3.82
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "RWA",
+      "country_name": "Rwanda",
+      "allocation": 10.75,
+      "baseline_hri": 44.7,
+      "simulated_post_hri": 48.52,
+      "simulated_hri_gain": 3.83
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "ZAF",
+      "country_name": "South Africa",
+      "allocation": 10.94,
+      "baseline_hri": 43.54,
+      "simulated_post_hri": 47.49,
+      "simulated_hri_gain": 3.95
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "ESP",
+      "country_name": "Spain",
+      "allocation": 11.09,
+      "baseline_hri": 42.67,
+      "simulated_post_hri": 46.72,
+      "simulated_hri_gain": 4.05
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "IND",
+      "country_name": "India",
+      "allocation": 11.12,
+      "baseline_hri": 42.5,
+      "simulated_post_hri": 46.57,
+      "simulated_hri_gain": 4.06
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "NGA",
+      "country_name": "Nigeria",
+      "allocation": 11.13,
+      "baseline_hri": 42.41,
+      "simulated_post_hri": 46.49,
+      "simulated_hri_gain": 4.07
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "ETH",
+      "country_name": "Ethiopia",
+      "allocation": 11.14,
+      "baseline_hri": 42.34,
+      "simulated_post_hri": 46.43,
+      "simulated_hri_gain": 4.08
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "MWI",
+      "country_name": "Malawi",
+      "allocation": 11.31,
+      "baseline_hri": 41.38,
+      "simulated_post_hri": 45.56,
+      "simulated_hri_gain": 4.19
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "BRA",
+      "country_name": "Brazil",
+      "allocation": 11.52,
+      "baseline_hri": 40.09,
+      "simulated_post_hri": 44.42,
+      "simulated_hri_gain": 4.33
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "KEN",
+      "country_name": "Kenya",
+      "allocation": 11.6,
+      "baseline_hri": 39.63,
+      "simulated_post_hri": 44.01,
+      "simulated_hri_gain": 4.38
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "UGA",
+      "country_name": "Uganda",
+      "allocation": 11.78,
+      "baseline_hri": 38.52,
+      "simulated_post_hri": 43.03,
+      "simulated_hri_gain": 4.5
+    },
+    {
+      "strategy": "waste_reduction",
+      "iso3": "GBR",
+      "country_name": "United Kingdom",
+      "allocation": 12.07,
+      "baseline_hri": 36.83,
+      "simulated_post_hri": 41.53,
+      "simulated_hri_gain": 4.69
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "JPN",
+      "country_name": "Japan",
+      "allocation": 7.44,
+      "baseline_hri": 64.49,
+      "simulated_post_hri": 66.4,
+      "simulated_hri_gain": 1.91
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "NOR",
+      "country_name": "Norway",
+      "allocation": 7.73,
+      "baseline_hri": 62.77,
+      "simulated_post_hri": 64.83,
+      "simulated_hri_gain": 2.06
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "CHE",
+      "country_name": "Switzerland",
+      "allocation": 7.97,
+      "baseline_hri": 61.3,
+      "simulated_post_hri": 63.49,
+      "simulated_hri_gain": 2.19
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "AUT",
+      "country_name": "Austria",
+      "allocation": 8.28,
+      "baseline_hri": 59.46,
+      "simulated_post_hri": 61.82,
+      "simulated_hri_gain": 2.36
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "DEU",
+      "country_name": "Germany",
+      "allocation": 8.3,
+      "baseline_hri": 59.33,
+      "simulated_post_hri": 61.7,
+      "simulated_hri_gain": 2.37
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "IRL",
+      "country_name": "Ireland",
+      "allocation": 8.5,
+      "baseline_hri": 58.16,
+      "simulated_post_hri": 60.64,
+      "simulated_hri_gain": 2.48
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "NLD",
+      "country_name": "Netherlands",
+      "allocation": 8.59,
+      "baseline_hri": 57.63,
+      "simulated_post_hri": 60.16,
+      "simulated_hri_gain": 2.53
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "KOR",
+      "country_name": "South Korea",
+      "allocation": 8.85,
+      "baseline_hri": 56.08,
+      "simulated_post_hri": 58.76,
+      "simulated_hri_gain": 2.67
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "USA",
+      "country_name": "United States",
+      "allocation": 8.99,
+      "baseline_hri": 55.23,
+      "simulated_post_hri": 57.99,
+      "simulated_hri_gain": 2.75
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "FIN",
+      "country_name": "Finland",
+      "allocation": 9.31,
+      "baseline_hri": 53.32,
+      "simulated_post_hri": 56.26,
+      "simulated_hri_gain": 2.94
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "FRA",
+      "country_name": "France",
+      "allocation": 9.33,
+      "baseline_hri": 53.19,
+      "simulated_post_hri": 56.14,
+      "simulated_hri_gain": 2.95
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "NZL",
+      "country_name": "New Zealand",
+      "allocation": 9.59,
+      "baseline_hri": 51.66,
+      "simulated_post_hri": 54.77,
+      "simulated_hri_gain": 3.11
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "CAN",
+      "country_name": "Canada",
+      "allocation": 9.89,
+      "baseline_hri": 49.86,
+      "simulated_post_hri": 53.15,
+      "simulated_hri_gain": 3.29
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "AUS",
+      "country_name": "Australia",
+      "allocation": 10.04,
+      "baseline_hri": 48.92,
+      "simulated_post_hri": 52.31,
+      "simulated_hri_gain": 3.38
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "DNK",
+      "country_name": "Denmark",
+      "allocation": 10.1,
+      "baseline_hri": 48.58,
+      "simulated_post_hri": 52.0,
+      "simulated_hri_gain": 3.42
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "SWE",
+      "country_name": "Sweden",
+      "allocation": 10.2,
+      "baseline_hri": 48.0,
+      "simulated_post_hri": 51.48,
+      "simulated_hri_gain": 3.48
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "ITA",
+      "country_name": "Italy",
+      "allocation": 10.22,
+      "baseline_hri": 47.87,
+      "simulated_post_hri": 51.36,
+      "simulated_hri_gain": 3.49
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "EGY",
+      "country_name": "Egypt",
+      "allocation": 10.3,
+      "baseline_hri": 47.37,
+      "simulated_post_hri": 50.91,
+      "simulated_hri_gain": 3.55
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "TUR",
+      "country_name": "T\u00fcrkiye",
+      "allocation": 10.57,
+      "baseline_hri": 45.79,
+      "simulated_post_hri": 49.5,
+      "simulated_hri_gain": 3.71
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "CHN",
+      "country_name": "China",
+      "allocation": 10.62,
+      "baseline_hri": 45.51,
+      "simulated_post_hri": 49.25,
+      "simulated_hri_gain": 3.74
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "MEX",
+      "country_name": "Mexico",
+      "allocation": 10.74,
+      "baseline_hri": 44.73,
+      "simulated_post_hri": 48.56,
+      "simulated_hri_gain": 3.82
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "RWA",
+      "country_name": "Rwanda",
+      "allocation": 10.75,
+      "baseline_hri": 44.7,
+      "simulated_post_hri": 48.52,
+      "simulated_hri_gain": 3.83
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "ZAF",
+      "country_name": "South Africa",
+      "allocation": 10.94,
+      "baseline_hri": 43.54,
+      "simulated_post_hri": 47.49,
+      "simulated_hri_gain": 3.95
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "ESP",
+      "country_name": "Spain",
+      "allocation": 11.09,
+      "baseline_hri": 42.67,
+      "simulated_post_hri": 46.72,
+      "simulated_hri_gain": 4.05
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "IND",
+      "country_name": "India",
+      "allocation": 11.12,
+      "baseline_hri": 42.5,
+      "simulated_post_hri": 46.57,
+      "simulated_hri_gain": 4.06
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "NGA",
+      "country_name": "Nigeria",
+      "allocation": 11.13,
+      "baseline_hri": 42.41,
+      "simulated_post_hri": 46.49,
+      "simulated_hri_gain": 4.07
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "ETH",
+      "country_name": "Ethiopia",
+      "allocation": 11.14,
+      "baseline_hri": 42.34,
+      "simulated_post_hri": 46.43,
+      "simulated_hri_gain": 4.08
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "MWI",
+      "country_name": "Malawi",
+      "allocation": 11.31,
+      "baseline_hri": 41.38,
+      "simulated_post_hri": 45.56,
+      "simulated_hri_gain": 4.19
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "BRA",
+      "country_name": "Brazil",
+      "allocation": 11.52,
+      "baseline_hri": 40.09,
+      "simulated_post_hri": 44.42,
+      "simulated_hri_gain": 4.33
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "KEN",
+      "country_name": "Kenya",
+      "allocation": 11.6,
+      "baseline_hri": 39.63,
+      "simulated_post_hri": 44.01,
+      "simulated_hri_gain": 4.38
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "UGA",
+      "country_name": "Uganda",
+      "allocation": 11.78,
+      "baseline_hri": 38.52,
+      "simulated_post_hri": 43.03,
+      "simulated_hri_gain": 4.5
+    },
+    {
+      "strategy": "user_defined_scenario",
+      "iso3": "GBR",
+      "country_name": "United Kingdom",
+      "allocation": 12.07,
+      "baseline_hri": 36.83,
+      "simulated_post_hri": 41.53,
+      "simulated_hri_gain": 4.69
+    }
+  ]
+}

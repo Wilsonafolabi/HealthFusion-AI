@@ -1,0 +1,5 @@
+system_code,reporting_date,item_code,item_category,quantity_purchased,quantity_consumed,quantity_expired,quantity_damaged,quantity_discarded,unit_cost_usd,waste_reason,disposal_method,effective_discarded,waste_quantity,denominator_quantity,denominator_source,waste_rate_pct,consumption_utilisation_pct,financial_waste_usd
+GBR-R01,2024-11-30,MED-001,Antimicrobials,1600,1350,45,15,10,18.5,Shelf-life expiry & vial breakage,Autoclave & Incineration,10.0,70.0,1600.0,quantity_purchased,4.38,84.38,1295.0
+FRA-R01,2024-11-30,INS-009,Cold-Chain Biologics,1400,1220,65,15,12,32.0,Cold-chain excursion,Hazardous Pharma Disposal,12.0,92.0,1400.0,quantity_purchased,6.57,87.14,2944.0
+GBR-R02,2024-11-30,PPE-014,PPE & Consumables,5200,4800,0,60,25,24.0,Damaged outer cartons,Recycled Packaging Stream,25.0,85.0,5200.0,quantity_purchased,1.63,92.31,2040.0
+DEU-R01,2024-11-30,SRG-022,Surgical Supplies,2200,1950,20,10,8,14.2,Opened sterile tray unused,Regulated Medical Waste,8.0,38.0,2200.0,quantity_purchased,1.73,88.64,539.6

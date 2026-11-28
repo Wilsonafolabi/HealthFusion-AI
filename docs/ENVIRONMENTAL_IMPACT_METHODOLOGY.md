@@ -1,0 +1,3 @@
+# Environmental Impact & Sustainability Methodology
+- **Factor Governance:** Emission factors must be supplied per record with `emission_factor_source` metadata (`source_name`, `reference`, `date`, `units`, `geographic_applicability`). Missing factors are never invented or transferred across jurisdictions.
+- **Partial Operational Emissions:** Sums only supported categories (`electricity_kwh * ef_elec`, `fuel_litres * ef_fuel`, `(clinical_waste_kg + general_waste_kg) * ef_waste`) and explicitly lists excluded Scope 1/2/3 sources (anaesthetic gases, upstream pharmaceutical supply chain, travel).

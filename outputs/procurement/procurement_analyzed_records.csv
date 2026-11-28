@@ -1,0 +1,5 @@
+purchase_order_id,system_code,order_date,item_code,item_category,quantity_ordered,quantity_received,unit_price_usd,total_order_value_usd,supplier_name,expected_delivery_date,actual_delivery_date,expected_order_value_usd,effective_order_value_usd,unfulfilled_quantity,fill_rate_pct,delivery_delay_days,is_on_time,price_diff_vs_item_median_usd,order_month
+PO-2024-101,GBR-R01,2024-10-05,MED-001,Antimicrobials,1000,920,18.5,18500.0,MedSupply UK,2024-10-19,2024-10-23,18500.0,18500.0,80,92.0,4,0.0,0.0,2024-10
+PO-2024-102,GBR-R02,2024-10-12,PPE-014,PPE & Consumables,3000,3000,24.0,72000.0,SafeCare Logistics,2024-10-19,2024-10-18,72000.0,72000.0,0,100.0,-1,1.0,0.0,2024-10
+PO-2024-103,FRA-R01,2024-11-02,INS-009,Cold-Chain Biologics,600,510,32.0,19200.0,BioCold Europe,2024-11-14,2024-11-19,19200.0,19200.0,90,85.0,5,0.0,0.0,2024-11
+PO-2024-104,DEU-R01,2024-11-10,SRG-022,Surgical Supplies,1500,1500,14.2,21300.0,MediTech GmbH,2024-11-19,2024-11-19,21300.0,21300.0,0,100.0,0,1.0,0.0,2024-11

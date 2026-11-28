@@ -1,0 +1,25 @@
+model_key,group_col,group_value,n,mae,rmse,r2,mape_pct,mae_skill_vs_persistence,rmse_skill_vs_persistence
+model_a_icu_occupancy,income_group,High income,640,2.9745,3.762,0.5757,4.1775,0.1134,0.0984
+model_a_icu_occupancy,income_group,Low income,64,3.9999,5.1212,0.4001,6.8479,0.239,0.1831
+model_a_icu_occupancy,income_group,Lower middle income,64,3.5357,4.2383,0.7154,5.7377,0.0375,0.0484
+model_a_icu_occupancy,income_group,Upper middle income,80,3.0978,3.994,0.4284,4.373,0.0079,0.0229
+model_a_icu_occupancy,area_type,Metropolitan,212,3.2666,4.2245,0.6771,4.7648,0.1198,0.0941
+model_a_icu_occupancy,area_type,Mixed,212,3.0153,3.8455,0.724,4.3871,0.0723,0.0787
+model_a_icu_occupancy,area_type,Rural,212,2.9448,3.6523,0.71,4.2572,0.1156,0.0987
+model_a_icu_occupancy,area_type,Urban,212,3.1968,4.0138,0.6557,4.652,0.1385,0.1268
+model_c_elective_wait,income_group,High income,640,0.9989,1.2324,0.8468,9.6234,0.0086,0.0629
+model_c_elective_wait,income_group,Low income,64,1.0936,1.4504,0.7063,8.4241,0.1027,0.0277
+model_c_elective_wait,income_group,Lower middle income,64,1.2987,1.687,0.539,10.0025,-0.0312,0.0568
+model_c_elective_wait,income_group,Upper middle income,80,1.3641,1.7305,0.7162,9.4087,0.1207,0.1189
+model_c_elective_wait,area_type,Metropolitan,212,1.1248,1.389,0.8254,10.0362,0.0134,0.076
+model_c_elective_wait,area_type,Mixed,212,1.0702,1.352,0.857,9.436,0.0419,0.0782
+model_c_elective_wait,area_type,Rural,212,0.9787,1.2985,0.8252,8.8301,0.0688,0.0779
+model_c_elective_wait,area_type,Urban,212,1.0787,1.329,0.8464,9.8626,-0.011,0.041
+model_d_workforce_burnout,income_group,High income,160,8.2568,8.9366,-2.7515,13.3143,-0.8976,-0.7019
+model_d_workforce_burnout,income_group,Low income,16,7.8883,8.7439,-3.458,13.0269,-0.7702,-0.7029
+model_d_workforce_burnout,income_group,Lower middle income,16,8.798,9.5307,-2.8518,14.4926,-0.8769,-0.6286
+model_d_workforce_burnout,income_group,Upper middle income,20,8.3376,8.8834,-4.7875,13.3475,-0.8264,-0.5904
+model_d_workforce_burnout,area_type,Metropolitan,53,7.8986,8.5149,-2.85,12.5413,-0.9336,-0.7261
+model_d_workforce_burnout,area_type,Mixed,53,8.7487,9.3672,-4.8294,14.1976,-0.6843,-0.5594
+model_d_workforce_burnout,area_type,Rural,53,8.0759,8.7766,-2.2794,13.058,-0.9589,-0.7143
+model_d_workforce_burnout,area_type,Urban,53,8.3865,9.1707,-2.5578,13.7417,-0.9887,-0.7755

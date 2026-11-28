@@ -1,0 +1,17 @@
+pandemic_phase,income_group,icu_occupancy_pct,ed_4hr_pct,elective_wait_weeks,excess_mortality_per_100k,respiratory_illness_pct,avg_length_of_stay_days,strain_score
+Pre-Pandemic,High income,73.912,83.321,8.691,0.012,9.233,8.028,30.563
+Pre-Pandemic,Upper middle income,73.016,79.983,11.726,0.122,9.22,5.743,32.301
+Pre-Pandemic,Lower middle income,63.997,73.735,9.999,0.021,7.469,5.251,26.817
+Pre-Pandemic,Low income,62.971,67.147,10.591,0.688,6.55,5.212,28.617
+Acute Pandemic,High income,82.362,79.812,14.548,17.917,11.06,8.06,42.294
+Acute Pandemic,Upper middle income,81.107,76.018,18.683,42.707,11.15,5.764,44.451
+Acute Pandemic,Lower middle income,80.583,70.135,16.176,32.339,8.925,5.264,43.714
+Acute Pandemic,Low income,77.343,62.078,17.264,23.869,8.247,5.19,44.566
+Recovery,High income,77.974,67.811,14.134,20.972,9.726,8.018,45.904
+Recovery,Upper middle income,76.994,63.188,19.463,16.105,9.796,5.747,48.86
+Recovery,Lower middle income,68.748,58.382,16.498,16.82,7.876,5.225,42.908
+Recovery,Low income,66.265,46.585,17.749,16.254,7.092,5.224,45.731
+Post-Pandemic,High income,73.797,72.934,11.444,10.688,9.209,8.022,39.678
+Post-Pandemic,Upper middle income,73.022,68.302,15.618,6.707,9.228,5.744,42.233
+Post-Pandemic,Lower middle income,64.329,63.068,13.408,10.528,7.405,5.24,36.884
+Post-Pandemic,Low income,61.935,52.884,14.548,10.615,6.524,5.234,39.044

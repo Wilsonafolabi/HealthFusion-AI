@@ -1,0 +1,9 @@
+strategy,solver_status,solver_success,budget_allocated,mean_hri_post,pop_weighted_hri_post,pop_weighted_hri_gain,min_unit_hri_post,max_unit_hri_post,hri_std_across_units,units_below_critical_threshold,is_feasible,expected_system_hri_oos,cvar_10_system_hri_oos,expected_worst_unit_hri_oos,prob_any_unit_below_threshold,prob_majority_units_below_threshold,expected_population_exposed_thousands
+baseline,analytic_zero_baseline,True,0.0,48.7063,52.7125,0.0,34.1123,63.2979,10.6307,2,True,40.7962,37.8807,20.0446,1.0,1.0,8586.5
+equal_allocation,analytic_equal_feasible,True,100.0,60.3774,62.8873,10.1748,51.3374,69.8019,6.7225,0,True,52.6703,50.2526,39.5862,1.0,0.0,2754.12
+population_proportional,analytic_pop_feasible,True,100.0,59.0821,63.0908,10.3783,43.6837,71.1972,10.2379,1,True,52.9728,50.5631,31.1074,1.0,0.0,2693.0
+vulnerability_based,analytic_vuln_feasible,True,100.0,61.259,62.3918,9.6793,57.3837,67.3938,3.5156,0,True,51.9868,49.5305,46.1443,0.27,0.0025,521.25
+utilitarian,slsqp_status_0,True,100.0,59.3738,63.4111,10.6986,41.5881,69.5541,10.33,1,True,53.3324,50.9652,28.9782,1.0,0.0,2600.0
+atkinson_equity,slsqp_status_0,True,100.0,60.6945,63.1887,10.4762,50.5446,67.4287,6.2717,0,True,52.9769,50.5808,38.893,1.0,0.0,2400.62
+maximin,slsqp_status_0,True,100.0,61.2855,62.6803,9.9678,57.4821,66.9891,3.6924,0,True,52.3487,49.9245,45.8082,0.2975,0.0,567.12
+stochastic_risk_robust,slsqp_status_0,True,100.0,59.0733,63.3789,10.6664,40.3939,69.8113,10.9947,1,True,53.3734,51.0487,27.7771,1.0,0.0,2600.0

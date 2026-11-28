@@ -1,0 +1,58 @@
+{
+  "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+  "panel_rows_exact_q4": 1484,
+  "elective_wait_weeks_model": {
+    "n_obs": 1484,
+    "r2": 0.4683,
+    "adj_r2": 0.4636,
+    "coefficients": {
+      "burnout_index": {
+        "beta": -0.0921,
+        "std_err": 0.0222,
+        "p_value": 3.3e-05
+      },
+      "vacancy_rate_pct": {
+        "beta": 0.099,
+        "std_err": 0.0424,
+        "p_value": 0.019626
+      },
+      "doctors_per_1000": {
+        "beta": 0.0016,
+        "std_err": 0.0869,
+        "p_value": 0.985663
+      },
+      "nurses_per_1000": {
+        "beta": -0.2236,
+        "std_err": 0.0221,
+        "p_value": 0.0
+      }
+    }
+  },
+  "ed_4hr_pct_model": {
+    "n_obs": 1484,
+    "r2": 0.7306,
+    "adj_r2": 0.7282,
+    "coefficients": {
+      "burnout_index": {
+        "beta": -0.0869,
+        "std_err": 0.0393,
+        "p_value": 0.027019
+      },
+      "vacancy_rate_pct": {
+        "beta": 0.0259,
+        "std_err": 0.0578,
+        "p_value": 0.653523
+      },
+      "doctors_per_1000": {
+        "beta": -1.2243,
+        "std_err": 0.1701,
+        "p_value": 0.0
+      },
+      "nurses_per_1000": {
+        "beta": 0.1889,
+        "std_err": 0.0402,
+        "p_value": 3e-06
+      }
+    }
+  }
+}
