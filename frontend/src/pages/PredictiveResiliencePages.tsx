@@ -118,7 +118,7 @@ export function PredictiveIntelligencePage() {
 
           {sysDetail && (
             <div className="mt-4 space-y-3">
-              <div className="grid grid-cols-3 gap-2 rounded-lg bg-slate-50 p-3 text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2 rounded-lg bg-slate-50 p-3 text-xs">
                 <div>
                   <div className="text-slate-500">Pred ICU (2025 Q1)</div>
                   <div className="text-sm font-bold text-slate-900">

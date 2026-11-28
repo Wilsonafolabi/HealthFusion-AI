@@ -119,7 +119,7 @@ export default function App() {
         </div>
       </aside>
 
-      <main className="flex-1 overflow-auto p-6 lg:p-8">
+      <main className="min-w-0 w-full pt-14 lg:pt-0 flex-1 overflow-auto p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
           {activePage === "overview" && <ExecutiveOverviewPage onNavigate={setActivePage} />}
           {activePage === "capacity" && <CapacityRecoveryPage />}

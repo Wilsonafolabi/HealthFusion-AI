@@ -341,7 +341,7 @@ export function DecisionWorkbenchPage() {
                 <span className="text-xs font-bold text-slate-700">Decision ID: {auditRecord.decision_id}</span>
                 <VerdictBadge status={auditRecord.verification_status} />
               </div>
-              <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
                 <div>
                   <span className="text-slate-500">Confidence:</span>{" "}
                   <strong>{auditRecord.verdict_confidence !== null ? `${num(auditRecord.verdict_confidence * 100, 1)}%` : "N/A"}</strong>
