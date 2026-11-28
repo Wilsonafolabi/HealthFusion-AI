@@ -49,6 +49,7 @@ const NAV_ITEMS = [
 ];
 
 export default function App() {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activePage, setActivePage] = useState<string>("landing");
   const [health, setHealth] = useState<any>(null);
 
@@ -62,7 +63,26 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen bg-slate-50">
-      <aside className="flex w-64 shrink-0 flex-col border-r border-slate-200 bg-slate-900 text-slate-100">
+      {/* Mobile Top Bar */}
+      <div className="lg:hidden fixed top-0 inset-x-0 z-30 h-14 flex items-center justify-between bg-slate-900 text-white px-4 border-b border-slate-800">
+        <button
+          type="button"
+          onClick={() => setMobileNavOpen(true)}
+          aria-label="Open navigation menu"
+          className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold"
+        >
+          ☰ Modules
+        </button>
+        <span className="text-sm font-bold tracking-tight">HealthResilience AI</span>
+        <span className="text-[11px] px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">Team Fusion</span>
+      </div>
+      {mobileNavOpen && (
+        <div
+          onClick={() => setMobileNavOpen(false)}
+          className="fixed inset-0 z-40 bg-slate-950/60 lg:hidden"
+        />
+      )}
+      <aside className={`fixed inset-y-0 left-0 z-50 transform transition-transform duration-200 ${mobileNavOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 lg:static lg:shrink-0 flex w-64 shrink-0 flex-col border-r border-slate-200 bg-slate-900 text-slate-100`}>
         <div className="border-b border-slate-800 px-5 py-4">
           <div className="flex items-center gap-2 text-teal-400">
             <ShieldCheck className="h-6 w-6" />
@@ -70,7 +90,7 @@ export default function App() {
           </div>
           <div className="mt-1 text-[11px] text-slate-400">Team Fusion ? Decision Intelligence</div>
           <button
-            onClick={() => setActivePage("landing")}
+            onClick={() => { setActivePage("landing"); setMobileNavOpen(false); }}
             className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-white"
           >
             <Home className="h-3.5 w-3.5 text-teal-400" />
@@ -85,7 +105,7 @@ export default function App() {
             return (
               <button
                 key={item.id}
-                onClick={() => setActivePage(item.id)}
+                onClick={() => { setActivePage(item.id); setMobileNavOpen(false); }}
                 className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-xs font-medium transition ${
                   active
                     ? "bg-teal-600 text-white shadow-sm"
