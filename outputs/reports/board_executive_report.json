@@ -1,7 +1,7 @@
 {
   "report_title": "HealthResilience AI ? Executive & Technical Governance Board Report",
   "team": "Team Fusion",
-  "generated_at_utc": "2026-11-28T13:55:48.425700+00:00",
+  "generated_at_utc": "2026-11-28T20:11:04.729303+00:00",
   "coverage": {
     "countries": 32,
     "health_systems": 212,
@@ -1219,6 +1219,125 @@
         "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
         "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
       }
+    }
+  ],
+  "headline_findings": [
+    {
+      "title": "Acute pressure left a persistent emergency-flow gap",
+      "evidence": "Mean ICU occupancy rose 9.506 percentage points from pre-pandemic to acute-pandemic across 212 paired systems (Wilcoxon p=1.8e-36). Post-pandemic ED 4-hour performance was 10.816 points below pre-pandemic; the lowest quarterly mean was 62.86% in 2022 Q3. Respiratory illness averaged 8.675% pre-pandemic and 8.651% post-pandemic.",
+      "recommendation": "Prioritise monitored ED flow and surge-capacity reviews; use the pre-pandemic period as a synthetic-data comparator, not a staffing target."
+    },
+    {
+      "title": "Elective waits had not returned to baseline",
+      "evidence": "Mean waits increased from 2019 to 2021 in 32 of 32 countries. UK country-equal mean waits rose from 7.80 weeks (2019) to 15.49 weeks (2024), 98.7% higher; the 2024 EU-10 mean was 11.49 weeks.",
+      "recommendation": "Track elective backlog by specialty and quarter, then direct recovery capacity toward the longest waits while monitoring ED and ICU trade-offs."
+    },
+    {
+      "title": "Workforce strain peaked in 2022 and remains decision-relevant",
+      "evidence": "Mean burnout across 1,484 annual region-survey rows peaked at 72.26 in 2022. Vacancy and burnout had a positive Pearson correlation (r=0.58); in 2024, the UK vacancy mean was 13.59% versus 7.16% for EU-10.",
+      "recommendation": "Pair vacancy and burnout monitoring with retention and workload interventions; treat the association as non-causal."
+    },
+    {
+      "title": "Spending and recorded disease burden vary across peers",
+      "evidence": "Across 2018-2024, UK mean annual health spending was $4,781 per person versus $5,537 for EU-10. From 2018 to 2024, country-equal recorded cancer incidence changed from 664.4 to 688.3 per 100,000 in high-income countries, and from 77.1 to 68.4 in low-income countries.",
+      "recommendation": "Interpret spending alongside access, workforce, and outcomes; investigate diagnosis and reporting coverage before treating recorded cancer differences as disease-risk differences."
+    },
+    {
+      "title": "Supply, procurement, waste, and utility impacts are not measured in the supplied dataset",
+      "evidence": "No inventory, stockout, purchase-order, expiry, waste, electricity, or water records are present, so this analysis makes no observed availability, savings, or emissions claim.",
+      "recommendation": "Run a short operational-data pilot using the provided upload templates; report stockout days, expiry/damage loss, procurement lead time, and metered energy/water before estimating interventions."
+    }
+  ],
+  "recommendations": [
+    "Prioritise monitored ED flow and surge-capacity reviews; use the pre-pandemic period as a synthetic-data comparator, not a staffing target.",
+    "Track elective backlog by specialty and quarter, then direct recovery capacity toward the longest waits while monitoring ED and ICU trade-offs.",
+    "Pair vacancy and burnout monitoring with retention and workload interventions; treat the association as non-causal.",
+    "Interpret spending alongside access, workforce, and outcomes; investigate diagnosis and reporting coverage before treating recorded cancer differences as disease-risk differences.",
+    "Run a short operational-data pilot using the provided upload templates; report stockout days, expiry/damage loss, procurement lead time, and metered energy/water before estimating interventions."
+  ],
+  "method_notes": [
+    "Capacity phase comparisons use the existing country-equal-weighted analysis tables; paired tests compare phase means within 212 systems using Wilcoxon signed-rank tests.",
+    "Country elective-wait comparisons first average regions within country and year; UK/EU annual benchmarks use the existing country-equal-weighted cohort table.",
+    "Workforce burnout and vacancy/burnout correlation use the 1,484 annual survey rows; Pearson r is descriptive and does not establish causality.",
+    "Disease trends average regions within country before averaging countries within income group or WHO region. Cancer incidence and prevalence are recorded synthetic measures, not age-adjusted except where the dataset dictionary says so.",
+    "Spending is annualised USD per capita. Supply, procurement, waste, and environmental measurements are unavailable; scenario outputs must remain labelled hypothetical."
+  ],
+  "disease_trends_2018_2024": {
+    "cardiovascular_by_who_region": [
+      {
+        "who_region": "African Region",
+        "2018_pct": 2.587857142857143,
+        "2024_pct": 3.4258035714285717
+      },
+      {
+        "who_region": "Eastern Mediterranean Region",
+        "2018_pct": 6.064375,
+        "2024_pct": 6.859375
+      },
+      {
+        "who_region": "European Region",
+        "2018_pct": 10.173504464285713,
+        "2024_pct": 11.078288690476189
+      },
+      {
+        "who_region": "Region of the Americas",
+        "2018_pct": 7.335598958333333,
+        "2024_pct": 8.207161458333333
+      },
+      {
+        "who_region": "South-East Asia Region",
+        "2018_pct": 4.45,
+        "2024_pct": 5.598125
+      },
+      {
+        "who_region": "Western Pacific Region",
+        "2018_pct": 8.758125,
+        "2024_pct": 9.5891875
+      }
+    ],
+    "cancer_by_income_group": [
+      {
+        "income_group": "High income",
+        "2018_per_100k": 664.3561951754385,
+        "2024_per_100k": 688.2542763157894
+      },
+      {
+        "income_group": "Low income",
+        "2018_per_100k": 77.14375,
+        "2024_per_100k": 68.44999999999999
+      },
+      {
+        "income_group": "Lower middle income",
+        "2018_per_100k": 86.26406250000001,
+        "2024_per_100k": 89.9421875
+      },
+      {
+        "income_group": "Upper middle income",
+        "2018_per_100k": 239.01500000000001,
+        "2024_per_100k": 254.26000000000005
+      }
+    ]
+  },
+  "figures": [
+    {
+      "title": "Pandemic capacity and recovery",
+      "path": "../figures/fig_track1_pandemic_trajectories.png"
+    },
+    {
+      "title": "UK, EU, and OECD benchmarks",
+      "path": "../figures/fig_track2_uk_vs_eu_oecd.png"
+    },
+    {
+      "title": "Workforce burnout and vacancies",
+      "path": "../figures/fig_track3_workforce_burnout.png"
+    },
+    {
+      "title": "Efficiency proxies (not measured procurement or waste)",
+      "path": "../figures/fig_track4_efficiency_sustainability.png"
+    },
+    {
+      "title": "Disease trends and equity",
+      "path": "../figures/fig_track5_disease_equity.png"
     }
   ],
   "disclosures": {

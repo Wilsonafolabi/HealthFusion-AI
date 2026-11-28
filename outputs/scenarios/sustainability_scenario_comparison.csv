@@ -1,9 +1,9 @@
 scenario_id,scenario_label,service_level_pct,stockout_days,total_waste_units,simulated_waste_rate_pct,waste_financial_loss_usd,total_program_cost_usd,recycled_waste_units,within_budget
-existing_procurement_approach,1. Existing Procurement Approach (Baseline Assumptions),97.69,3,456.49,3.38,11412.24,262500.0,82.17,True
-improved_inventory_monitoring,2. Improved Inventory Monitoring,97.69,3,456.49,3.38,11412.24,262500.0,82.17,True
-earlier_reorder_thresholds,3. Earlier Reorder Thresholds,97.69,3,456.49,3.38,11412.24,262500.0,82.17,True
-reduced_over_procurement,4. Reduced Over-Procurement,97.69,3,456.49,3.38,11412.24,262500.0,82.17,True
-improved_stock_rotation,5. Improved Stock Rotation (FEFO),97.69,3,456.49,3.38,11412.24,262500.0,82.17,True
-reduced_expiry_and_damage,6. Reduced Expiry and Damage,97.69,3,456.49,3.38,11412.24,262500.0,82.17,True
-alternative_supplier_lead_times,7. Alternative Supplier Lead Times,97.69,3,456.49,3.38,11412.24,262500.0,82.17,True
-improved_waste_segregation_recycling,8. Improved Waste Segregation & Recycling,97.69,3,456.49,3.38,11412.24,262500.0,82.17,True
+existing_procurement_approach,1. Existing Procurement Approach (Baseline Assumptions),100.0,0,560.5,4.15,14853.31,293250.0,100.89,True
+improved_inventory_monitoring,2. Improved Inventory Monitoring,100.0,0,560.5,4.15,14853.31,293250.0,100.89,True
+earlier_reorder_thresholds,3. Earlier Reorder Thresholds,100.0,0,560.5,4.15,14853.31,293250.0,100.89,True
+reduced_over_procurement,4. Reduced Over-Procurement,100.0,0,560.5,4.15,14853.31,293250.0,100.89,True
+improved_stock_rotation,5. Improved Stock Rotation (FEFO),100.0,0,560.5,4.15,14853.31,293250.0,100.89,True
+reduced_expiry_and_damage,6. Reduced Expiry and Damage,100.0,0,560.5,4.15,14853.31,293250.0,100.89,True
+alternative_supplier_lead_times,7. Alternative Supplier Lead Times,100.0,0,560.5,4.15,14853.31,293250.0,100.89,True
+improved_waste_segregation_recycling,8. Improved Waste Segregation & Recycling,100.0,0,560.5,4.15,14853.31,293250.0,100.89,True

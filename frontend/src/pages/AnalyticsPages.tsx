@@ -13,28 +13,34 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { Download } from "lucide-react";
 import { apiGet, num, pickNum } from "../lib/api";
 import { DisclosureBanner, EvidenceTag, KpiCard, LoadingState } from "../components/UiBlocks";
 
 /* ================= PAGE 1: EXECUTIVE OVERVIEW ================= */
 export function ExecutiveOverviewPage({ onNavigate }: { onNavigate: (page: string) => void }) {
   const [data, setData] = useState<any>(null);
+  const [brief, setBrief] = useState<any>(null);
   const [err, setErr] = useState<string>("");
 
   useEffect(() => {
     apiGet("/api/overview").then(setData).catch((e) => setErr(e.message));
+    apiGet("/api/reporting/board-report").then(setBrief).catch(() => undefined);
   }, []);
 
   if (err) return <DisclosureBanner text={err} tone="warning" />;
   if (!data) return <LoadingState />;
 
   const k = data.kpis;
-  const phaseChart = (data.pandemic_phase_summary || []).map((r: any) => ({
-    phase: r.pandemic_phase,
-    icu: pickNum(r, ["mean_icu_occupancy_pct", "icu_occupancy_pct"]),
-    ed4hr: pickNum(r, ["mean_ed_4hr_pct", "ed_4hr_pct"]),
-    wait: pickNum(r, ["mean_elective_wait_weeks", "elective_wait_weeks"]),
-  }));
+  const downloadBrief = () => {
+    if (!brief?.markdown_report) return;
+    const url = URL.createObjectURL(new Blob([brief.markdown_report], { type: "text/markdown;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "team-fusion-health-board-brief.md";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="space-y-6">
@@ -45,7 +51,16 @@ export function ExecutiveOverviewPage({ onNavigate }: { onNavigate: (page: strin
             End-to-end operational surveillance, predictive strain forecasting, resilience scoring, and verified resource allocation across {k.countries_count} countries and {k.systems_count} regional health systems.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={downloadBrief}
+            disabled={!brief?.markdown_report}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-50"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Download board brief
+          </button>
           <EvidenceTag kind="OBSERVED" />
           <EvidenceTag kind="ML_FORECAST" />
         </div>
@@ -53,30 +68,62 @@ export function ExecutiveOverviewPage({ onNavigate }: { onNavigate: (page: strin
 
       <DisclosureBanner text={data.disclosures?.synthetic_data || ""} />
 
+      {brief?.headline_findings?.length > 0 && (
+        <section className="border-y border-slate-200 py-5">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-slate-900">Board Readout</h2>
+              <p className="text-xs text-slate-500">Measured findings first; recommendations are decision options, not causal claims.</p>
+            </div>
+            <span className="text-[11px] font-semibold uppercase text-amber-700">Synthetic scenario data</span>
+          </div>
+          <ol className="divide-y divide-slate-200">
+            {brief.headline_findings.map((finding: any, index: number) => (
+              <li key={finding.title} className="grid gap-2 py-3 md:grid-cols-[2rem_minmax(0,1fr)]">
+                <span className="font-mono text-sm font-bold text-teal-700">0{index + 1}</span>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900">{finding.title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{finding.evidence}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-800"><strong>Board action:</strong> {finding.recommendation}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard label="Coverage & Scale" value={`${k.countries_count} / ${k.systems_count}`} subtext={`${k.quarterly_records.toLocaleString()} quarterly • ${k.annual_workforce_records.toLocaleString()} annual WF`} accent="teal" />
         <KpiCard label="2024 Q4 Mean ICU Occupancy" value={`${num(k.mean_icu_occupancy_2024q4)}%`} subtext={`Mean ED 4-hr: ${num(k.mean_ed_4hr_2024q4)}%`} accent="blue" />
-        <KpiCard label="2024 Q4 Mean Elective Wait" value={`${num(k.mean_elective_wait_2024q4)} wks`} subtext={`Causal Burnout Index: ${num(k.mean_burnout_2024q4)}`} accent="amber" />
+        <KpiCard label="2024 Q4 Mean Elective Wait" value={`${num(k.mean_elective_wait_2024q4)} wks`} subtext={`Mean Burnout Index: ${num(k.mean_burnout_2024q4)}`} accent="amber" />
         <KpiCard label="2025 Q1 Elevated Strain Risk" value={`${k.systems_high_or_elevated_strain_2025q1} systems`} subtext={`${k.systems_critical_hri_tier} in Critical HRI Tier (<45)`} accent="rose" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 className="text-base font-bold text-slate-900">Pandemic Phase Trajectory (2018 Q1 – 2024 Q4)</h2>
-          <p className="mb-4 text-xs text-slate-500">Mean ICU occupancy (%), ED 4-hour performance (%), and elective waiting weeks across pandemic phases.</p>
-          <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={phaseChart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="phase" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="icu" name="ICU Occupancy (%)" fill="#0f766e" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="ed4hr" name="ED 4-Hr Performance (%)" fill="#2563eb" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="wait" name="Elective Wait (Weeks)" fill="#d97706" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+          <p className="mb-4 text-xs text-slate-500">Country-equal phase means. Metrics retain their own units for direct reading.</p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[34rem] text-left text-xs">
+              <thead className="border-b border-slate-200 text-[10px] uppercase text-slate-500">
+                <tr>
+                  <th className="py-2 pr-3">Phase</th>
+                  <th className="px-3 py-2 text-right">ICU occupancy %</th>
+                  <th className="px-3 py-2 text-right">ED within 4h %</th>
+                  <th className="pl-3 py-2 text-right">Elective wait weeks</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {(data.pandemic_phase_summary || []).map((row: any) => (
+                  <tr key={row.pandemic_phase}>
+                    <th className="py-3 pr-3 font-semibold text-slate-800">{row.pandemic_phase}</th>
+                    <td className="px-3 py-3 text-right tabular-nums">{num(pickNum(row, ["mean_icu_occupancy_pct", "icu_occupancy_pct"]))}</td>
+                    <td className="px-3 py-3 text-right tabular-nums">{num(pickNum(row, ["mean_ed_4hr_pct", "ed_4hr_pct"]))}</td>
+                    <td className="pl-3 py-3 text-right tabular-nums">{num(pickNum(row, ["mean_elective_wait_weeks", "elective_wait_weeks"]))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 
