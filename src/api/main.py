@@ -420,7 +420,7 @@ def api_workbench_verify(req: WorkbenchVerifyRequest) -> dict[str, Any]:
             strategy=req.strategy,
             scenario_id=req.scenario_id,
             train_seed=42,
-            n_train_draws=45,
+            n_train_draws=20,
         )
         packet = build_decision_evidence_packet(
             target_id=clean_target,
