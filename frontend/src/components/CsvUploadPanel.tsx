@@ -96,7 +96,7 @@ export function CsvUploadPanel({
           <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-teal-800">
             <Upload className="h-3.5 w-3.5" />
             {uploading ? "Validating..." : "Upload CSV"}
-            <input
+            <input id="fld-csvuploadpanel-ctrl-1" name="fld-csvuploadpanel-ctrl-1"
               ref={fileRef}
               type="file"
               accept=".csv,text/csv"

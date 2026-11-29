@@ -116,8 +116,8 @@ export function SustainabilityScenariosPage() {
         <h2 className="text-base font-bold text-slate-900">1. Hypothetical Scenario Assumptions</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-600">Scenario Archetype</label>
-            <select
+            <label htmlFor="fld-sustainabilityscenariospage-scenario-archetype-1" className="block text-xs font-semibold text-slate-600">Scenario Archetype</label>
+            <select id="fld-sustainabilityscenariospage-scenario-archetype-1" name="fld-sustainabilityscenariospage-scenario-archetype-1"
               value={params.scenario_id}
               onChange={(e) => handlePresetChange(e.target.value)}
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
@@ -129,8 +129,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Available Supply Budget (USD)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-available-supply-budget-usd-2" className="block text-xs font-semibold text-slate-600">Available Supply Budget (USD)</label>
+            <input id="fld-sustainabilityscenariospage-available-supply-budget-usd-2" name="fld-sustainabilityscenariospage-available-supply-budget-usd-2"
               type="number"
               value={params.available_supply_budget_usd}
               onChange={(e) => setParams({ ...params, available_supply_budget_usd: Number(e.target.value) })}
@@ -139,8 +139,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Opening Inventory (Units)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-opening-inventory-units-3" className="block text-xs font-semibold text-slate-600">Opening Inventory (Units)</label>
+            <input id="fld-sustainabilityscenariospage-opening-inventory-units-3" name="fld-sustainabilityscenariospage-opening-inventory-units-3"
               type="number"
               value={params.opening_inventory_units}
               onChange={(e) => setParams({ ...params, opening_inventory_units: Number(e.target.value) })}
@@ -149,8 +149,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Expected Daily Demand (Units)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-expected-daily-demand-units-4" className="block text-xs font-semibold text-slate-600">Expected Daily Demand (Units)</label>
+            <input id="fld-sustainabilityscenariospage-expected-daily-demand-units-4" name="fld-sustainabilityscenariospage-expected-daily-demand-units-4"
               type="number"
               value={params.expected_daily_demand_units}
               onChange={(e) => setParams({ ...params, expected_daily_demand_units: Number(e.target.value) })}
@@ -159,8 +159,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Supplier Lead Time (Days)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-supplier-lead-time-days-5" className="block text-xs font-semibold text-slate-600">Supplier Lead Time (Days)</label>
+            <input id="fld-sustainabilityscenariospage-supplier-lead-time-days-5" name="fld-sustainabilityscenariospage-supplier-lead-time-days-5"
               type="number"
               value={params.supplier_lead_time_days}
               onChange={(e) => setParams({ ...params, supplier_lead_time_days: Number(e.target.value) })}
@@ -169,8 +169,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Reorder Threshold (Units)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-reorder-threshold-units-6" className="block text-xs font-semibold text-slate-600">Reorder Threshold (Units)</label>
+            <input id="fld-sustainabilityscenariospage-reorder-threshold-units-6" name="fld-sustainabilityscenariospage-reorder-threshold-units-6"
               type="number"
               value={params.reorder_threshold_units}
               onChange={(e) => setParams({ ...params, reorder_threshold_units: Number(e.target.value) })}
@@ -179,8 +179,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Procurement Order Qty (Units)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-procurement-order-qty-units-7" className="block text-xs font-semibold text-slate-600">Procurement Order Qty (Units)</label>
+            <input id="fld-sustainabilityscenariospage-procurement-order-qty-units-7" name="fld-sustainabilityscenariospage-procurement-order-qty-units-7"
               type="number"
               value={params.procurement_quantity_units}
               onChange={(e) => setParams({ ...params, procurement_quantity_units: Number(e.target.value) })}
@@ -189,8 +189,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Expected Expiry (%)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-expected-expiry-8" className="block text-xs font-semibold text-slate-600">Expected Expiry (%)</label>
+            <input id="fld-sustainabilityscenariospage-expected-expiry-8" name="fld-sustainabilityscenariospage-expected-expiry-8"
               type="number"
               step="0.1"
               value={params.expected_expiry_pct}
@@ -200,8 +200,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Expected Damage (%)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-expected-damage-9" className="block text-xs font-semibold text-slate-600">Expected Damage (%)</label>
+            <input id="fld-sustainabilityscenariospage-expected-damage-9" name="fld-sustainabilityscenariospage-expected-damage-9"
               type="number"
               step="0.1"
               value={params.expected_damage_pct}
@@ -211,8 +211,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Intervention Cost (USD)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-intervention-cost-usd-10" className="block text-xs font-semibold text-slate-600">Intervention Cost (USD)</label>
+            <input id="fld-sustainabilityscenariospage-intervention-cost-usd-10" name="fld-sustainabilityscenariospage-intervention-cost-usd-10"
               type="number"
               value={params.hypothetical_intervention_cost_usd}
               onChange={(e) => setParams({ ...params, hypothetical_intervention_cost_usd: Number(e.target.value) })}
@@ -221,8 +221,8 @@ export function SustainabilityScenariosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Intervention Effectiveness (%)</label>
-            <input
+            <label htmlFor="fld-sustainabilityscenariospage-intervention-effectiveness-11" className="block text-xs font-semibold text-slate-600">Intervention Effectiveness (%)</label>
+            <input id="fld-sustainabilityscenariospage-intervention-effectiveness-11" name="fld-sustainabilityscenariospage-intervention-effectiveness-11"
               type="number"
               min="0"
               max="100"

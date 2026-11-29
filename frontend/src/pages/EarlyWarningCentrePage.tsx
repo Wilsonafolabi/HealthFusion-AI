@@ -278,7 +278,7 @@ export function EarlyWarningCentrePage({
                   <p>Triggered by 2025 Q1 ICU surge projections and supply reorder-threshold breaches.</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <select
+                  <select id="fld-earlywarningcentrepage-ctrl-8" name="fld-earlywarningcentrepage-ctrl-8"
                     aria-label="Notification channel"
                     value={dispatchChannel}
                     onChange={(e) => setDispatchChannel(e.target.value)}
@@ -409,14 +409,14 @@ export function EarlyWarningCentrePage({
                 <p>Composite operational risk index combining forecasted ICU occupancy, strain review signal, elective wait, and HRI vulnerability.</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <input
+                <input id="fld-earlywarningcentrepage-ctrl-9" name="fld-earlywarningcentrepage-ctrl-9"
                   type="text"
                   placeholder="Filter country or system..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
                 />
-                <select
+                <select id="fld-earlywarningcentrepage-ctrl-10" name="fld-earlywarningcentrepage-ctrl-10"
                   aria-label="Filter risk tier"
                   value={tierFilter}
                   onChange={(e) => setTierFilter(e.target.value)}
@@ -497,8 +497,8 @@ export function EarlyWarningCentrePage({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700">Target Audience</label>
-              <select
+              <label htmlFor="fld-earlywarningcentrepage-target-audience-1" className="block text-xs font-bold text-slate-700">Target Audience</label>
+              <select id="fld-earlywarningcentrepage-target-audience-1" name="fld-earlywarningcentrepage-target-audience-1"
                 value={audience}
                 onChange={(e) => setAudience(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
@@ -510,8 +510,8 @@ export function EarlyWarningCentrePage({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700">Country ISO3 Filter (Optional)</label>
-              <input
+              <label htmlFor="fld-earlywarningcentrepage-country-iso3-filter-optional-2" className="block text-xs font-bold text-slate-700">Country ISO3 Filter (Optional)</label>
+              <input id="fld-earlywarningcentrepage-country-iso3-filter-optional-2" name="fld-earlywarningcentrepage-country-iso3-filter-optional-2"
                 type="text"
                 placeholder="e.g. GBR, USA, JPN, NGA (blank = all 32)"
                 value={focusCountry}
@@ -577,10 +577,10 @@ export function EarlyWarningCentrePage({
               </div>
               <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
                 <Sliders size={15} className="text-teal-800" />
-                <label className="text-xs font-bold text-slate-700">
+                <label htmlFor="fld-earlywarningcentrepage-demand-surge-multiplier-x-3" className="text-xs font-bold text-slate-700">
                   Demand Surge Multiplier: <span className="text-teal-900">{surgeMult.toFixed(2)}x</span>
                 </label>
-                <input
+                <input id="fld-earlywarningcentrepage-demand-surge-multiplier-x-3" name="fld-earlywarningcentrepage-demand-surge-multiplier-x-3"
                   type="range"
                   min={1.0}
                   max={1.5}
@@ -701,8 +701,8 @@ export function EarlyWarningCentrePage({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700">Target System / ISO3</label>
-                <input
+                <label htmlFor="fld-earlywarningcentrepage-target-system-iso3-4" className="font-bold text-slate-700">Target System / ISO3</label>
+                <input id="fld-earlywarningcentrepage-target-system-iso3-4" name="fld-earlywarningcentrepage-target-system-iso3-4"
                   type="text"
                   value={feasibilityInput.target_code}
                   onChange={(e) => setFeasibilityInput({ ...feasibilityInput, target_code: e.target.value.toUpperCase() })}
@@ -710,8 +710,8 @@ export function EarlyWarningCentrePage({
                 />
               </div>
               <div>
-                <label className="font-bold text-slate-700">Proposed Budget (Cap: 320)</label>
-                <input
+                <label htmlFor="fld-earlywarningcentrepage-proposed-budget-cap-320-5" className="font-bold text-slate-700">Proposed Budget (Cap: 320)</label>
+                <input id="fld-earlywarningcentrepage-proposed-budget-cap-320-5" name="fld-earlywarningcentrepage-proposed-budget-cap-320-5"
                   type="number"
                   value={feasibilityInput.proposed_budget}
                   onChange={(e) => setFeasibilityInput({ ...feasibilityInput, proposed_budget: Number(e.target.value) })}
@@ -719,8 +719,8 @@ export function EarlyWarningCentrePage({
                 />
               </div>
               <div>
-                <label className="font-bold text-slate-700">Flow Pillar Share (Max 0.45)</label>
-                <input
+                <label htmlFor="fld-earlywarningcentrepage-flow-pillar-share-max-0-45-6" className="font-bold text-slate-700">Flow Pillar Share (Max 0.45)</label>
+                <input id="fld-earlywarningcentrepage-flow-pillar-share-max-0-45-6" name="fld-earlywarningcentrepage-flow-pillar-share-max-0-45-6"
                   type="number"
                   step="0.05"
                   value={feasibilityInput.flow_pillar_share}
@@ -729,8 +729,8 @@ export function EarlyWarningCentrePage({
                 />
               </div>
               <div>
-                <label className="font-bold text-slate-700">Staff FTE Added (for 12 ICU Beds)</label>
-                <input
+                <label htmlFor="fld-earlywarningcentrepage-staff-fte-added-for-12-icu-beds-7" className="font-bold text-slate-700">Staff FTE Added (for 12 ICU Beds)</label>
+                <input id="fld-earlywarningcentrepage-staff-fte-added-for-12-icu-beds-7" name="fld-earlywarningcentrepage-staff-fte-added-for-12-icu-beds-7"
                   type="number"
                   value={feasibilityInput.staff_fte_added}
                   onChange={(e) => setFeasibilityInput({ ...feasibilityInput, staff_fte_added: Number(e.target.value) })}
@@ -1012,7 +1012,7 @@ export function EarlyWarningCentrePage({
               <div className="flex flex-wrap items-center gap-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
                 <label className="font-bold text-slate-700">
                   ALOS Cut: <span className="text-teal-900">-{alosCut.toFixed(1)}d</span>
-                  <input
+                  <input id="fld-earlywarningcentrepage-ctrl-11" name="fld-earlywarningcentrepage-ctrl-11"
                     type="range"
                     min={0.1}
                     max={1.5}
@@ -1024,7 +1024,7 @@ export function EarlyWarningCentrePage({
                 </label>
                 <label className="font-bold text-slate-700">
                   ED 4hr Gain: <span className="text-teal-900">+{edGain.toFixed(0)}%</span>
-                  <input
+                  <input id="fld-earlywarningcentrepage-ctrl-12" name="fld-earlywarningcentrepage-ctrl-12"
                     type="range"
                     min={0}
                     max={15}

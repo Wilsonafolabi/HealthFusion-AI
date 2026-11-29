@@ -98,8 +98,8 @@ export function CapacityRecoveryPage() {
           <p className="text-sm text-slate-600">ICU occupancy, ED 4-hour turnaround, bed capacity, and post-pandemic elective backlog recovery.</p>
         </div>
         <div className="flex items-center gap-2">
-          <label className="text-xs font-semibold text-slate-600">Filter ISO3:</label>
-          <select
+          <label htmlFor="fld-analyticspages-filter-iso3-1" className="text-xs font-semibold text-slate-600">Filter ISO3:</label>
+          <select id="fld-analyticspages-filter-iso3-1" name="fld-analyticspages-filter-iso3-1"
             value={selectedIso3}
             onChange={(e) => setSelectedIso3(e.target.value)}
             className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium"

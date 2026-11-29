@@ -103,7 +103,7 @@ export function PredictiveIntelligencePage() {
               <h2 className="text-base font-bold text-slate-900">Individual System Forecast & Local SHAP</h2>
               <p className="text-xs text-slate-500">Select a health system to inspect 2025 Q1 predictions and feature drivers.</p>
             </div>
-            <select
+            <select id="fld-predictiveresiliencepages-ctrl-1" name="fld-predictiveresiliencepages-ctrl-1"
               value={selectedSystem}
               onChange={(e) => setSelectedSystem(e.target.value)}
               className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold"

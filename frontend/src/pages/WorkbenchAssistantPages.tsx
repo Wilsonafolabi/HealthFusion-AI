@@ -165,16 +165,16 @@ export function DecisionWorkbenchPage() {
         <h2 className="text-base font-bold text-slate-900">1. Constrained Resource Allocation & Stress Simulator</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Allocation Scope</label>
-            <select value={scope} onChange={(e) => setScope(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
+            <label htmlFor="fld-workbenchassistantpages-allocation-scope-1" className="block text-xs font-semibold text-slate-600">Allocation Scope</label>
+            <select id="fld-workbenchassistantpages-allocation-scope-1" name="fld-workbenchassistantpages-allocation-scope-1" value={scope} onChange={(e) => setScope(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
               <option value="countries">All 32 Countries</option>
               <option value="country_systems">Country Health Systems</option>
             </select>
           </div>
           {scope === "country_systems" && (
             <div>
-              <label className="block text-xs font-semibold text-slate-600">Country ISO3</label>
-              <select value={countryIso3} onChange={(e) => setCountryIso3(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
+              <label htmlFor="fld-workbenchassistantpages-country-iso3-2" className="block text-xs font-semibold text-slate-600">Country ISO3</label>
+              <select id="fld-workbenchassistantpages-country-iso3-2" name="fld-workbenchassistantpages-country-iso3-2" value={countryIso3} onChange={(e) => setCountryIso3(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
                 {["GBR", "USA", "JPN", "DEU", "FRA", "NOR", "KEN", "NGA", "BRA", "IND", "ZAF"].map((c) => (
                   <option key={c} value={c}>{c}</option>
                 ))}
@@ -182,24 +182,24 @@ export function DecisionWorkbenchPage() {
             </div>
           )}
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Optimisation Strategy</label>
-            <select value={strategy} onChange={(e) => setStrategy(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
+            <label htmlFor="fld-workbenchassistantpages-optimisation-strategy-3" className="block text-xs font-semibold text-slate-600">Optimisation Strategy</label>
+            <select id="fld-workbenchassistantpages-optimisation-strategy-3" name="fld-workbenchassistantpages-optimisation-strategy-3" value={strategy} onChange={(e) => setStrategy(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
               {(defaults.strategies || []).map((s: string) => (
                 <option key={s} value={s}>{s}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Stress Scenario</label>
-            <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
+            <label htmlFor="fld-workbenchassistantpages-stress-scenario-4" className="block text-xs font-semibold text-slate-600">Stress Scenario</label>
+            <select id="fld-workbenchassistantpages-stress-scenario-4" name="fld-workbenchassistantpages-stress-scenario-4" value={scenarioId} onChange={(e) => setScenarioId(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
               {(defaults.scenarios || []).map((sc: any) => (
                 <option key={sc.scenario_id} value={sc.scenario_id}>{sc.scenario_id}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-600">Hypothetical Budget</label>
-            <input
+            <label htmlFor="fld-workbenchassistantpages-hypothetical-budget-5" className="block text-xs font-semibold text-slate-600">Hypothetical Budget</label>
+            <input id="fld-workbenchassistantpages-hypothetical-budget-5" name="fld-workbenchassistantpages-hypothetical-budget-5"
               type="number"
               value={budget}
               min={20}
@@ -299,8 +299,8 @@ export function DecisionWorkbenchPage() {
 
           <div className="mt-4 space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-600">Target Country ISO3 or System Code</label>
-              <input
+              <label htmlFor="fld-workbenchassistantpages-target-country-iso3-or-system-co-6" className="block text-xs font-semibold text-slate-600">Target Country ISO3 or System Code</label>
+              <input id="fld-workbenchassistantpages-target-country-iso3-or-system-co-6" name="fld-workbenchassistantpages-target-country-iso3-or-system-co-6"
                 value={targetId}
                 onChange={(e) => setTargetId(e.target.value)}
                 placeholder="e.g. GBR or GBR-R01"
@@ -308,8 +308,8 @@ export function DecisionWorkbenchPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-600">Proposed Operational Intervention</label>
-              <textarea
+              <label htmlFor="fld-workbenchassistantpages-proposed-operational-interventio-7" className="block text-xs font-semibold text-slate-600">Proposed Operational Intervention</label>
+              <textarea id="fld-workbenchassistantpages-proposed-operational-interventio-7" name="fld-workbenchassistantpages-proposed-operational-interventio-7"
                 rows={2}
                 value={intervention}
                 onChange={(e) => setIntervention(e.target.value)}
@@ -317,8 +317,8 @@ export function DecisionWorkbenchPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-600">Evidence Justification</label>
-              <textarea
+              <label htmlFor="fld-workbenchassistantpages-evidence-justification-8" className="block text-xs font-semibold text-slate-600">Evidence Justification</label>
+              <textarea id="fld-workbenchassistantpages-evidence-justification-8" name="fld-workbenchassistantpages-evidence-justification-8"
                 rows={2}
                 value={justification}
                 onChange={(e) => setJustification(e.target.value)}
@@ -359,13 +359,13 @@ export function DecisionWorkbenchPage() {
               <div className="border-t border-slate-200 pt-3">
                 <div className="mb-2 text-xs font-bold text-slate-800">3. Final Human Administrator Decision Authority</div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <input
+                  <input id="fld-workbenchassistantpages-ctrl-9" name="fld-workbenchassistantpages-ctrl-9"
                     value={adminName}
                     onChange={(e) => setAdminName(e.target.value)}
                     placeholder="Administrator Name / Role"
                     className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
                   />
-                  <input
+                  <input id="fld-workbenchassistantpages-ctrl-10" name="fld-workbenchassistantpages-ctrl-10"
                     value={humanNotes}
                     onChange={(e) => setHumanNotes(e.target.value)}
                     placeholder="Sign-off condition or rationale"
@@ -549,7 +549,7 @@ export function AiAssistantPage() {
             }}
             className="flex gap-2"
           >
-            <input
+            <input id="fld-workbenchassistantpages-ctrl-11" name="fld-workbenchassistantpages-ctrl-11"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about pandemic recovery, 2025 Q1 forecasts, HRI rankings, or resource optimisation..."
