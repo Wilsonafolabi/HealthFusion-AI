@@ -558,7 +558,11 @@ export function EarlyWarningCentrePage({
               <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-800">
                 {reportResult.markdown_report}
               </pre>
-            </div>
+            
+          <div id="hr-exec-brief-body" className="mt-4 max-h-[500px] overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-[#f8faf8] p-4 font-sans text-sm leading-relaxed text-slate-800">
+            {String((reportResult as any)?.report_markdown || (reportResult as any)?.brief_markdown || (reportResult as any)?.executive_brief || (reportResult as any)?.markdown || (reportResult as any)?.content || (reportResult as any)?.executive_summary || JSON.stringify(reportResult, null, 2))}
+          </div>
+        </div>
           )}
         </div>
       )}
