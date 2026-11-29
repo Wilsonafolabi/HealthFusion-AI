@@ -16,7 +16,7 @@ import {
 import { apiGet, apiPost, num } from "../lib/api";
 import { DisclosureBanner, EvidenceTag, KpiCard, LoadingState } from "../components/UiBlocks";
 
-type TabId = "alerts" | "report" | "prescriptive" | "governance";
+type TabId = "alerts" | "report" | "prescriptive" | "governance" | "network_twin";
 
 export function EarlyWarningCentrePage({
   onNavigate,
@@ -62,19 +62,38 @@ export function EarlyWarningCentrePage({
   const [feasibilityResult, setFeasibilityResult] = useState<any>(null);
   const [selectedDossier, setSelectedDossier] = useState<any>(null);
 
+  // 5 New Engines: Load-Balancing, Bed Twin, FEFO Stock-Swap, Float-Pool & Carbon Counter
+  const [loadBalData, setLoadBalData] = useState<any>(null);
+  const [alosCut, setAlosCut] = useState<number>(0.5);
+  const [edGain, setEdGain] = useState<number>(5.0);
+  const [bedTwinData, setBedTwinData] = useState<any>(null);
+  const [stockSwapData, setStockSwapData] = useState<any>(null);
+  const [floatPoolData, setFloatPoolData] = useState<any>(null);
+  const [carbonData, setCarbonData] = useState<any>(null);
+
   const loadAll = async () => {
     setLoading(true);
     try {
-      const [a, o, au, dr] = await Promise.all([
+      const [a, o, au, dr, lb, bt, ss, fp, cb] = await Promise.all([
         apiGet("/api/intelligence/alerts"),
         apiGet(`/api/intelligence/prescriptive-ops?surge_demand_multiplier=${surgeMult}`),
         apiGet("/api/intelligence/audit-reports"),
         apiGet("/api/intelligence/model-drift"),
+        apiGet("/api/intelligence/load-balancing"),
+        apiGet(`/api/intelligence/bed-turnaround?alos_reduction_days=${alosCut}&ed_flow_gain_pct=${edGain}`),
+        apiGet("/api/intelligence/stock-swap"),
+        apiGet("/api/intelligence/float-pool"),
+        apiGet("/api/intelligence/carbon-impact"),
       ]);
       setAlertsData(a);
       setOpsData(o);
       setAuditData(au);
       setDriftData(dr);
+      setLoadBalData(lb);
+      setBedTwinData(bt);
+      setStockSwapData(ss);
+      setFloatPoolData(fp);
+      setCarbonData(cb);
     } finally {
       setLoading(false);
     }
@@ -874,6 +893,225 @@ export function EarlyWarningCentrePage({
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          TAB 5: LOAD-BALANCING, BED TWIN, STOCK-SWAP, FLOAT-POOL & CARBON
+         ===================================================================== */}
+      {tab === "network_twin" && (
+        <div className="space-y-6">
+          {/* Closed-Loop Carbon & Cost-per-Episode Impact Counter */}
+          <div className="dashboard-panel space-y-4">
+            <div className="dashboard-panel-head">
+              <div>
+                <div className="dashboard-kicker">CLOSED-LOOP SUSTAINABILITY & FINANCIAL ROI</div>
+                <h2>Avoided Emissions & Operational Savings Counter</h2>
+                <p>{carbonData?.boundary_disclosure}</p>
+              </div>
+              <EvidenceTag kind="HYPOTHETICAL" />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-4">
+                <div className="text-[11px] font-extrabold uppercase text-emerald-900">Avoided Operational Carbon</div>
+                <div className="mt-1 font-serif text-2xl text-slate-900">
+                  {num(carbonData?.total_avoided_emissions_kgco2e, 0)} kgCO2e
+                </div>
+                <div className="mt-1 text-xs text-emerald-800">
+                  Offsets {num(carbonData?.pct_footprint_offset, 2)}% of measured facility baseline
+                </div>
+              </div>
+              <div className="rounded-lg border border-teal-200 bg-teal-50/50 p-4">
+                <div className="text-[11px] font-extrabold uppercase text-teal-900">Projected Operational Savings</div>
+                <div className="mt-1 font-serif text-2xl text-slate-900">
+                  ${Number(carbonData?.total_projected_operational_savings_usd ?? 0).toLocaleString()}
+                </div>
+                <div className="mt-1 text-xs text-teal-800">Combined FEFO, PO & bed-day efficiency gains</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <div className="text-[11px] font-extrabold uppercase text-slate-700">Virtual Beds Unlocked (Twin)</div>
+                <div className="mt-1 font-serif text-2xl text-slate-900">
+                  +{num(bedTwinData?.total_virtual_beds_unlocked, 1)} Beds
+                </div>
+                <div className="mt-1 text-xs text-slate-600">
+                  From -{alosCut.toFixed(1)}d ALOS & +{edGain.toFixed(0)}% ED 4hr flow
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {(carbonData?.breakdown || []).map((item: any, idx: number) => (
+                <div key={idx} className="rounded-lg border border-slate-200 bg-white p-3.5 text-xs">
+                  <div className="font-bold text-slate-900">{item.lever}</div>
+                  <div className="mt-1 font-bold text-teal-800">
+                    -{num(item.avoided_kgco2e, 0)} kgCO2e · ${Number(item.projected_savings_usd).toLocaleString()} saved
+                  </div>
+                  <p className="mt-1 text-slate-600">{item.mechanism}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 1. Cross-Hospital Patient Load-Balancing Router */}
+          <div className="dashboard-panel space-y-4">
+            <div className="dashboard-panel-head">
+              <div>
+                <div className="dashboard-kicker">HUB-AND-SPOKE SURGE MATCHER</div>
+                <h2>Cross-Hospital Patient Load-Balancing & Transfer Router</h2>
+                <p>
+                  Matches overloaded 2025 Q1 systems (≥80.5% ICU) with lower-occupancy same-country hubs ({loadBalData?.total_patients_rebalanced ?? 0} transfers staged).
+                </p>
+              </div>
+              <EvidenceTag kind="ML_FORECAST" />
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs">
+                    <th className="py-2 pr-3">Country</th>
+                    <th className="py-2 pr-3">Overloaded System</th>
+                    <th className="py-2 pr-3">Receiving Hub</th>
+                    <th className="py-2 pr-3">Transfers</th>
+                    <th className="py-2 pr-3">Source ICU (Before → After)</th>
+                    <th className="py-2 pr-3">Hub ICU (Before → After)</th>
+                    <th className="py-2">Relief</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {(loadBalData?.routes || []).slice(0, 12).map((r: any) => (
+                    <tr key={r.route_id}>
+                      <td className="py-2.5 pr-3 font-semibold">{r.country_name}</td>
+                      <td className="py-2.5 pr-3 font-bold text-rose-900">{r.from_system} ({r.from_area})</td>
+                      <td className="py-2.5 pr-3 font-bold text-teal-900">{r.to_system} ({r.to_area})</td>
+                      <td className="py-2.5 pr-3 font-bold">{r.recommended_patient_transfers} patients</td>
+                      <td className="py-2.5 pr-3">
+                        {num(r.from_icu_before_pct, 1)}% → <strong>{num(r.from_icu_after_pct, 1)}%</strong>
+                      </td>
+                      <td className="py-2.5 pr-3">
+                        {num(r.to_icu_before_pct, 1)}% → <strong>{num(r.to_icu_after_pct, 1)}%</strong>
+                      </td>
+                      <td className="py-2.5 font-bold text-emerald-700">-{num(r.icu_relief_pp, 1)} pp</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 2. Bed-Turnaround & Discharge Bottleneck Simulator (Computational Twin) */}
+          <div className="dashboard-panel space-y-4">
+            <div className="dashboard-panel-head">
+              <div>
+                <div className="dashboard-kicker">COMPUTATIONAL TWIN</div>
+                <h2>Bed-Turnaround & Discharge Bottleneck Simulator</h2>
+                <p>Simulate virtual bed capacity unlocked by shortening Average Length of Stay (ALOS) and improving ED 4-hour flow.</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+                <label className="font-bold text-slate-700">
+                  ALOS Cut: <span className="text-teal-900">-{alosCut.toFixed(1)}d</span>
+                  <input
+                    type="range"
+                    min={0.1}
+                    max={1.5}
+                    step={0.1}
+                    value={alosCut}
+                    onChange={(e) => setAlosCut(parseFloat(e.target.value))}
+                    className="ml-2 align-middle"
+                  />
+                </label>
+                <label className="font-bold text-slate-700">
+                  ED 4hr Gain: <span className="text-teal-900">+{edGain.toFixed(0)}%</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={15}
+                    step={1}
+                    value={edGain}
+                    onChange={(e) => setEdGain(parseFloat(e.target.value))}
+                    className="ml-2 align-middle"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs">
+                    <th className="py-2 pr-3">Country</th>
+                    <th className="py-2 pr-3">ALOS (Base → Sim)</th>
+                    <th className="py-2 pr-3">Elective Wait (Base → Sim)</th>
+                    <th className="py-2 pr-3">Annual Bed-Days Freed</th>
+                    <th className="py-2 pr-3">Virtual Beds Unlocked</th>
+                    <th className="py-2">Avoidable CO2 Cut</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {(bedTwinData?.countries || []).slice(0, 10).map((c: any) => (
+                    <tr key={c.iso3}>
+                      <td className="py-2.5 pr-3 font-bold text-slate-900">{c.country_name}</td>
+                      <td className="py-2.5 pr-3">{num(c.baseline_alos_days, 2)}d → <strong>{num(c.simulated_alos_days, 2)}d</strong></td>
+                      <td className="py-2.5 pr-3">{num(c.baseline_wait_weeks, 1)}w → <strong>{num(c.projected_wait_weeks, 1)}w</strong></td>
+                      <td className="py-2.5 pr-3">{Number(c.annual_bed_days_freed).toLocaleString()}</td>
+                      <td className="py-2.5 pr-3 font-bold text-teal-900">+{num(c.virtual_beds_unlocked, 1)} beds</td>
+                      <td className="py-2.5 text-emerald-700">-{Number(c.avoidable_co2_reduced_tonnes).toLocaleString()} t</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="dashboard-lower-grid">
+            {/* 3. Cross-Facility FEFO Stock-Swap & Dual-Sourcing Matcher */}
+            <div className="dashboard-panel space-y-3">
+              <div className="dashboard-kicker">INTER-FACILITY LOGISTICS & HHI MITIGATION</div>
+              <h2>FEFO Stock-Swap & Dual-Sourcing Matcher</h2>
+              {(stockSwapData?.fefo_swaps || []).map((s: any) => (
+                <div key={s.swap_id} className="rounded-lg border border-teal-200 bg-teal-50/40 p-3 text-xs">
+                  <div className="font-bold text-teal-950">
+                    Transfer {s.transfer_units} units of {s.item_name}: {s.from_facility} → {s.to_facility}
+                  </div>
+                  <div className="mt-1 text-slate-700">
+                    Lifts {s.to_facility} runway from {s.to_cover_days_before}d to <strong>{s.to_cover_days_after}d</strong> · Avoids ${num(s.expiry_waste_avoided_usd, 2)} expiry loss
+                  </div>
+                </div>
+              ))}
+              {(stockSwapData?.dual_sourcing_plans || []).slice(0, 3).map((d: any, i: number) => (
+                <div key={i} className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
+                  <div className="font-bold text-slate-900">Dual-Source Split: {d.primary_supplier}</div>
+                  <div className="mt-1 text-teal-900 font-semibold">{d.recommended_split} (${Number(d.reallocated_volume_usd).toLocaleString()} reallocated)</div>
+                </div>
+              ))}
+            </div>
+
+            {/* 4. Clinical Burnout & Float-Pool Shift Rebalancer */}
+            <div className="dashboard-panel space-y-3">
+              <div className="dashboard-kicker">WORKFORCE SURGE PROTECTION</div>
+              <h2>Clinical Burnout & Float-Pool Shift Rebalancer</h2>
+              <p className="text-xs text-slate-600">
+                Flags high-vacancy / high-burnout systems facing 2025 Q1 ICU surge ({floatPoolData?.total_float_fte_recommended ?? 0} float-pool FTEs staged).
+              </p>
+              <div className="max-h-[300px] space-y-2 overflow-y-auto pr-1">
+                {(floatPoolData?.allocations || []).slice(0, 8).map((f: any) => (
+                  <div key={f.system_code} className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-slate-900">{f.system_code} ({f.country_name})</span>
+                      <span className="rounded bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">{f.priority}</span>
+                    </div>
+                    <div className="mt-1 text-slate-700">
+                      Burnout: <strong>{f.burnout_index_2024q4}</strong> · Vacancy: <strong>{f.vacancy_rate_pct}%</strong> · 2025 Q1 ICU: <strong>{f.icu_forecast_2025q1_pct}%</strong>
+                    </div>
+                    <div className="mt-1 font-semibold text-teal-900">
+                      Deploy +{f.recommended_float_pool_fte} Float Nurse FTEs (est. -{f.projected_burnout_relief_pts} pts burnout relief)
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       )}

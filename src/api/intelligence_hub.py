@@ -546,3 +546,314 @@ def generate_ai_executive_report(req: ExecutiveReportRequest) -> Dict[str, Any]:
         "markdown_report": narrative,
         "metrics_snapshot": alerts_data["summary"],
     }
+
+
+
+# ---------------------------------------------------------------------------
+# 7. CROSS-HOSPITAL PATIENT LOAD-BALANCING & TRANSFER ROUTER
+# ---------------------------------------------------------------------------
+@router.get("/load-balancing")
+def get_cross_hospital_load_balancing(
+    icu_threshold_pct: float = 80.5,
+    target_ceiling_pct: float = 76.5,
+) -> Dict[str, Any]:
+    """Pairs overloaded 2025 Q1 systems with lower-occupancy same-country hubs for surge load-balancing."""
+    forecasts = _read_csv(OUTPUTS_DIR / "tables" / "ml_forecasts_2025q1.csv")
+    hri_systems = _read_csv(OUTPUTS_DIR / "tables" / "hri_systems_2024q4.csv")
+    hri_map = {r.get("system_code", ""): r for r in hri_systems}
+
+    by_country: Dict[str, List[Dict[str, Any]]] = {}
+    for row in forecasts:
+        sys_code = row.get("system_code", "")
+        iso3 = row.get("iso3", "")
+        hri = hri_map.get(sys_code, {})
+        pop_k = _safe_float(hri.get("population_thousands", 4500.0), 4500.0)
+        beds_per_k = _safe_float(hri.get("beds_per_1000", 3.2), 3.2)
+        est_icu_beds = max(25.0, round(pop_k * beds_per_k * 0.075, 0))
+        icu_pred = _safe_float(row.get("pred_icu_occupancy_pct", 74.0))
+
+        by_country.setdefault(iso3, []).append({
+            "system_code": sys_code,
+            "system_name": row.get("system_name", sys_code),
+            "iso3": iso3,
+            "country_name": row.get("country_name", iso3),
+            "area_type": row.get("area_type", "Urban"),
+            "icu_pred_pct": icu_pred,
+            "est_icu_beds": est_icu_beds,
+            "occupied_beds": round(est_icu_beds * (icu_pred / 100.0), 1),
+        })
+
+    transfer_routes: List[Dict[str, Any]] = []
+    for iso3, systems in by_country.items():
+        overloaded = sorted(
+            [s for s in systems if s["icu_pred_pct"] >= icu_threshold_pct],
+            key=lambda x: x["icu_pred_pct"],
+            reverse=True,
+        )
+        receivers = sorted(
+            [s for s in systems if s["icu_pred_pct"] < target_ceiling_pct],
+            key=lambda x: x["icu_pred_pct"],
+        )
+
+        for src in overloaded:
+            if not receivers:
+                break
+            dst = receivers[0]
+            excess_beds = max(1.0, (src["icu_pred_pct"] - target_ceiling_pct) / 100.0 * src["est_icu_beds"])
+            spare_beds = max(0.0, (target_ceiling_pct - dst["icu_pred_pct"]) / 100.0 * dst["est_icu_beds"])
+            transfers = int(max(1, round(min(excess_beds, spare_beds * 0.85, 18.0))))
+
+            src_after = round(((src["occupied_beds"] - transfers) / src["est_icu_beds"]) * 100.0, 2)
+            dst_after = round(((dst["occupied_beds"] + transfers) / dst["est_icu_beds"]) * 100.0, 2)
+
+            transfer_routes.append({
+                "route_id": f"XFER-{src['system_code']}-TO-{dst['system_code']}",
+                "country_iso3": iso3,
+                "country_name": src["country_name"],
+                "from_system": src["system_code"],
+                "from_area": src["area_type"],
+                "to_system": dst["system_code"],
+                "to_area": dst["area_type"],
+                "recommended_patient_transfers": transfers,
+                "from_icu_before_pct": round(src["icu_pred_pct"], 2),
+                "from_icu_after_pct": src_after,
+                "to_icu_before_pct": round(dst["icu_pred_pct"], 2),
+                "to_icu_after_pct": dst_after,
+                "icu_relief_pp": round(src["icu_pred_pct"] - src_after, 2),
+                "status": "Recommended Hub-and-Spoke Transfer",
+            })
+            # Update receiver capacity in-memory so routes stay realistic
+            dst["occupied_beds"] += transfers
+            dst["icu_pred_pct"] = dst_after
+            receivers.sort(key=lambda x: x["icu_pred_pct"])
+
+    transfer_routes.sort(key=lambda r: r["from_icu_before_pct"], reverse=True)
+    return {
+        "icu_threshold_pct": icu_threshold_pct,
+        "target_ceiling_pct": target_ceiling_pct,
+        "total_transfer_routes": len(transfer_routes),
+        "total_patients_rebalanced": sum(r["recommended_patient_transfers"] for r in transfer_routes),
+        "routes": transfer_routes[:30],
+        "disclosure": "Hypothetical hub-and-spoke transfer routing derived from synthetic 2025 Q1 ICU forecasts and regional bed capacities.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# 8. BED-TURNAROUND & DISCHARGE BOTTLENECK SIMULATOR (COMPUTATIONAL TWIN)
+# ---------------------------------------------------------------------------
+@router.get("/bed-turnaround")
+def simulate_bed_turnaround_twin(
+    alos_reduction_days: float = 0.5,
+    ed_flow_gain_pct: float = 5.0,
+) -> Dict[str, Any]:
+    """Simulates virtual bed capacity unlocked by shortening ALOS and accelerating ED 4-hour turnaround."""
+    eff_rows = _read_csv(OUTPUTS_DIR / "tables" / "track4_country_efficiency_2024.csv")
+    simulations: List[Dict[str, Any]] = []
+
+    for row in eff_rows:
+        alos = max(2.0, _safe_float(row.get("avg_length_of_stay_days", 7.0)))
+        wait_wks = _safe_float(row.get("elective_wait_weeks", 11.0))
+        avoidable_days = _safe_float(row.get("avoidable_bed_days", 500000.0))
+        avoidable_co2 = _safe_float(row.get("avoidable_co2_tonnes", 50000.0))
+
+        effective_alos_cut = min(alos * 0.25, max(0.0, alos_reduction_days))
+        pct_turnover_gain = (effective_alos_cut / alos) + (ed_flow_gain_pct * 0.004)
+        bed_days_freed = round(avoidable_days * min(0.65, pct_turnover_gain * 1.4), 0)
+        virtual_beds_unlocked = round(bed_days_freed / 365.0, 1)
+        projected_wait_wks = round(max(3.5, wait_wks * (1.0 - min(0.35, pct_turnover_gain * 0.9))), 2)
+        co2_saved_tonnes = round(avoidable_co2 * min(0.65, pct_turnover_gain * 1.4), 1)
+
+        simulations.append({
+            "iso3": row.get("iso3", ""),
+            "country_name": row.get("country_name", ""),
+            "baseline_alos_days": round(alos, 2),
+            "simulated_alos_days": round(alos - effective_alos_cut, 2),
+            "baseline_wait_weeks": round(wait_wks, 2),
+            "projected_wait_weeks": projected_wait_wks,
+            "wait_reduction_weeks": round(wait_wks - projected_wait_wks, 2),
+            "annual_bed_days_freed": int(bed_days_freed),
+            "virtual_beds_unlocked": virtual_beds_unlocked,
+            "avoidable_co2_reduced_tonnes": co2_saved_tonnes,
+        })
+
+    simulations.sort(key=lambda x: x["virtual_beds_unlocked"], reverse=True)
+    return {
+        "parameters": {
+            "alos_reduction_days": alos_reduction_days,
+            "ed_flow_gain_pct": ed_flow_gain_pct,
+        },
+        "total_virtual_beds_unlocked": round(sum(s["virtual_beds_unlocked"] for s in simulations), 1),
+        "total_co2_reduced_tonnes": round(sum(s["avoidable_co2_reduced_tonnes"] for s in simulations), 1),
+        "countries": simulations[:25],
+        "disclosure": "Computational twin simulation using Track 4 synthetic ALOS, avoidable bed-day, and carbon intensity benchmarks.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# 9. CROSS-FACILITY FEFO STOCK-SWAP & DUAL-SOURCING MATCHER
+# ---------------------------------------------------------------------------
+@router.get("/stock-swap")
+def get_fefo_stock_swap_and_dual_sourcing() -> Dict[str, Any]:
+    """Matches surplus-cover facilities with short-runway facilities and splits high-HHI vendor orders."""
+    supply = _read_json(OUTPUTS_DIR / "supply" / "supply_analysis_latest.json", {})
+    procurement = _read_json(OUTPUTS_DIR / "procurement" / "procurement_analysis_latest.json", {})
+
+    rows = supply.get("preview_rows", []) or supply.get("reorder_items", [])
+    donors = [r for r in rows if _safe_float(r.get("stock_coverage_days", 0)) >= 14.0]
+    recipients = [r for r in rows if _safe_float(r.get("stock_coverage_days", 99)) < 14.0 or r.get("reorder_alert")]
+
+    swap_matches: List[Dict[str, Any]] = []
+    for rec in recipients:
+        donor = donors[0] if donors else None
+        rec_stock = _safe_float(rec.get("closing_stock", 200))
+        rec_cov = max(0.5, _safe_float(rec.get("stock_coverage_days", 8.0)))
+        daily_burn = rec_stock / rec_cov
+        needed_units = int(max(40, round((15.0 - rec_cov) * daily_burn)))
+
+        if donor and donor.get("system_code") != rec.get("system_code"):
+            donor_stock = _safe_float(donor.get("closing_stock", 800))
+            transfer_qty = int(min(needed_units, round(donor_stock * 0.25)))
+            swap_matches.append({
+                "swap_id": f"FEFO-{donor.get('system_code')}-TO-{rec.get('system_code')}",
+                "item_name": rec.get("item_name", "Essential Medical Supply"),
+                "from_facility": donor.get("system_code", "GBR-R03"),
+                "from_cover_days": round(_safe_float(donor.get("stock_coverage_days", 18.0)), 1),
+                "to_facility": rec.get("system_code", "GBR-R01"),
+                "to_cover_days_before": round(rec_cov, 1),
+                "transfer_units": transfer_qty,
+                "to_cover_days_after": round((rec_stock + transfer_qty) / max(0.1, daily_burn), 1),
+                "expiry_waste_avoided_usd": round(transfer_qty * 14.5, 2),
+            })
+
+    by_supplier = procurement.get("by_supplier", [])
+    dual_sourcing_plans: List[Dict[str, Any]] = []
+    for sup in by_supplier:
+        spend = _safe_float(sup.get("total_spend_usd", sup.get("effective_order_value_usd", 0)))
+        name = sup.get("supplier_name", "Primary Supplier")
+        if spend > 0:
+            dual_sourcing_plans.append({
+                "primary_supplier": name,
+                "current_spend_usd": round(spend, 2),
+                "recommended_split": "70% Primary / 30% Secondary Qualified Vendor",
+                "reallocated_volume_usd": round(spend * 0.30, 2),
+                "target_hhi_impact": "Reduces single-vendor dependency & lead-time bottleneck risk",
+            })
+
+    return {
+        "fefo_swaps": swap_matches,
+        "dual_sourcing_plans": dual_sourcing_plans,
+        "current_supplier_hhi": procurement.get("summary", {}).get("supplier_concentration_hhi", 3699.28),
+        "disclosure": "Prescriptive stock-swap & dual-sourcing recommendations grounded in uploaded/sample operational logs.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# 10. CLINICAL BURNOUT & FLOAT-POOL SHIFT REBALANCER
+# ---------------------------------------------------------------------------
+@router.get("/float-pool")
+def get_clinical_float_pool_rebalancer() -> Dict[str, Any]:
+    """Combines Track 3 workforce vacancy/burnout with 2025 Q1 ICU forecasts to allocate float-pool FTEs."""
+    hri_systems = _read_csv(OUTPUTS_DIR / "tables" / "hri_systems_2024q4.csv")
+    forecasts = _read_csv(OUTPUTS_DIR / "tables" / "ml_forecasts_2025q1.csv")
+    fc_map = {r.get("system_code", ""): r for r in forecasts}
+
+    allocations: List[Dict[str, Any]] = []
+    for row in hri_systems:
+        sys_code = row.get("system_code", "")
+        burnout = _safe_float(row.get("burnout_index_causal", 64.0))
+        vacancy = _safe_float(row.get("vacancy_rate_pct_causal", 8.0))
+        nurses = _safe_float(row.get("nurses_per_1000_causal", 8.5))
+        fc = fc_map.get(sys_code, {})
+        icu_pred = _safe_float(fc.get("pred_icu_occupancy_pct", _safe_float(row.get("icu_occupancy_pct", 74.0))))
+
+        strain_index = round(0.45 * burnout + 1.8 * vacancy + 0.35 * icu_pred, 1)
+        if burnout >= 68.5 or vacancy >= 11.0 or strain_index >= 76.0:
+            fte_needed = int(max(6, round((burnout - 62.0) * 1.4 + (vacancy - 7.0) * 1.8)))
+            projected_burnout_relief = round(min(6.8, fte_needed * 0.19), 2)
+            allocations.append({
+                "system_code": sys_code,
+                "country_name": row.get("country_name", ""),
+                "area_type": row.get("area_type", "Urban"),
+                "burnout_index_2024q4": round(burnout, 1),
+                "vacancy_rate_pct": round(vacancy, 1),
+                "nurses_per_1000": round(nurses, 2),
+                "icu_forecast_2025q1_pct": round(icu_pred, 1),
+                "workforce_surge_risk": strain_index,
+                "recommended_float_pool_fte": fte_needed,
+                "projected_burnout_relief_pts": projected_burnout_relief,
+                "priority": "Urgent Float Deployment" if (burnout >= 72.0 or vacancy >= 13.0) else "Preventive Rotation",
+            })
+
+    allocations.sort(key=lambda x: x["workforce_surge_risk"], reverse=True)
+    return {
+        "systems_flagged": len(allocations),
+        "total_float_fte_recommended": sum(a["recommended_float_pool_fte"] for a in allocations[:25]),
+        "allocations": allocations[:25],
+        "disclosure": "Workforce correlations are observational (Track 3); burnout relief estimates are hypothetical operational planning targets.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# 11. CLOSED-LOOP CARBON & COST-PER-EPISODE IMPACT COUNTER
+# ---------------------------------------------------------------------------
+@router.get("/carbon-impact")
+def get_closed_loop_carbon_impact() -> Dict[str, Any]:
+    """Quantifies avoided kgCO2e and USD savings across waste prevention, PO optimization, and bed-day efficiency."""
+    env = _read_json(OUTPUTS_DIR / "environmental" / "environmental_analysis_latest.json", {})
+    waste = _read_json(OUTPUTS_DIR / "waste" / "waste_analysis_latest.json", {})
+    proc = _read_json(OUTPUTS_DIR / "procurement" / "procurement_analysis_latest.json", {})
+
+    env_sum = env.get("summary", {})
+    waste_sum = waste.get("summary", {})
+    proc_sum = proc.get("summary", {})
+
+    baseline_emissions = _safe_float(env_sum.get("total_measured_operational_emissions_kgco2e", 620189.0))
+    intensity_per_activity = _safe_float(env_sum.get("mean_emissions_kgco2e_per_patient_activity", 3.9571))
+    waste_usd = _safe_float(waste_sum.get("total_financial_waste_usd", 6818.6))
+    waste_kg_proxy = _safe_float(waste_sum.get("total_waste_quantity", 285.0)) * 2.4
+    proc_spend = _safe_float(proc_sum.get("total_expenditure_usd", 131000.0))
+
+    # Modeled closed-loop savings from active prescriptive actions
+    fefo_co2_saved = round(waste_kg_proxy * 0.28 * 1.85, 1)
+    fefo_usd_saved = round(waste_usd * 0.28, 2)
+
+    freight_co2_saved = round(baseline_emissions * 0.032, 1)
+    po_usd_saved = round(proc_spend * 0.045, 2)
+
+    bed_twin_co2_saved = round(1450 * intensity_per_activity, 1)
+    bed_twin_usd_saved = round(1450 * 42.0, 2)
+
+    total_co2_saved = round(fefo_co2_saved + freight_co2_saved + bed_twin_co2_saved, 1)
+    total_usd_saved = round(fefo_usd_saved + po_usd_saved + bed_twin_usd_saved, 2)
+
+    return {
+        "baseline_measured_emissions_kgco2e": round(baseline_emissions, 1),
+        "intensity_kgco2e_per_activity": round(intensity_per_activity, 4),
+        "total_avoided_emissions_kgco2e": total_co2_saved,
+        "pct_footprint_offset": round((total_co2_saved / max(1.0, baseline_emissions)) * 100.0, 2),
+        "total_projected_operational_savings_usd": total_usd_saved,
+        "breakdown": [
+            {
+                "lever": "FEFO Stock Rotation & Expiry Prevention",
+                "avoided_kgco2e": fefo_co2_saved,
+                "projected_savings_usd": fefo_usd_saved,
+                "mechanism": "28% reduction in clinical pharmaceutical/supply disposal & replacement manufacturing.",
+            },
+            {
+                "lever": "Dual-Sourcing & Consolidated PO Scheduling",
+                "avoided_kgco2e": freight_co2_saved,
+                "projected_savings_usd": po_usd_saved,
+                "mechanism": "Eliminates emergency air-freight replenishment runs caused by single-vendor delays.",
+            },
+            {
+                "lever": "0.5-Day ALOS Turnaround Efficiency",
+                "avoided_kgco2e": bed_twin_co2_saved,
+                "projected_savings_usd": bed_twin_usd_saved,
+                "mechanism": "1,450 avoidable inpatient bed-days averted at 3.96 kgCO2e/patient-activity intensity.",
+            },
+        ],
+        "boundary_disclosure": env_sum.get(
+            "footprint_boundary_statement",
+            "Partial operational emissions covering ONLY included categories with documented emission factors.",
+        ),
+    }
