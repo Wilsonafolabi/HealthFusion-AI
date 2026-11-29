@@ -890,8 +890,16 @@ def get_closed_loop_carbon_impact() -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
     req_data = payload or {}
-    audience = str(req_data.get("audience") or "Health System Executive Board")
-    focus_area = str(req_data.get("focus") or "Capacity, Supply Resilience, Wastage & Governance")
+    audience = str(
+        req_data.get("target_audience")
+        or req_data.get("audience")
+        or "Health System Executive Board"
+    )
+    country_iso3 = str(req_data.get("country_iso3") or "").strip().upper()
+    focus_area = str(
+        req_data.get("focus")
+        or (f"{country_iso3} Capacity, Supply Resilience, Wastage & Governance" if country_iso3 else "Capacity, Supply Resilience, Wastage & Governance")
+    )
 
     from src.config import SYNTHETIC_DATA_DISCLOSURE, get_settings
     from src.reporting.board_report import generate_board_executive_report
@@ -900,12 +908,34 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
     base_report = generate_board_executive_report(save_outputs=False)
     now_utc = datetime.now(timezone.utc).isoformat()
 
+    country_context = ""
+    if country_iso3:
+        hri_cnt = _read_csv(OUTPUTS_DIR / "tables" / "hri_countries_2024q4.csv")
+        fc_rows = _read_csv(OUTPUTS_DIR / "tables" / "ml_forecasts_2025q1.csv")
+        c_match = [r for r in hri_cnt if str(r.get("iso3", "")).upper() == country_iso3]
+        f_match = [r for r in fc_rows if str(r.get("iso3", "")).upper() == country_iso3]
+        if c_match:
+            cm = c_match[0]
+            mean_icu_25 = round(sum(_safe_float(x.get("pred_icu_occupancy_pct", 0)) for x in f_match) / max(1, len(f_match)), 2)
+            mean_wait_25 = round(sum(_safe_float(x.get("pred_elective_wait_weeks", 0)) for x in f_match) / max(1, len(f_match)), 2)
+            country_context = (
+                f"
+
+### Country Focus: {cm.get('country_name', country_iso3)} ({country_iso3})
+"
+                f"- **2024 Q4 3-Pillar CES HRI Score:** {cm.get('hri_3p_ces_score')} (Rank #{cm.get('country_rank_3p')} of 32)
+"
+                f"- **Regional Systems Monitored:** {cm.get('n_systems')} | **2025 Q1 Mean Forecast ICU:** {mean_icu_25}% | **2025 Q1 Mean Elective Wait:** {mean_wait_25} wks
+"
+            )
+
     base_md = (
         base_report.get("report_markdown")
         or base_report.get("markdown")
         or base_report.get("executive_summary")
         or ""
-    )
+    ) + country_context
+
     summary_text = (
         base_report.get("executive_summary")
         or "Integrated 2018–2024 diagnostic surveillance, 2025 Q1 ML forecasts, supply-chain runway alerts, and governance audit status."
@@ -920,15 +950,23 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
             from src.ai.groq_client import get_groq_client
             client = get_groq_client()
             prompt = (
-                f"Audience: {audience}\nFocus: {focus_area}\n\n"
-                "Synthesize a concise, executive-ready healthcare operations board brief from the verified analytics below. "
-                "Preserve exact numbers and include the synthetic data disclosure.\n\n"
+                f"Target Audience: {audience}
+"
+                f"Country Scope: {country_iso3 or 'All 32 Countries / 212 Systems'}
+"
+                f"Focus: {focus_area}
+
+"
+                "Synthesize a concise, executive-ready healthcare operations brief tailored specifically to the Target Audience "
+                "and Country Scope above using ONLY the verified analytics below. Include concrete action items and preserve the synthetic data disclosure.
+
+"
                 f"{base_md[:6000]}"
             )
             resp = client.chat.completions.create(
                 model=settings.groq_model,
                 messages=[
-                    {"role": "system", "content": "You are an executive healthcare operations analyst. Ground all numbers strictly in the provided report."},
+                    {"role": "system", "content": "You are an executive healthcare operations analyst. Ground all numbers strictly in the provided analytics."},
                     {"role": "user", "content": prompt},
                 ],
                 temperature=0.15,
@@ -941,23 +979,20 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         except Exception:
             pass
 
-    if not report_md:
-        report_md = (
-            f"# HealthResilience AI — Executive Operations Brief\n"
-            f"**Generated (UTC):** {now_utc} | **Audience:** {audience} | **Focus:** {focus_area}\n\n"
-            f"## Executive Summary\n{summary_text}\n\n"
-            f"> {SYNTHETIC_DATA_DISCLOSURE}\n"
-        )
-
     return {
         "title": f"HealthResilience AI Executive Brief — {focus_area}",
         "generated_at_utc": now_utc,
         "audience": audience,
+        "target_audience": audience,
+        "country_iso3": country_iso3 or None,
         "focus": focus_area,
         "generation_mode": generation_mode,
         "model_used": model_used,
         "executive_summary": summary_text,
         "report_markdown": report_md,
+        "brief_markdown": report_md,
+        "report_body": report_md,
+        "content": report_md,
         "markdown": report_md,
         "key_findings": base_report.get("key_findings", []),
         "recommendations": base_report.get("recommendations", []),
