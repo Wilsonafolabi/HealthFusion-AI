@@ -62,6 +62,7 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [alertDrawerOpen, setAlertDrawerOpen] = useState(false);
   const [alertFeed, setAlertFeed] = useState<any>(null);
+  const [dispatchingId, setDispatchingId] = useState<string | null>(null);
   const [activePage, setActivePage] = useState<string>("landing");
   const demoStep = DEMO_PATH.find((step) => step.id === activePage);
 
@@ -158,16 +159,38 @@ export default function App() {
                   <div className="mt-2 flex items-center gap-2">
                     <button
                       type="button"
+                      disabled={dispatchingId === a.alert_id}
                       onClick={async () => {
-                        await apiPost(`/api/intelligence/alerts/${encodeURIComponent(a.alert_id)}/notify`, {
-                          channel: "Clinical Ops Pager + Email",
-                          recipient: "Regional Duty Officer",
-                        });
-                        refreshAlertFeed();
+                        setDispatchingId(a.alert_id);
+                        try {
+                          await apiPost(`/api/intelligence/alerts/${encodeURIComponent(a.alert_id)}/notify`, {
+                            channel: "Clinical Ops Pager + Email",
+                            recipient: "Regional Duty Officer",
+                          });
+                          setAlertFeed((prev: any) => {
+                            if (!prev) return prev;
+                            const remaining = (prev.alerts || []).filter((item: any) => item.alert_id !== a.alert_id);
+                            return {
+                              ...prev,
+                              alerts: remaining,
+                              summary: {
+                                ...prev.summary,
+                                total_alerts: Math.max(0, (prev.summary?.total_alerts ?? remaining.length + 1) - 1),
+                                critical_count:
+                                  a.severity === "Critical"
+                                    ? Math.max(0, (prev.summary?.critical_count ?? 1) - 1)
+                                    : prev.summary?.critical_count ?? 0,
+                              },
+                            };
+                          });
+                          refreshAlertFeed();
+                        } finally {
+                          setDispatchingId(null);
+                        }
                       }}
-                      className="rounded bg-teal-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-teal-800"
+                      className="rounded bg-teal-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-teal-800 disabled:opacity-50"
                     >
-                      Dispatch Alert
+                      {dispatchingId === a.alert_id ? "Dispatching..." : "Dispatch Alert"}
                     </button>
                   </div>
                 </div>

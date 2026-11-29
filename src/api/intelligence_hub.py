@@ -164,17 +164,19 @@ def get_early_warning_alerts(country_iso3: Optional[str] = None) -> Dict[str, An
 
     alerts.sort(key=lambda a: (0 if a["severity"] == "Critical" else 1, a["system_code"]))
     hospital_risk_tracker.sort(key=lambda h: h["composite_risk_score"], reverse=True)
+    active_alerts = [a for a in alerts if a["alert_id"] not in _ACKNOWLEDGED_IDS]
 
     return {
         "summary": {
-            "total_alerts": len(alerts),
-            "critical_count": sum(1 for a in alerts if a["severity"] == "Critical"),
-            "warning_count": sum(1 for a in alerts if a["severity"] == "Warning"),
+            "total_alerts": len(active_alerts),
+            "critical_count": sum(1 for a in active_alerts if a["severity"] == "Critical"),
+            "warning_count": sum(1 for a in active_alerts if a["severity"] == "Warning"),
+            "dispatched_count": len(_ACKNOWLEDGED_IDS),
             "systems_monitored": len(hospital_risk_tracker),
             "critical_systems": sum(1 for h in hospital_risk_tracker if h["risk_tier"] == "Critical"),
             "warning_systems": sum(1 for h in hospital_risk_tracker if h["risk_tier"] == "Warning"),
         },
-        "alerts": alerts,
+        "alerts": active_alerts,
         "hospital_risk_tracker": hospital_risk_tracker,
         "recent_notifications": _DISPATCH_LOG[-12:][::-1],
         "disclosure": "Simulated early-warning alerts & dispatches grounded in synthetic case-study panel and sample operational schemas.",
@@ -199,6 +201,7 @@ def dispatch_mock_notification(alert_id: str, req: NotifyRequest) -> Dict[str, A
         "sent_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
     }
     _DISPATCH_LOG.append(event)
+    _ACKNOWLEDGED_IDS.add(alert_id)
     return {"status": "ok", "notification": event}
 
 
