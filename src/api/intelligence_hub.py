@@ -901,7 +901,7 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         or req_data.get("audience")
         or "Health System Executive Board"
     )
-    country_iso3 = str(req_data.get("country_iso3") or "").strip().upper()
+    country_iso3 = str(req_data.get("focus_country") or req_data.get("country_iso3") or "").strip().upper()
     focus_area = str(
         req_data.get("focus")
         or (f"{country_iso3} Capacity, Supply Resilience, Wastage & Governance" if country_iso3 else "Capacity, Supply Resilience, Wastage & Governance")
@@ -1053,6 +1053,7 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         "generation_mode": generation_mode,
         "model_used": model_used,
         "executive_summary": summary_text,
+        "markdown_report": report_md,
         "report_markdown": report_md,
         "brief_markdown": report_md,
         "executive_brief": report_md,

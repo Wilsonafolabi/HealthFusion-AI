@@ -147,7 +147,7 @@ export function EarlyWarningCentrePage({
   };
 
   const downloadTextFile = (filename: string, content: string) => {
-    const blob = new Blob([String((content as any)?.report_markdown || (content as any)?.markdown || (content as any)?.executive_brief || (content as any)?.report_text || (content as any)?.brief || (content as any)?.content || (content as any)?.executive_summary || JSON.stringify(content, null, 2))], { type: "text/plain;charset=utf-8" });
+    const blob = new Blob([String(content || "")], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -541,7 +541,7 @@ export function EarlyWarningCentrePage({
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => downloadTextFile("HealthResilience_Executive_Brief.md", reportResult.markdown_report)}
+                    onClick={() => downloadTextFile("HealthResilience_Executive_Brief.md", reportResult.markdown_report || reportResult.report_markdown || reportResult.executive_summary || "")}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
                   >
                     <Download size={14} /> Download .MD
@@ -556,13 +556,9 @@ export function EarlyWarningCentrePage({
                 </div>
               </div>
               <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-800">
-                {reportResult.markdown_report}
+                {reportResult.markdown_report || reportResult.report_markdown || reportResult.executive_summary}
               </pre>
-            
-          <div id="hr-exec-brief-body" className="mt-4 max-h-[500px] overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-[#f8faf8] p-4 font-sans text-sm leading-relaxed text-slate-800">
-            {String((reportResult as any)?.report_markdown || (reportResult as any)?.brief_markdown || (reportResult as any)?.executive_brief || (reportResult as any)?.markdown || (reportResult as any)?.content || (reportResult as any)?.executive_summary || JSON.stringify(reportResult, null, 2))}
-          </div>
-        </div>
+            </div>
           )}
         </div>
       )}
