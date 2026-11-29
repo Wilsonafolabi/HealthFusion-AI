@@ -2,16 +2,16 @@
 const RENDER_BACKEND_FALLBACK = "https://healthresilience-ai.onrender.com";
 
 async function fetchWithRenderFallback(path: string, init?: RequestInit): Promise<Response> {
-  const res = await fetch(path, init);
   if (
     path.startsWith("/api/") &&
-    [502, 503, 504].includes(res.status) &&
     typeof window !== "undefined" &&
+    !window.location.hostname.includes("localhost") &&
+    !window.location.hostname.includes("127.0.0.1") &&
     !window.location.origin.includes("onrender.com")
   ) {
     return fetch(`${RENDER_BACKEND_FALLBACK}${path}`, init);
   }
-  return res;
+  return fetch(path, init);
 }
 
 export async function apiGet<T = any>(path: string): Promise<T> {
