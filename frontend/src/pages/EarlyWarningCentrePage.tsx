@@ -147,7 +147,7 @@ export function EarlyWarningCentrePage({
   };
 
   const downloadTextFile = (filename: string, content: string) => {
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const blob = new Blob([String((content as any)?.report_markdown || (content as any)?.markdown || (content as any)?.executive_brief || (content as any)?.report_text || (content as any)?.brief || (content as any)?.content || (content as any)?.executive_summary || JSON.stringify(content, null, 2))], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
