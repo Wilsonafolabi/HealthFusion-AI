@@ -889,6 +889,12 @@ def get_closed_loop_carbon_impact() -> Dict[str, Any]:
 # 2. AUTOMATED AI EXECUTIVE REPORT GENERATOR (POST + GET)
 # ---------------------------------------------------------------------------
 def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    import pandas as pd
+    from src.config import SYNTHETIC_DATA_DISCLOSURE, get_settings
+    from src.ml.drift import evaluate_model_drift
+    from src.reporting.board_report import generate_board_executive_report
+    from src.verification.audit_store import query_audit_events
+
     req_data = payload or {}
     audience = str(
         req_data.get("target_audience")
@@ -901,49 +907,101 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         or (f"{country_iso3} Capacity, Supply Resilience, Wastage & Governance" if country_iso3 else "Capacity, Supply Resilience, Wastage & Governance")
     )
 
-    from src.config import SYNTHETIC_DATA_DISCLOSURE, get_settings
-    from src.reporting.board_report import generate_board_executive_report
-
     settings = get_settings()
     base_report = generate_board_executive_report(save_outputs=False)
     now_utc = datetime.now(timezone.utc).isoformat()
 
-    country_context = ""
+    # Extract markdown from whichever string key generate_board_executive_report populates
+    extracted_md = (
+        base_report.get("report_markdown")
+        or base_report.get("markdown_report")
+        or base_report.get("markdown")
+        or next(
+            (v for v in base_report.values() if isinstance(v, str) and len(v) > 250 and "#" in v),
+            "",
+        )
+    )
+
+    tdir = settings.outputs_tables_dir
+    hri_cnt = pd.read_csv(tdir / "hri_countries_2024q4.csv")
+    fc_df = pd.read_csv(tdir / "ml_forecasts_2025q1.csv")
+    drift_info = evaluate_model_drift()
+    audit_events = query_audit_events(limit=25)
+
+    high_strain_count = int((fc_df["pred_icu_high_strain_prob"] >= 0.35).sum())
+    mean_icu_2025 = round(float(fc_df["pred_icu_occupancy_pct"].mean()), 2)
+    mean_wait_2025 = round(float(fc_df["pred_elective_wait_weeks"].mean()), 2)
+
+    country_section = ""
     if country_iso3:
-        hri_cnt = _read_csv(OUTPUTS_DIR / "tables" / "hri_countries_2024q4.csv")
-        fc_rows = _read_csv(OUTPUTS_DIR / "tables" / "ml_forecasts_2025q1.csv")
-        c_match = [r for r in hri_cnt if str(r.get("iso3", "")).upper() == country_iso3]
-        f_match = [r for r in fc_rows if str(r.get("iso3", "")).upper() == country_iso3]
-        if c_match:
-            cm = c_match[0]
-            mean_icu_25 = round(sum(_safe_float(x.get("pred_icu_occupancy_pct", 0)) for x in f_match) / max(1, len(f_match)), 2)
-            mean_wait_25 = round(sum(_safe_float(x.get("pred_elective_wait_weeks", 0)) for x in f_match) / max(1, len(f_match)), 2)
-            country_context = (
+        c_sub = hri_cnt.loc[hri_cnt["iso3"].str.upper() == country_iso3]
+        f_sub = fc_df.loc[fc_df["iso3"].str.upper() == country_iso3]
+        if not c_sub.empty:
+            crow = c_sub.iloc[0]
+            c_icu = round(float(f_sub["pred_icu_occupancy_pct"].mean()), 2) if not f_sub.empty else mean_icu_2025
+            c_wait = round(float(f_sub["pred_elective_wait_weeks"].mean()), 2) if not f_sub.empty else mean_wait_2025
+            c_high = int((f_sub["pred_icu_high_strain_prob"] >= 0.35).sum()) if not f_sub.empty else 0
+            country_section = (
                 f"
 
-### Country Focus: {cm.get('country_name', country_iso3)} ({country_iso3})
+## Country-Specific Intelligence: {crow['country_name']} ({country_iso3})
 "
-                f"- **2024 Q4 3-Pillar CES HRI Score:** {cm.get('hri_3p_ces_score')} (Rank #{cm.get('country_rank_3p')} of 32)
+                f"- **2024 Q4 3-Pillar CES HRI Score:** {round(float(crow['hri_3p_ces_score']), 2)} "
+                f"(Rank #{int(crow['country_rank_3p'])} of 32)
 "
-                f"- **Regional Systems Monitored:** {cm.get('n_systems')} | **2025 Q1 Mean Forecast ICU:** {mean_icu_25}% | **2025 Q1 Mean Elective Wait:** {mean_wait_25} wks
+                f"- **Regional Systems Monitored:** {int(crow['n_systems'])} systems
+"
+                f"- **2025 Q1 Forecast Mean ICU Occupancy:** {c_icu}% | **Mean Elective Wait:** {c_wait} weeks
+"
+                f"- **2025 Q1 Elevated/High ICU Strain Systems:** {c_high} of {len(f_sub)}
 "
             )
 
-    base_md = (
-        base_report.get("report_markdown")
-        or base_report.get("markdown")
-        or base_report.get("executive_summary")
-        or ""
-    ) + country_context
+    structured_brief = (
+        f"# HealthResilience AI — Executive Operations Brief
+"
+        f"**Generated (UTC):** {now_utc} | **Target Audience:** {audience} | **Scope:** {country_iso3 or 'Global (32 Countries / 212 Systems)'}
 
-    summary_text = (
-        base_report.get("executive_summary")
-        or "Integrated 2018–2024 diagnostic surveillance, 2025 Q1 ML forecasts, supply-chain runway alerts, and governance audit status."
+"
+        f"## 1. Surveillance & 2025 Q1 Predictive Outlook
+"
+        f"- **Panel Coverage:** 5,936 quarterly records (2018 Q1–2024 Q4) and 1,484 annual workforce records across 32 countries and 212 regional systems.
+"
+        f"- **Pandemic Shock Baseline:** Paired acute-phase ICU occupancy rose +9.51 pp; 2021 elective waits exceeded 2019 in 32/32 countries; workforce burnout peaked at 72.26 in 2022.
+"
+        f"- **2025 Q1 ML Forecast Summary:** Mean predicted ICU occupancy is **{mean_icu_2025}%**, mean predicted elective wait is **{mean_wait_2025} weeks**, and **{high_strain_count} of 212 systems** show elevated/high ICU strain risk.
+"
+        f"{country_section}
+"
+        f"## 2. Prescriptive Supply, Procurement & Wastage Actions
+"
+        f"- **Supply Availability & Shortage Runway:** Reconcile opening/received/consumed/closing stock and trigger replenishment alerts when runway falls below supplier lead time + 14-day surge buffer.
+"
+        f"- **Procurement & Dual-Sourcing:** Split single-vendor orders (baseline HHI 3,699) into 70%/30% primary/secondary allocations to reduce concentration below HHI 2,500.
+"
+        f"- **Avoidable Wastage Prevention:** Enforce First-Expired-First-Out (FEFO) inter-ward rotation on slow-moving stock (>22 days cover) and 60-day expiry alerts.
+
+"
+        f"## 3. ML Governance, Drift & JEV Audit Status
+"
+        f"- **Model Fleet Status:** Models A & C active; Model B human-review gated (0.47% test positive rate); Model D annual burnout demoted to advisory-only.
+"
+        f"- **Live PSI Drift Monitoring:** Evaluated across {len(drift_info.get('models', []))} models with automatic retraining disabled.
+"
+        f"- **Persistent Governance Audit Trail:** {len(audit_events)} persisted governance event(s) logged with SHA-256 evidence digests.
+
+"
+        f"> **Disclosure:** {SYNTHETIC_DATA_DISCLOSURE}
+"
     )
+
+    analytics_source = (extracted_md + "
+
+" + structured_brief) if extracted_md else structured_brief
 
     generation_mode = "deterministic_analytics_synthesis"
     model_used = "deterministic-board-synthesizer"
-    report_md = base_md
+    report_md = structured_brief
 
     if settings.has_groq_key:
         try:
@@ -957,27 +1015,33 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
                 f"Focus: {focus_area}
 
 "
-                "Synthesize a concise, executive-ready healthcare operations brief tailored specifically to the Target Audience "
-                "and Country Scope above using ONLY the verified analytics below. Include concrete action items and preserve the synthetic data disclosure.
+                "Write a concise, executive-ready healthcare operations brief tailored to the Target Audience and Country Scope "
+                "using ONLY the verified metrics below. Include clear Markdown headings, bullet points with exact numbers, "
+                "prioritized actions, and the synthetic data disclosure at the end.
 
 "
-                f"{base_md[:6000]}"
+                f"{analytics_source[:6500]}"
             )
             resp = client.chat.completions.create(
                 model=settings.groq_model,
                 messages=[
-                    {"role": "system", "content": "You are an executive healthcare operations analyst. Ground all numbers strictly in the provided analytics."},
+                    {"role": "system", "content": "You are an executive healthcare operations analyst. Ground every number strictly in the supplied analytics."},
                     {"role": "user", "content": prompt},
                 ],
                 temperature=0.15,
             )
             ai_text = str(resp.choices[0].message.content or "").strip()
-            if ai_text:
+            if len(ai_text) >= 250 and "need the specific analytics" not in ai_text.lower():
                 report_md = ai_text
                 generation_mode = "groq_llm_grounded"
                 model_used = settings.groq_model
         except Exception:
             pass
+
+    summary_text = (
+        base_report.get("executive_summary")
+        or f"2025 Q1 forecast: {mean_icu_2025}% mean ICU occupancy, {mean_wait_2025} wks elective wait, {high_strain_count} elevated/high strain systems."
+    )
 
     return {
         "title": f"HealthResilience AI Executive Brief — {focus_area}",
@@ -990,13 +1054,12 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         "model_used": model_used,
         "executive_summary": summary_text,
         "report_markdown": report_md,
+        "brief_markdown": report_md,
         "executive_brief": report_md,
         "report_text": report_md,
         "brief": report_md,
-        "text": report_md,
-        "brief_markdown": report_md,
-        "report_body": report_md,
         "content": report_md,
+        "text": report_md,
         "markdown": report_md,
         "key_findings": base_report.get("key_findings", []),
         "recommendations": base_report.get("recommendations", []),
