@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Body
 from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -872,3 +872,94 @@ def get_closed_loop_carbon_impact() -> Dict[str, Any]:
             "Partial operational emissions covering ONLY included categories with documented emission factors.",
         ),
     }
+
+
+
+# ---------------------------------------------------------------------------
+# 2. AUTOMATED AI EXECUTIVE REPORT GENERATOR (POST + GET)
+# ---------------------------------------------------------------------------
+def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    req_data = payload or {}
+    audience = str(req_data.get("audience") or "Health System Executive Board")
+    focus_area = str(req_data.get("focus") or "Capacity, Supply Resilience, Wastage & Governance")
+
+    from src.config import SYNTHETIC_DATA_DISCLOSURE, get_settings
+    from src.reporting.board_report import generate_board_executive_report
+
+    settings = get_settings()
+    base_report = generate_board_executive_report(save_outputs=False)
+    now_utc = datetime.now(timezone.utc).isoformat()
+
+    base_md = (
+        base_report.get("report_markdown")
+        or base_report.get("markdown")
+        or base_report.get("executive_summary")
+        or ""
+    )
+    summary_text = (
+        base_report.get("executive_summary")
+        or "Integrated 2018–2024 diagnostic surveillance, 2025 Q1 ML forecasts, supply-chain runway alerts, and governance audit status."
+    )
+
+    generation_mode = "deterministic_analytics_synthesis"
+    model_used = "deterministic-board-synthesizer"
+    report_md = base_md
+
+    if settings.has_groq_key:
+        try:
+            from src.ai.groq_client import get_groq_client
+            client = get_groq_client()
+            prompt = (
+                f"Audience: {audience}\nFocus: {focus_area}\n\n"
+                "Synthesize a concise, executive-ready healthcare operations board brief from the verified analytics below. "
+                "Preserve exact numbers and include the synthetic data disclosure.\n\n"
+                f"{base_md[:6000]}"
+            )
+            resp = client.chat.completions.create(
+                model=settings.groq_model,
+                messages=[
+                    {"role": "system", "content": "You are an executive healthcare operations analyst. Ground all numbers strictly in the provided report."},
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.15,
+            )
+            ai_text = str(resp.choices[0].message.content or "").strip()
+            if ai_text:
+                report_md = ai_text
+                generation_mode = "groq_llm_grounded"
+                model_used = settings.groq_model
+        except Exception:
+            pass
+
+    if not report_md:
+        report_md = (
+            f"# HealthResilience AI — Executive Operations Brief\n"
+            f"**Generated (UTC):** {now_utc} | **Audience:** {audience} | **Focus:** {focus_area}\n\n"
+            f"## Executive Summary\n{summary_text}\n\n"
+            f"> {SYNTHETIC_DATA_DISCLOSURE}\n"
+        )
+
+    return {
+        "title": f"HealthResilience AI Executive Brief — {focus_area}",
+        "generated_at_utc": now_utc,
+        "audience": audience,
+        "focus": focus_area,
+        "generation_mode": generation_mode,
+        "model_used": model_used,
+        "executive_summary": summary_text,
+        "report_markdown": report_md,
+        "markdown": report_md,
+        "key_findings": base_report.get("key_findings", []),
+        "recommendations": base_report.get("recommendations", []),
+        "synthetic_data_disclosure": SYNTHETIC_DATA_DISCLOSURE,
+    }
+
+
+@router.post("/executive-report")
+def post_executive_report(payload: Dict[str, Any] = Body(default_factory=dict)) -> Dict[str, Any]:
+    return _build_executive_report_payload(payload)
+
+
+@router.get("/executive-report")
+def get_executive_report() -> Dict[str, Any]:
+    return _build_executive_report_payload({})

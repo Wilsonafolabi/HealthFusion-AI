@@ -234,3 +234,14 @@ def test_audit_reports_and_drift_endpoints_return_persistent_records() -> None:
     assert "dossiers" in audit_body
     assert audit_body["total_persisted_events"] >= 1
 
+
+
+def test_executive_report_endpoint_post_and_get() -> None:
+    client = TestClient(app)
+    r_post = client.post("/api/intelligence/executive-report", json={"audience": "Board", "focus": "Surge & Supply"})
+    assert r_post.status_code == 200
+    body = r_post.json()
+    assert "report_markdown" in body and len(body["report_markdown"]) > 50
+
+    r_get = client.get("/api/intelligence/executive-report")
+    assert r_get.status_code == 200
