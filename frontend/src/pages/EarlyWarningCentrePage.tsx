@@ -785,7 +785,7 @@ export function EarlyWarningCentrePage({
                   {(driftData?.models || []).map((m: any) => (
                     <tr key={m.model_id}>
                       <td className="py-2.5 pr-3 font-bold text-slate-900">{m.model_id}</td>
-                      <td className="py-2.5 pr-3">{m.algorithm}</td>
+                      <td className="py-2.5 pr-3">{m.algorithm || m.selected_algorithm || 'Trained Estimator'}</td>
                       <td className="py-2.5 pr-3">{m.held_out_metric}</td>
                       <td className="py-2.5 pr-3 font-bold">{m.psi_drift_score}</td>
                       <td className="py-2.5 pr-3">

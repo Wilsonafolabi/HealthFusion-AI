@@ -516,26 +516,36 @@ def get_audit_reports(
         bundle = get_linked_decision_bundle(root_id)
         primary_ev = bundle["jev_verdicts"][0] if bundle["jev_verdicts"] else ev
         full_rec = primary_ev.get("full_record", {})
+        human_stat = (
+            bundle["human_decisions"][0]["verification_status"]
+            if bundle["human_decisions"]
+            else "PENDING_ADMINISTRATOR_REVIEW"
+        )
+        strat_used = full_rec.get("strategy_used") or full_rec.get("decision_type") or primary_ev.get("record_type")
+        sha_val = primary_ev.get("evidence_sha256") or ""
+
         dossiers.append(
             {
                 "decision_id": root_id,
                 "verified_at_utc": primary_ev.get("recorded_at_utc"),
                 "record_type": primary_ev.get("record_type"),
+                "target": primary_ev.get("target_id") or "SYSTEM",
                 "target_id": primary_ev.get("target_id") or "SYSTEM",
                 "target_name": primary_ev.get("target_name") or primary_ev.get("target_id") or "HealthResilience System",
+                "strategy": strat_used,
+                "strategy_used": strat_used,
                 "decision_type": full_rec.get("decision_type", primary_ev.get("record_type")),
                 "proposed_intervention": full_rec.get("proposed_intervention", json.dumps(primary_ev.get("output_summary", {}))[:140]),
+                "jev_status": bundle["primary_verification_status"],
                 "verification_status": bundle["primary_verification_status"],
                 "is_verified": bundle["is_verified"],
                 "jev_service_available": primary_ev.get("jev_service_available", False),
-                "human_approval_status": (
-                    bundle["human_decisions"][0]["verification_status"]
-                    if bundle["human_decisions"]
-                    else "PENDING_ADMINISTRATOR_REVIEW"
-                ),
+                "human_sign_off": human_stat,
+                "human_approval_status": human_stat,
                 "responsible_actor": primary_ev.get("responsible_actor"),
                 "linked_events_count": bundle["total_linked_events"],
-                "evidence_sha256": primary_ev.get("evidence_sha256"),
+                "sha256": sha_val,
+                "evidence_sha256": sha_val,
                 "hash_integrity_note": primary_ev.get("hash_integrity_note"),
                 "deterministic_precheck_flags": full_rec.get("deterministic_precheck_flags", []),
                 "failed_checks": full_rec.get("failed_checks", []),
