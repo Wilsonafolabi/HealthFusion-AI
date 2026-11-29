@@ -1,5 +1,6 @@
 from __future__ import annotations
 from src.api.challenge_gap_routes import challenge_gap_router
+from src.api.intelligence_hub import router as intelligence_router
 
 import json
 import math
@@ -492,6 +493,7 @@ def api_reporting_board_report() -> dict[str, Any]:
 
 
 app.include_router(challenge_gap_router)
+app.include_router(intelligence_router)
 
 # --- Serve Built React Frontend if Present ---
 
