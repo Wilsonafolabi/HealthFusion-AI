@@ -60,9 +60,9 @@ export function ProcurementWastePage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Procurement & Avoidable Wastage Intelligence</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Procurement & waste</h1>
         <p className="text-sm text-slate-600">
-          Evaluates purchase-order delivery performance, supplier concentration, expired/damaged stock, and audited financial wastage.
+          Explore delivery delays, supplier concentration, and stock lost to expiry or damage from uploaded records.
         </p>
       </div>
 

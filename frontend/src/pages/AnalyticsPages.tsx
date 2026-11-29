@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
@@ -16,6 +18,7 @@ import {
 import { Download } from "lucide-react";
 import { apiGet, num, pickNum } from "../lib/api";
 import { DisclosureBanner, EvidenceTag, KpiCard, LoadingState } from "../components/UiBlocks";
+import landingData from "../data/landing.json";
 
 /* ================= PAGE 1: EXECUTIVE OVERVIEW ================= */
 export function ExecutiveOverviewPage({ onNavigate }: { onNavigate: (page: string) => void }) {
@@ -30,7 +33,6 @@ export function ExecutiveOverviewPage({ onNavigate }: { onNavigate: (page: strin
 
   if (err) return <DisclosureBanner text={err} tone="warning" />;
   if (!data) return <LoadingState />;
-
   const k = data.kpis;
   const downloadBrief = () => {
     if (!brief?.markdown_report) return;
@@ -42,132 +44,24 @@ export function ExecutiveOverviewPage({ onNavigate }: { onNavigate: (page: strin
     URL.revokeObjectURL(url);
   };
 
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Executive Overview</h1>
-          <p className="text-sm text-slate-600">
-            End-to-end operational surveillance, predictive strain forecasting, resilience scoring, and verified resource allocation across {k.countries_count} countries and {k.systems_count} regional health systems.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={downloadBrief}
-            disabled={!brief?.markdown_report}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-50"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Download board brief
-          </button>
-          <EvidenceTag kind="OBSERVED" />
-          <EvidenceTag kind="ML_FORECAST" />
-        </div>
-      </div>
+  return <div className="dashboard-page space-y-6">
+    <div className="dashboard-page-head"><div><span className="dashboard-kicker">OVERVIEW / 2024 Q4 SNAPSHOT</span><h1>Health systems at a glance</h1><p>Capacity, recovery and resilience across {k.countries_count} countries and {k.systems_count} regional systems.</p></div><button type="button" onClick={downloadBrief} disabled={!brief?.markdown_report} className="dashboard-export"><Download size={15} /> Download board brief</button></div>
+    <div className="dashboard-context"><span>DATA WINDOW <strong>2018 Q1 — 2024 Q4</strong></span><span>FORECAST <strong>2025 Q1</strong></span><span className="dashboard-synthetic">SYNTHETIC CASE STUDY</span></div>
 
-      <DisclosureBanner text={data.disclosures?.synthetic_data || ""} />
-
-      {brief?.headline_findings?.length > 0 && (
-        <section className="border-y border-slate-200 py-5">
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h2 className="text-base font-bold text-slate-900">Board Readout</h2>
-              <p className="text-xs text-slate-500">Measured findings first; recommendations are decision options, not causal claims.</p>
-            </div>
-            <span className="text-[11px] font-semibold uppercase text-amber-700">Synthetic scenario data</span>
-          </div>
-          <ol className="divide-y divide-slate-200">
-            {brief.headline_findings.map((finding: any, index: number) => (
-              <li key={finding.title} className="grid gap-2 py-3 md:grid-cols-[2rem_minmax(0,1fr)]">
-                <span className="font-mono text-sm font-bold text-teal-700">0{index + 1}</span>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">{finding.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{finding.evidence}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-800"><strong>Board action:</strong> {finding.recommendation}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard label="Coverage & Scale" value={`${k.countries_count} / ${k.systems_count}`} subtext={`${k.quarterly_records.toLocaleString()} quarterly • ${k.annual_workforce_records.toLocaleString()} annual WF`} accent="teal" />
-        <KpiCard label="2024 Q4 Mean ICU Occupancy" value={`${num(k.mean_icu_occupancy_2024q4)}%`} subtext={`Mean ED 4-hr: ${num(k.mean_ed_4hr_2024q4)}%`} accent="blue" />
-        <KpiCard label="2024 Q4 Mean Elective Wait" value={`${num(k.mean_elective_wait_2024q4)} wks`} subtext={`Mean Burnout Index: ${num(k.mean_burnout_2024q4)}`} accent="amber" />
-        <KpiCard label="2025 Q1 Elevated Strain Risk" value={`${k.systems_high_or_elevated_strain_2025q1} systems`} subtext={`${k.systems_critical_hri_tier} in Critical HRI Tier (<45)`} accent="rose" />
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900">Pandemic Phase Trajectory (2018 Q1 – 2024 Q4)</h2>
-          <p className="mb-4 text-xs text-slate-500">Country-equal phase means. Metrics retain their own units for direct reading.</p>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[34rem] text-left text-xs">
-              <thead className="border-b border-slate-200 text-[10px] uppercase text-slate-500">
-                <tr>
-                  <th className="py-2 pr-3">Phase</th>
-                  <th className="px-3 py-2 text-right">ICU occupancy %</th>
-                  <th className="px-3 py-2 text-right">ED within 4h %</th>
-                  <th className="pl-3 py-2 text-right">Elective wait weeks</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {(data.pandemic_phase_summary || []).map((row: any) => (
-                  <tr key={row.pandemic_phase}>
-                    <th className="py-3 pr-3 font-semibold text-slate-800">{row.pandemic_phase}</th>
-                    <td className="px-3 py-3 text-right tabular-nums">{num(pickNum(row, ["mean_icu_occupancy_pct", "icu_occupancy_pct"]))}</td>
-                    <td className="px-3 py-3 text-right tabular-nums">{num(pickNum(row, ["mean_ed_4hr_pct", "ed_4hr_pct"]))}</td>
-                    <td className="pl-3 py-3 text-right tabular-nums">{num(pickNum(row, ["mean_elective_wait_weeks", "elective_wait_weeks"]))}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-bold text-slate-900">2024 Q4 Resilience Extremes (3-Pillar CES HRI)</h2>
-              <p className="text-xs text-slate-500">Top 5 vs Bottom 5 countries (proposed decision-support index, non-WHO).</p>
-            </div>
-            <button
-              onClick={() => onNavigate("workbench")}
-              className="rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
-            >
-              Open Decision Workbench →
-            </button>
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <div className="mb-2 text-xs font-bold uppercase text-teal-700">Highest Resilience (Top 5)</div>
-              <div className="space-y-1.5">
-                {(data.top_countries_hri || []).slice(0, 5).map((c: any) => (
-                  <div key={c.iso3} className="flex items-center justify-between rounded-lg bg-teal-50/70 px-3 py-1.5 text-xs">
-                    <span className="font-medium text-slate-800">#{c.country_rank_3p} {c.country_name}</span>
-                    <span className="font-bold text-teal-800">{num(c.hri_3p_ces_score)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <div className="mb-2 text-xs font-bold uppercase text-rose-700">Highest Priority Need (Bottom 5)</div>
-              <div className="space-y-1.5">
-                {(data.bottom_countries_hri || []).slice(-5).reverse().map((c: any) => (
-                  <div key={c.iso3} className="flex items-center justify-between rounded-lg bg-rose-50/70 px-3 py-1.5 text-xs">
-                    <span className="font-medium text-slate-800">#{c.country_rank_3p} {c.country_name}</span>
-                    <span className="font-bold text-rose-800">{num(c.hri_3p_ces_score)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div className="dashboard-kpi-grid">
+      <KpiCard label="Countries / systems" value={`${k.countries_count} / ${k.systems_count}`} subtext={`${k.quarterly_records.toLocaleString()} quarterly records`} accent="teal" />
+      <KpiCard label="Mean ICU occupancy" value={`${num(k.mean_icu_occupancy_2024q4)}%`} subtext="2024 Q4 · regional systems" accent="blue" />
+      <KpiCard label="Mean elective wait" value={`${num(k.mean_elective_wait_2024q4)} weeks`} subtext="2024 Q4 · regional systems" accent="amber" />
+      <KpiCard label="Elevated strain probability" value={`${k.systems_high_or_elevated_strain_2025q1} systems`} subtext="2025 Q1 forecast · ≥35% probability" accent="rose" />
     </div>
-  );
+
+    <div className="dashboard-main-grid"><section className="dashboard-panel dashboard-trend"><div className="dashboard-panel-head"><div><span className="dashboard-kicker">CAPACITY SIGNAL</span><h2>ICU pressure, quarter by quarter</h2><p>Country-equal mean across the synthetic case study.</p></div><button onClick={() => onNavigate("capacity")}>Explore capacity →</button></div><div className="dashboard-chart" role="img" aria-label="Quarterly ICU occupancy and emergency care performance from 2018 to 2024"><ResponsiveContainer width="100%" height="100%"><AreaChart data={landingData.trajectory} margin={{ top: 10, right: 12, left: -24, bottom: 0 }}><defs><linearGradient id="dashboardIcuFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1c7869" stopOpacity={0.18}/><stop offset="100%" stopColor="#1c7869" stopOpacity={0}/></linearGradient></defs><CartesianGrid vertical={false} stroke="#e1e9df" strokeDasharray="3 5"/><XAxis dataKey="quarter" interval={6} tickLine={false} axisLine={false} tick={{ fill: "#6d8277", fontSize: 11 }}/><YAxis domain={[50,95]} tickLine={false} axisLine={false} tick={{ fill: "#6d8277", fontSize: 11 }}/><Tooltip formatter={(v: number) => `${num(v,1)}%`} contentStyle={{ border: "1px solid #d5e2d5", borderRadius: 8 }}/><Area type="monotone" dataKey="icu" name="ICU occupancy" stroke="#1c7869" strokeWidth={3} fill="url(#dashboardIcuFill)"/><Area type="monotone" dataKey="ed" name="ED within 4 hours" stroke="#c98759" strokeWidth={2.5} fill="transparent"/></AreaChart></ResponsiveContainer></div><div className="dashboard-legend"><span><i className="dashboard-legend-icu"/>ICU occupancy</span><span><i className="dashboard-legend-ed"/>ED within 4 hours</span></div></section>
+    <section className="dashboard-panel dashboard-priority"><div className="dashboard-panel-head"><div><span className="dashboard-kicker">RESILIENCE INDEX</span><h2>Where support may matter</h2><p>Lowest scoring countries in the 2024 Q4 index.</p></div></div><div className="dashboard-rank-list">{(data.bottom_countries_hri || []).slice(-5).reverse().map((country: any) => <div key={country.iso3}><span>{country.country_name}</span><div className="dashboard-score"><i style={{ width: `${Math.max(4, Number(country.hri_3p_ces_score))}%` }}/></div><strong>{num(country.hri_3p_ces_score,1)}</strong></div>)}</div><button className="dashboard-panel-link" onClick={() => onNavigate("resilience")}>View all 32 countries →</button></section></div>
+
+    <div className="dashboard-lower-grid"><section className="dashboard-panel"><div className="dashboard-panel-head"><div><span className="dashboard-kicker">EVIDENCE</span><h2>What the case study shows</h2><p>Findings drawn from the synthetic analysis.</p></div></div><ol className="dashboard-findings">{(brief?.headline_findings || []).slice(0,3).map((finding: any, index: number) => <li key={finding.title}><span>0{index+1}</span><div><strong>{finding.title}</strong><p>{finding.evidence}</p></div></li>)}</ol></section>
+    <section className="dashboard-panel"><div className="dashboard-panel-head"><div><span className="dashboard-kicker">RECOVERY</span><h2>Phases of pressure</h2><p>Measures retain their own units.</p></div></div><div className="overflow-x-auto"><table className="dashboard-phase-table"><thead><tr><th>Phase</th><th>ICU %</th><th>ED 4h %</th><th>Wait, weeks</th></tr></thead><tbody>{(data.pandemic_phase_summary || []).map((row: any) => <tr key={row.pandemic_phase}><td>{row.pandemic_phase}</td><td>{num(pickNum(row,["mean_icu_occupancy_pct","icu_occupancy_pct"]),1)}</td><td>{num(pickNum(row,["mean_ed_4hr_pct","ed_4hr_pct"]),1)}</td><td>{num(pickNum(row,["mean_elective_wait_weeks","elective_wait_weeks"]),1)}</td></tr>)}</tbody></table></div></section></div>
+    <DisclosureBanner text={data.disclosures?.synthetic_data || "All case-study values are synthetic."} />
+  </div>;
 }
 
 /* ================= PAGE 2: CAPACITY & RECOVERY ================= */
@@ -200,7 +94,7 @@ export function CapacityRecoveryPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Capacity & Pandemic Recovery</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Capacity & recovery</h1>
           <p className="text-sm text-slate-600">ICU occupancy, ED 4-hour turnaround, bed capacity, and post-pandemic elective backlog recovery.</p>
         </div>
         <div className="flex items-center gap-2">
@@ -322,7 +216,7 @@ export function WorkforceIntelligencePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Workforce Intelligence & Burnout Pressure</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Workforce pressure</h1>
         <p className="text-sm text-slate-600">Annual Q4-aligned clinical staffing density, vacancy rates, and burnout trajectories (n = 1,484 survey records).</p>
       </div>
       <DisclosureBanner text={`${data.methodological_note} ${data.disclosure}`} tone="warning" />
@@ -434,7 +328,7 @@ export function SpendingEfficiencyPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Spending & Operational Resource Efficiency Proxies</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Spending & efficiency</h1>
         <p className="text-sm text-slate-600">Per-capita healthcare expenditure compared against operational throughput and avoidable bed-day efficiency proxies.</p>
       </div>
       <DisclosureBanner text={`${data.methodological_note} ${data.disclosure}`} tone="warning" />
@@ -504,7 +398,7 @@ export function DiseaseTrendsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Disease Burden & Epidemiological Trends</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Disease trends</h1>
         <p className="text-sm text-slate-600">Cardiovascular prevalence, diabetes prevalence, and recorded cancer incidence across WHO regions (2024).</p>
       </div>
       <DisclosureBanner text={`${data.methodological_note} ${data.disclosure}`} tone="warning" />

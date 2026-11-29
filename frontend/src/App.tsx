@@ -1,22 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Activity,
-  BarChart3,
-  Bot,
-  BrainCircuit,
-  DollarSign,
-  HeartPulse,
-  Home,
-  LayoutDashboard,
-  Leaf,
-  PackageCheck,
-  Recycle,
-  Scale,
-  ShieldCheck,
-  Sliders,
-  Users,
-} from "lucide-react";
-import { apiGet } from "./lib/api";
+import { Activity, BarChart3, Boxes, BrainCircuit, ChartNoAxesCombined, CircleGauge, ClipboardList, FlaskConical, HeartPulse, Leaf, PackageCheck, Scale, UsersRound, X } from "lucide-react";
 import { LandingPage } from "./pages/LandingPage";
 import {
   CapacityRecoveryPage,
@@ -33,114 +16,114 @@ import { EnvironmentalImpactPage } from "./pages/EnvironmentalImpactPage";
 import { SustainabilityScenariosPage } from "./pages/SustainabilityScenariosPage";
 
 const NAV_ITEMS = [
-  { id: "overview", label: "1. Executive Overview", icon: LayoutDashboard },
-  { id: "capacity", label: "2. Capacity & Recovery", icon: Activity },
-  { id: "workforce", label: "3. Workforce Intelligence", icon: Users },
-  { id: "spending", label: "4. Spending & Efficiency", icon: DollarSign },
-  { id: "disease", label: "5. Disease Trends", icon: HeartPulse },
-  { id: "predictive", label: "6. Predictive Intelligence", icon: BrainCircuit },
-  { id: "resilience", label: "7. Resilience Index", icon: BarChart3 },
-  { id: "workbench", label: "8. Decision Workbench", icon: Scale },
-  { id: "assistant", label: "9. AI Healthcare Assistant", icon: Bot },
-  { id: "supply", label: "10. Supply Availability", icon: PackageCheck },
-  { id: "procurement_waste", label: "11. Procurement & Waste", icon: Recycle },
-  { id: "environmental", label: "12. Environmental Impact", icon: Leaf },
-  { id: "sustainability_scenarios", label: "13. Resource Scenarios", icon: Sliders },
+  { id: "overview", label: "Executive overview", group: "Understand", icon: CircleGauge },
+  { id: "capacity", label: "Capacity & recovery", group: "Understand", icon: HeartPulse },
+  { id: "workforce", label: "Workforce", group: "Understand", icon: UsersRound },
+  { id: "spending", label: "Spending & efficiency", group: "Understand", icon: BarChart3 },
+  { id: "disease", label: "Disease trends", group: "Understand", icon: Activity },
+  { id: "predictive", label: "Predictive intelligence", group: "Decide", icon: ChartNoAxesCombined },
+  { id: "resilience", label: "Resilience index", group: "Decide", icon: Scale },
+  { id: "workbench", label: "Decision workbench", group: "Decide", icon: FlaskConical },
+  { id: "assistant", label: "AI assistant", group: "Decide", icon: BrainCircuit },
+  { id: "supply", label: "Supply availability", group: "Operations", icon: PackageCheck },
+  { id: "procurement_waste", label: "Procurement & waste", group: "Operations", icon: ClipboardList },
+  { id: "environmental", label: "Environmental impact", group: "Operations", icon: Leaf },
+  { id: "sustainability_scenarios", label: "Resource scenarios", group: "Operations", icon: Boxes },
+];
+
+const DEMO_PATH = [
+  { id: "overview", label: "Evidence", next: "predictive", nextLabel: "Review the forecasts" },
+  { id: "predictive", label: "Forecast", next: "workbench", nextLabel: "Compare decisions" },
+  { id: "workbench", label: "Decision", next: "overview", nextLabel: "Return to evidence" },
 ];
 
 export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activePage, setActivePage] = useState<string>("landing");
-  const [health, setHealth] = useState<any>(null);
+  const demoStep = DEMO_PATH.find((step) => step.id === activePage);
 
-  useEffect(() => {
-    apiGet("/api/health").then(setHealth).catch(() => setHealth(null));
-  }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, [activePage]);
 
   if (activePage === "landing") {
     return <LandingPage onNavigate={setActivePage} />;
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="app-shell flex min-h-screen">
       {/* Mobile Top Bar */}
-      <div className="lg:hidden fixed top-0 inset-x-0 z-30 h-14 flex items-center justify-between bg-slate-900 text-white px-4 border-b border-slate-800">
+      <div className="mobile-bar lg:hidden fixed top-0 inset-x-0 z-30 h-14 flex items-center justify-between px-4">
         <button
           type="button"
           onClick={() => setMobileNavOpen(true)}
           aria-label="Open navigation menu"
-          className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold"
+          className="mobile-menu-button"
         >
-          ☰ Modules
+          ☰ Menu
         </button>
-        <span className="text-sm font-bold tracking-tight">HealthResilience AI</span>
-        <span className="text-[11px] px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">Team Fusion</span>
+        <span className="text-sm font-bold tracking-tight">HealthResilience</span>
+        <span className="text-xs text-slate-500">Team Fusion</span>
       </div>
       {mobileNavOpen && (
-        <div
+        <button
+          type="button"
+          aria-label="Close navigation menu"
           onClick={() => setMobileNavOpen(false)}
           className="fixed inset-0 z-40 bg-slate-950/60 lg:hidden"
         />
       )}
-      <aside className={`fixed inset-y-0 left-0 z-50 transform transition-transform duration-200 ${mobileNavOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 lg:static lg:shrink-0 flex w-64 shrink-0 flex-col border-r border-slate-200 bg-slate-900 text-slate-100`}>
-        <div className="border-b border-slate-800 px-5 py-4">
-          <div className="flex items-center gap-2 text-teal-400">
-            <ShieldCheck className="h-6 w-6" />
-            <span className="text-base font-extrabold tracking-tight text-white">HealthResilience AI</span>
+      <aside className={`app-sidebar fixed inset-y-0 left-0 z-50 transform transition-transform duration-200 ${mobileNavOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 flex shrink-0 flex-col`}>
+        <div className="sidebar-brand px-4 py-5">
+          <div className="flex items-center gap-2 text-teal-800">
+            <img src="/healthresilience-mark.svg" alt="" width="35" height="35" className="brand-mark" /><span className="sidebar-reveal text-base font-bold tracking-tight text-slate-900">HealthResilience</span>
           </div>
-          <div className="mt-1 text-[11px] text-slate-400">Team Fusion ? Decision Intelligence</div>
+          <div className="sidebar-reveal mt-1 text-xs text-slate-500">Team Fusion · Health systems lab</div>
+          <button type="button" aria-label="Close navigation menu" className="absolute right-4 top-4 lg:hidden" onClick={() => setMobileNavOpen(false)}><X size={18} /></button>
           <button
             onClick={() => { setActivePage("landing"); setMobileNavOpen(false); }}
-            className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-white"
+            className="sidebar-home mt-5 inline-flex w-full items-center gap-2 px-3 py-2 text-sm font-semibold" aria-label="Project home" title="Project home"
           >
-            <Home className="h-3.5 w-3.5 text-teal-400" />
-            Back to Landing Page
+            <span aria-hidden="true">←</span><span className="sidebar-reveal">Project home</span>
           </button>
         </div>
 
-        <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
+        <nav aria-label="Module navigation" className="flex-1 overflow-y-auto p-3">
           {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
             const active = activePage === item.id;
             return (
+              <React.Fragment key={item.id}>
+              {(NAV_ITEMS.findIndex((other) => other.group === item.group) === NAV_ITEMS.indexOf(item)) && <div className="sidebar-group">{item.group}</div>}
               <button
-                key={item.id}
                 onClick={() => { setActivePage(item.id); setMobileNavOpen(false); }}
-                className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-xs font-medium transition ${
-                  active
-                    ? "bg-teal-600 text-white shadow-sm"
-                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                }`}
+                aria-current={active ? "page" : undefined}
+                className={`sidebar-link flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition ${active ? "is-active" : ""}`}
+                aria-label={item.label} title={item.label}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
+                <item.icon size={19} strokeWidth={1.8} aria-hidden="true" /><span className="sidebar-reveal">{item.label}</span>
               </button>
+              </React.Fragment>
             );
           })}
         </nav>
 
-        <div className="border-t border-slate-800 p-4 text-[11px] text-slate-400">
-          <div className="flex items-center justify-between">
-            <span>Clinical AI Assistant:</span>
-            <span className={health?.groq_configured ? "font-semibold text-emerald-400" : "text-amber-400"}>
-              {health?.groq_configured ? "Online" : "Standby"}
-            </span>
-          </div>
-          <div className="mt-1 flex items-center justify-between">
-            <span>Governance Audit:</span>
-            <span className={health?.typesafe_jev_configured ? "font-semibold text-emerald-400" : "text-amber-400"}>
-              {health?.typesafe_jev_configured ? "Active" : "Standby"}
-            </span>
-          </div>
-          <div className="mt-1 flex items-center justify-between">
-            <span>Analytical Engines:</span>
-            <span className="font-semibold text-slate-200">20 verified</span>
-          </div>
+        <div className="sidebar-footer p-4 text-xs text-slate-600">
+          <span className="sidebar-status"><span className="status-dot" /><span className="sidebar-reveal">Case study · synthetic data</span></span>
+          <p className="sidebar-reveal mt-2 leading-relaxed">Analysis and scenarios are for exploration. Human review remains required.</p>
         </div>
       </aside>
 
-      <main className="min-w-0 w-full pt-14 lg:pt-0 flex-1 overflow-auto p-6 lg:p-8">
-        <div className="mx-auto max-w-7xl">
+      <main className="min-w-0 w-full pt-14 lg:pt-0 flex-1 overflow-auto">
+        <div className="workspace-topbar"><div className="topbar-path"><span>HealthResilience</span><span>/</span><strong>{NAV_ITEMS.find((item) => item.id === activePage)?.label}</strong></div><div className="topbar-context"><span>2024 Q4 DATA SNAPSHOT</span><span className="topbar-status"><i /> SYNTHETIC DATA</span></div></div>
+        <div className="workspace-content mx-auto max-w-7xl">
+          {demoStep && (
+            <div className="demo-path" aria-label="Demo path">
+              <span>DEMO PATH</span>
+              {DEMO_PATH.map((step, index) => (
+                <button key={step.id} className={activePage === step.id ? "current" : ""} onClick={() => setActivePage(step.id)} aria-current={activePage === step.id ? "step" : undefined}>
+                  {index + 1}. {step.label}
+                </button>
+              ))}
+            </div>
+          )}
           {activePage === "overview" && <ExecutiveOverviewPage onNavigate={setActivePage} />}
           {activePage === "capacity" && <CapacityRecoveryPage />}
           {activePage === "workforce" && <WorkforceIntelligencePage />}
@@ -154,6 +137,9 @@ export default function App() {
           {activePage === "procurement_waste" && <ProcurementWastePage />}
           {activePage === "environmental" && <EnvironmentalImpactPage />}
           {activePage === "sustainability_scenarios" && <SustainabilityScenariosPage />}
+          {demoStep && (
+            <div className="demo-next"><div><span>CONTINUE THE STORY</span><p>{demoStep.nextLabel}</p></div><button onClick={() => setActivePage(demoStep.next)}>Next step →</button></div>
+          )}
         </div>
       </main>
     </div>

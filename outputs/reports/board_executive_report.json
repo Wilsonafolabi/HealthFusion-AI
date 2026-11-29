@@ -1,7 +1,7 @@
 {
   "report_title": "HealthResilience AI ? Executive & Technical Governance Board Report",
   "team": "Team Fusion",
-  "generated_at_utc": "2026-11-28T20:11:04.729303+00:00",
+  "generated_at_utc": "2026-11-29T09:29:25.258144+00:00",
   "coverage": {
     "countries": 32,
     "health_systems": 212,
@@ -133,8 +133,8 @@
   ],
   "ml_model_governance": {
     "model_a_icu_occupancy": {
-      "selected_model": null,
-      "deployment_status": null,
+      "selected_model": "RandomForest",
+      "deployment_status": "recommended_over_persistence",
       "test_metrics": {
         "mae": 3.1059,
         "rmse": 3.9397,
@@ -145,8 +145,8 @@
       }
     },
     "model_b_icu_strain": {
-      "selected_model": null,
-      "deployment_status": null,
+      "selected_model": "LogisticRegression",
+      "deployment_status": "recommended_over_persistence",
       "test_metrics": {
         "roc_auc": 0.9102,
         "pr_auc": 0.066,
@@ -165,8 +165,8 @@
       }
     },
     "model_c_elective_wait": {
-      "selected_model": null,
-      "deployment_status": null,
+      "selected_model": "GradientBoosting",
+      "deployment_status": "recommended_over_persistence",
       "test_metrics": {
         "mae": 1.0631,
         "rmse": 1.3425,
@@ -177,8 +177,8 @@
       }
     },
     "model_d_workforce_burnout": {
-      "selected_model": null,
-      "deployment_status": null,
+      "selected_model": "LightGBM",
+      "deployment_status": "persistence_preferred_advisory_only",
       "test_metrics": {
         "mae": 8.2774,
         "rmse": 8.9635,

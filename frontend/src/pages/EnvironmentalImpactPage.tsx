@@ -45,9 +45,9 @@ export function EnvironmentalImpactPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Environmental Impact & Sustainability Monitor</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Environmental impact</h1>
         <p className="text-sm text-slate-600">
-          Tracks facility electricity, fuel, water, clinical/general waste, recycling diversion, and partial operational emissions using documented factors.
+          Upload facility records to examine energy, water, waste and partial emissions. The case-study dataset has no direct environmental measurements.
         </p>
       </div>
 
@@ -66,7 +66,7 @@ export function EnvironmentalImpactPage() {
           <div className="flex items-start gap-3">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
             <div>
-              <div className="text-sm font-bold">Direct Environmental & Emissions Measurements Unavailable</div>
+              <div className="text-sm font-bold">No environmental records uploaded</div>
               <p className="mt-1 text-xs leading-relaxed">{data.message}</p>
             </div>
           </div>

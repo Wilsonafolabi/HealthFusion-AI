@@ -35,17 +35,17 @@ export function KpiCard({
   subtext?: string;
   accent?: "teal" | "blue" | "amber" | "rose";
 }) {
-  const borderMap = {
-    teal: "border-t-teal-600",
-    blue: "border-t-blue-600",
-    amber: "border-t-amber-500",
-    rose: "border-t-rose-600",
+  const accentMap = {
+    teal: "text-teal-700",
+    blue: "text-sky-700",
+    amber: "text-amber-700",
+    rose: "text-rose-700",
   };
   return (
-    <div className={`rounded-xl border border-slate-200 border-t-4 ${borderMap[accent]} bg-white p-4 shadow-sm`}>
-      <div className="text-xs font-medium uppercase tracking-wider text-slate-500">{label}</div>
-      <div className="mt-1.5 text-2xl font-bold text-slate-900">{value}</div>
-      {subtext && <div className="mt-1 text-xs text-slate-500">{subtext}</div>}
+    <div className={`kpi-card kpi-${accent} rounded-xl border border-slate-200 bg-white p-5 shadow-sm`}>
+      <div className={`kpi-label text-xs font-semibold ${accentMap[accent]}`}>{label}</div>
+      <div className="kpi-value mt-3 text-3xl font-semibold tracking-tight text-slate-900">{value}</div>
+      {subtext && <div className="kpi-subtext mt-1.5 text-xs text-slate-500">{subtext}</div>}
     </div>
   );
 }
@@ -64,10 +64,10 @@ export function EvidenceTag({
   };
   const labels: Record<string, string> = {
     OBSERVED: "Historical Observation (2018–2024)",
-    ML_FORECAST: "Trained ML Prediction (2025 Q1)",
+    ML_FORECAST: "Model forecast (2025 Q1)",
     HYPOTHETICAL: "Hypothetical Scenario Assumption",
     JEV_VERDICT: "Independent Governance Audit",
-    HUMAN_DECISION: "Human Administrator Authority",
+    HUMAN_DECISION: "Recorded human decision",
   };
   return (
     <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${map[kind]}`}>
@@ -102,7 +102,7 @@ export function VerdictBadge({ status }: { status: string }) {
   );
 }
 
-export function LoadingState({ label = "Loading verified analytical data..." }: { label?: string }) {
+export function LoadingState({ label = "Loading case-study data..." }: { label?: string }) {
   return (
     <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-white p-12 text-sm text-slate-500">
       {label}

@@ -23,7 +23,14 @@ MODEL_KEYS = (
 
 def load_ml_registry(models_dir: str | Path | None = None) -> dict[str, Any]:
     base = Path(models_dir) if models_dir is not None else get_settings().models_dir
-    return json.loads((base / "ml_registry.json").read_text(encoding="utf-8"))
+    registry = json.loads((base / "ml_registry.json").read_text(encoding="utf-8"))
+    for model in registry.get("models", {}).values():
+        if isinstance(model.get("artifact_path"), str):
+            model["artifact_path"] = model["artifact_path"].replace("\\", "/")
+    for figure_name, figure_path in registry.get("figures", {}).items():
+        if isinstance(figure_path, str):
+            registry["figures"][figure_name] = figure_path.replace("\\", "/")
+    return registry
 
 
 @lru_cache(maxsize=8)

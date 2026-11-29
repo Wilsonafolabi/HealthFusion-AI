@@ -147,9 +147,9 @@ export function DecisionWorkbenchPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Healthcare Decision Workbench</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Compare resource decisions</h1>
           <p className="text-sm text-slate-600">
-            Constrained multi-pillar resource allocation, out-of-sample stress testing, independent governance verification, and human administrator sign-off.
+            Compare allocation strategies under hypothetical stress, inspect the evidence, and record a demonstration review decision.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -284,7 +284,7 @@ export function DecisionWorkbenchPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">2. Independent Decision Governance Verification</h2>
+            <h2 className="text-base font-bold text-slate-900">2. Review the decision evidence</h2>
             <button
               onClick={handleExportReport}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
@@ -294,7 +294,7 @@ export function DecisionWorkbenchPage() {
             </button>
           </div>
           <p className="mt-1 text-xs text-slate-500">
-            Audits historical observations, 2025 Q1 forecasts, HRI scores, and constraint-checked allocation evidence prior to executive sign-off.
+            Check the evidence and constraints behind a proposed allocation before a human review.
           </p>
 
           <div className="mt-4 space-y-3">
@@ -398,8 +398,8 @@ export function DecisionWorkbenchPage() {
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900">Decision Governance Audit Trail</h2>
-          <p className="mb-3 text-xs text-slate-500">Immutable governance log recording automated verification outcomes and human administrator sign-offs.</p>
+          <h2 className="text-base font-bold text-slate-900">Decision review history</h2>
+          <p className="mb-3 text-xs text-slate-500">Recorded verification results and demonstration review decisions. Names entered here are not authenticated.</p>
           <div className="max-h-[440px] space-y-2.5 overflow-auto">
             {auditHistory.length === 0 && (
               <div className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">No decisions submitted yet.</div>
@@ -477,9 +477,9 @@ export function AiAssistantPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">AI Healthcare Intelligence Assistant</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Ask about the case study</h1>
           <p className="text-sm text-slate-600">
-            Grounded directly in verified historical datasets, predictive models, resilience indices, and constrained optimisation engines.
+            Ask about the synthetic data, model forecasts and allocation scenarios. Check numerical answers against the linked analyses.
           </p>
         </div>
         <EvidenceTag kind="OBSERVED" />
@@ -537,7 +537,7 @@ export function AiAssistantPage() {
             </div>
           ))}
           {sending && (
-            <div className="text-xs italic text-slate-500">Analysing verified healthcare records and generating response...</div>
+            <div className="text-xs italic text-slate-500">Checking the case-study analysis...</div>
           )}
         </div>
 

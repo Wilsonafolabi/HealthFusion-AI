@@ -89,9 +89,9 @@ export function SustainabilityScenariosPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Resource Sustainability & Supply Scenario Sandbox</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Test resource scenarios</h1>
           <p className="text-sm text-slate-600">
-            Test hypothetical inventory, procurement, expiry-reduction, and recycling interventions strictly from administrator parameters.
+            Change supply and procurement assumptions to compare possible outcomes. These are simulated estimates, not measured savings.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export function SustainabilityScenariosPage() {
       </div>
 
       <DisclosureBanner
-        text="SIMULATED SCENARIO ? NOT AN OBSERVED HISTORICAL RESULT. All outcomes below are deterministic mathematical projections from user-entered parameters and do not represent proven real-world clinical or procurement savings."
+        text="Simulation only. Results follow the assumptions entered here and do not show observed savings or clinical impact."
         tone="warning"
       />
 

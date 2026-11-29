@@ -72,13 +72,13 @@
     ]
   },
   "figures": {
-    "model_comparison": "outputs\\figures\\fig_ml_model_comparison.png",
-    "shap_summary": "outputs\\figures\\fig_ml_shap_summary.png",
-    "diagnostics": "outputs\\figures\\fig_ml_calibration_residuals.png"
+    "model_comparison": "outputs/figures/fig_ml_model_comparison.png",
+    "shap_summary": "outputs/figures/fig_ml_shap_summary.png",
+    "diagnostics": "outputs/figures/fig_ml_calibration_residuals.png"
   },
   "models": {
     "model_a_icu_occupancy": {
-      "artifact_path": "models\\model_a_icu_occupancy.joblib",
+      "artifact_path": "models/model_a_icu_occupancy.joblib",
       "task_type": "regression",
       "target_col": "target_icu_occupancy_pct",
       "selected_model_name": "RandomForest",
@@ -174,7 +174,7 @@
       ]
     },
     "model_b_icu_strain": {
-      "artifact_path": "models\\model_b_icu_strain.joblib",
+      "artifact_path": "models/model_b_icu_strain.joblib",
       "task_type": "classification",
       "target_col": "target_icu_high_strain",
       "selected_model_name": "LogisticRegression",
@@ -313,7 +313,7 @@
       }
     },
     "model_c_elective_wait": {
-      "artifact_path": "models\\model_c_elective_wait.joblib",
+      "artifact_path": "models/model_c_elective_wait.joblib",
       "task_type": "regression",
       "target_col": "target_elective_wait_weeks",
       "selected_model_name": "GradientBoosting",
@@ -409,7 +409,7 @@
       ]
     },
     "model_d_workforce_burnout": {
-      "artifact_path": "models\\model_d_workforce_burnout.joblib",
+      "artifact_path": "models/model_d_workforce_burnout.joblib",
       "task_type": "regression",
       "target_col": "target_burnout_index",
       "selected_model_name": "LightGBM",

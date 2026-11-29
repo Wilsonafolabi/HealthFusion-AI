@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-labelledby="title">
+  <title id="title">HealthResilience mark</title>
+  <rect width="64" height="64" rx="15" fill="#123d38"/>
+  <path d="M16 15v34M48 15v34" stroke="#8cc3b2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M16 39c8 0 8-14 16-14s8 14 16 0" stroke="#f1b27a" stroke-width="5" stroke-linecap="round"/>
+</svg>
