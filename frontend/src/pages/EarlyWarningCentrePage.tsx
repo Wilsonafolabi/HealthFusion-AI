@@ -18,6 +18,176 @@ import { DisclosureBanner, EvidenceTag, KpiCard, LoadingState } from "../compone
 
 type TabId = "alerts" | "report" | "prescriptive" | "governance" | "network_twin";
 
+
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return <strong key={idx} className="font-bold text-slate-900">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return <em key={idx} className="italic text-slate-800">{part.slice(1, -1)}</em>;
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return <code key={idx} className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-teal-900">{part.slice(1, -1)}</code>;
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function ExecutiveBriefRenderer({ markdown }: { markdown: string }) {
+  const lines = String(markdown || "").replace(/\r\n/g, "\n").split("\n");
+  const blocks: React.ReactNode[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const raw = lines[i];
+    const line = raw.trim();
+
+    if (!line) {
+      i += 1;
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^(-{3,}|\*{3,})$/.test(line)) {
+      blocks.push(<hr key={`hr-${i}`} className="my-4 border-slate-200" />);
+      i += 1;
+      continue;
+    }
+
+    // Headings (#, ##, ###)
+    if (line.startsWith("### ")) {
+      blocks.push(
+        <h3 key={`h3-${i}`} className="mt-5 mb-2 text-xs font-extrabold uppercase tracking-wider text-teal-900">
+          {renderInlineMarkdown(line.slice(4))}
+        </h3>
+      );
+      i += 1;
+      continue;
+    }
+    if (line.startsWith("## ")) {
+      blocks.push(
+        <h2 key={`h2-${i}`} className="mt-5 mb-2 border-b border-slate-200 pb-1 font-serif text-base font-normal text-teal-950">
+          {renderInlineMarkdown(line.slice(3))}
+        </h2>
+      );
+      i += 1;
+      continue;
+    }
+    if (line.startsWith("# ")) {
+      blocks.push(
+        <h1 key={`h1-${i}`} className="mb-2 border-b border-slate-200 pb-2 font-serif text-xl font-normal tracking-tight text-teal-950">
+          {renderInlineMarkdown(line.slice(2))}
+        </h1>
+      );
+      i += 1;
+      continue;
+    }
+
+    // Markdown table
+    if (line.startsWith("|") && line.endsWith("|")) {
+      const tableLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) {
+        tableLines.push(lines[i].trim());
+        i += 1;
+      }
+      const parseCells = (rowStr: string) =>
+        rowStr
+          .slice(1, -1)
+          .split("|")
+          .map((c) => c.trim());
+
+      const headers = parseCells(tableLines[0]);
+      const dataRows = tableLines
+        .slice(1)
+        .filter((r) => !/^\|[\s:-]+(\|[\s:-]+)*\|$/.test(r))
+        .map(parseCells);
+
+      blocks.push(
+        <div key={`tbl-${i}`} className="my-3 overflow-x-auto rounded-lg border border-slate-200 shadow-2xs">
+          <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
+            <thead className="bg-teal-950/5">
+              <tr>
+                {headers.map((h, hi) => (
+                  <th key={hi} className="px-3 py-2 font-bold text-teal-950">
+                    {renderInlineMarkdown(h)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 bg-white">
+              {dataRows.map((cells, ri) => (
+                <tr key={ri} className={ri % 2 === 1 ? "bg-slate-50/60" : ""}>
+                  {cells.map((cell, ci) => (
+                    <td key={ci} className="px-3 py-2 align-top leading-relaxed text-slate-700 tabular-nums">
+                      {renderInlineMarkdown(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
+    // Blockquote (> ...)
+    if (line.startsWith(">")) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        quoteLines.push(lines[i].trim().replace(/^>+\s?/, ""));
+        i += 1;
+      }
+      blocks.push(
+        <blockquote
+          key={`bq-${i}`}
+          className="my-3 rounded-r-lg border-l-4 border-amber-500 bg-amber-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-700"
+        >
+          {quoteLines.map((ql, qi) => (
+            <div key={qi}>{renderInlineMarkdown(ql)}</div>
+          ))}
+        </blockquote>
+      );
+      continue;
+    }
+
+    // Bullet list (- or *)
+    if (/^[-*]\s+/.test(raw.trim())) {
+      const items: { nested: boolean; text: string }[] = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const isNested = /^\s{2,}[-*]\s+/.test(lines[i]);
+        items.push({
+          nested: isNested,
+          text: lines[i].replace(/^\s*[-*]\s+/, "").trim(),
+        });
+        i += 1;
+      }
+      blocks.push(
+        <ul key={`ul-${i}`} className="my-2.5 space-y-1.5 pl-4 text-xs leading-relaxed text-slate-700 list-disc marker:text-teal-700">
+          {items.map((it, ii) => (
+            <li key={ii} className={it.nested ? "ml-5 list-[circle] text-slate-600" : ""}>
+              {renderInlineMarkdown(it.text)}
+            </li>
+          ))}
+        </ul>
+      );
+      continue;
+    }
+
+    // Standard paragraph
+    blocks.push(
+      <p key={`p-${i}`} className="my-1.5 text-xs leading-relaxed text-slate-700">
+        {renderInlineMarkdown(line)}
+      </p>
+    );
+    i += 1;
+  }
+
+  return <div className="exec-brief-printable space-y-1 rounded-lg border border-slate-200 bg-[#fcfdfb] p-5">{blocks}</div>;
+}
+
 export function EarlyWarningCentrePage({
   onNavigate,
   onAlertsUpdated,
@@ -555,9 +725,7 @@ export function EarlyWarningCentrePage({
                   </button>
                 </div>
               </div>
-              <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-800">
-                {reportResult.markdown_report || reportResult.report_markdown || reportResult.executive_summary}
-              </pre>
+              <ExecutiveBriefRenderer markdown={String(reportResult.markdown_report || reportResult.report_markdown || reportResult.executive_summary || "")} />
             </div>
           )}
         </div>

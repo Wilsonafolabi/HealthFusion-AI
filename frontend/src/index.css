@@ -204,3 +204,16 @@ button { cursor: pointer; }
 .dashboard-phase-table td { border-bottom: 1px solid #edf1ea; padding: .8rem .4rem; text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 1100px) { .dashboard-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.dashboard-main-grid,.dashboard-lower-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .dashboard-page-head { align-items: start; flex-direction: column; }.dashboard-kpi-grid { gap: .5rem; }.topbar-context > span:first-child { display: none; }.dashboard-context { gap: .5rem 1rem; }.dashboard-synthetic { margin-left: 0; width: 100%; }.dashboard-chart { height: 240px; } }
+
+@media print {
+  .app-sidebar, .workspace-topbar, .mobile-bar, .demo-path, .demo-next, button {
+    display: none !important;
+  }
+  .workspace-content, .dashboard-panel, .exec-brief-printable {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
