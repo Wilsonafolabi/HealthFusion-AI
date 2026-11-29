@@ -5,7 +5,9 @@ import json
 import logging
 from typing import Any
 
+import uuid
 from pydantic import BaseModel
+from src.verification.audit_store import record_audit_event
 
 from src.ai.groq_client import get_groq_client
 from src.ai.tools import TOOL_REGISTRY, execute_registered_tool
@@ -124,9 +126,23 @@ def run_healthcare_assistant(
         tool_calls = getattr(choice_msg, "tool_calls", None)
 
         if not tool_calls:
-            final_text = str(getattr(choice_msg, "content", "") or "").strip()
+            final_text = _sanitize_assistant_reply(str(getattr(choice_msg, "content", "") or "").strip())
+            rec_id = f"REC-{uuid.uuid4().hex[:10].upper()}"
+            linked_ids = [item["linked_decision_id"] for item in executed_log if item.get("linked_decision_id")]
+            record_audit_event(
+                decision_id=rec_id,
+                linked_decision_id=linked_ids[0] if linked_ids else None,
+                record_type="ai_recommendation",
+                responsible_actor=f"Assistant:{settings.groq_model}",
+                verification_status="ADVISORY_RECOMMENDATION_LOGGED",
+                is_verified=False,
+                jev_service_available=False,
+                input_references={"user_query": user_query, "tools_invoked": [t["tool_name"] for t in executed_log]},
+                output_summary={"answer_preview": final_text[:500], "linked_decision_ids": linked_ids},
+                full_record={"decision_id": rec_id, "user_query": user_query, "answer": final_text, "tool_calls": executed_log},
+            )
             return AssistantResponse(
-                answer=_sanitize_assistant_reply(final_text),
+                answer=final_text,
                 model_used=settings.groq_model,
                 groq_available=True,
                 tool_calls_executed=executed_log,
@@ -153,8 +169,28 @@ def run_healthcare_assistant(
             t_name = tc.function.name
             t_args = tc.function.arguments
             tool_output = execute_registered_tool(t_name, t_args)
+            linked_dec_id = tool_output.get("decision_id") if isinstance(tool_output, dict) else None
+            tool_rec_id = f"TOOL-{uuid.uuid4().hex[:10].upper()}"
+            record_audit_event(
+                decision_id=tool_rec_id,
+                linked_decision_id=linked_dec_id,
+                record_type="assistant_tool_call",
+                responsible_actor=f"AssistantTool:{t_name}",
+                verification_status=(
+                    tool_output.get("verification_status", "DETERMINISTIC_TOOL_EXECUTED")
+                    if isinstance(tool_output, dict)
+                    else "DETERMINISTIC_TOOL_EXECUTED"
+                ),
+                is_verified=bool(tool_output.get("is_verified", False)) if isinstance(tool_output, dict) else False,
+                jev_service_available=bool(tool_output.get("jev_service_available", False)) if isinstance(tool_output, dict) else False,
+                input_references={"tool_name": t_name, "arguments": t_args},
+                output_summary={"preview": json.dumps(tool_output, default=str)[:500]},
+                full_record={"tool_name": t_name, "arguments": t_args, "output": tool_output},
+            )
             executed_log.append(
                 {
+                    "audit_id": tool_rec_id,
+                    "linked_decision_id": linked_dec_id,
                     "tool_name": t_name,
                     "arguments": t_args,
                     "output_preview": json.dumps(tool_output, default=str)[:600],

@@ -30,6 +30,7 @@ from src.optimisation.scenarios import (
 )
 from src.optimisation.simulation import compare_strategies_under_scenario
 from src.resilience.hri import HRI_METHODOLOGY_DISCLOSURE
+from src.verification.audit_store import get_linked_decision_bundle, record_audit_event
 from src.verification.decision_verification import (
     load_decision_audit_history,
     verify_and_log_decision,
@@ -453,6 +454,20 @@ def api_workbench_human_decision(req: HumanDecisionRequest) -> dict[str, Any]:
     }
     with human_log.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry) + "\n")
+    stored = record_audit_event(
+        decision_id=f"HUM-{req.decision_id}",
+        linked_decision_id=req.decision_id,
+        record_type="human_decision",
+        responsible_actor=req.administrator_name,
+        verification_status=req.human_status,
+        is_verified=(req.human_status == "APPROVED_BY_ADMINISTRATOR"),
+        jev_service_available=False,
+        recorded_at_utc=entry["reviewed_at_utc"],
+        input_references={"linked_decision_id": req.decision_id, "notes": req.notes},
+        output_summary={"human_status": req.human_status, "administrator": req.administrator_name},
+        full_record=entry,
+    )
+    entry["evidence_sha256"] = stored["evidence_sha256"]
     return entry
 
 

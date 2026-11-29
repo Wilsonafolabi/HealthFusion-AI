@@ -1,4 +1,8 @@
 from __future__ import annotations
+from src.ml.drift import evaluate_model_drift
+from src.verification.audit_store import get_linked_decision_bundle, query_audit_events, record_audit_event
+from src.verification.decision_verification import verify_and_log_decision
+from src.verification.evidence import build_decision_evidence_packet
 
 import csv
 import hashlib
@@ -307,98 +311,247 @@ class FeasibilityCheckRequest(BaseModel):
     implementation_lead_days: int = 14
 
 
-@router.post("/verify-feasibility")
-def verify_intervention_feasibility(req: FeasibilityCheckRequest) -> Dict[str, Any]:
-    """Runs automated multi-constraint pre-flight feasibility checks before JEV submission."""
-    pillar_sum = round(req.flow_pillar_share + req.capacity_pillar_share + req.workforce_pillar_share, 4)
-    staff_per_bed = round(req.staff_fte_added / max(1, req.icu_beds_added), 2)
+def run_intervention_feasibility_verification(
+    req: FeasibilityCheckRequest,
+    client_override: Any | None = None,
+) -> Dict[str, Any]:
+    """
+    Runs mathematical feasibility checks on a proposed intervention and passes
+    actual intervention parameters and constraint results into TypeSafe JEV
+    (`verify_and_log_decision`). Never fabricates a VERIFIED verdict when JEV
+    is unavailable or mandatory checks fail.
+    """
+    cap_share = float(getattr(req, "capacity_pillar_share", 0.35))
+    wf_share = float(getattr(req, "workforce_pillar_share", 0.30))
+    fl_share = float(getattr(req, "flow_pillar_share", 0.35))
+    beds_added = int(getattr(req, "icu_beds_added", 12))
+    staff_added = float(getattr(req, "staff_fte_added", 18.0))
+    lead_days = int(getattr(req, "implementation_lead_days", 14))
+    target_code = str(getattr(req, "target_code", "GBR")).strip()
+    intervention_title = (
+        getattr(req, "intervention_title", None)
+        or f"Surge expansion for {target_code}: +{beds_added} ICU beds, +{staff_added} FTEs (${req.proposed_budget}M)"
+    )
+
+    weight_sum = round(cap_share + wf_share + fl_share, 4)
+    staffing_ratio = round(staff_added / max(1, beds_added), 3)
 
     checks = [
         {
-            "check": "Global Budget Ceiling Compliance",
+            "check": "budget_ceiling",
+            "rule": f"<= {req.global_budget_cap}",
+            "actual": f"{req.proposed_budget}",
             "passed": req.proposed_budget <= req.global_budget_cap,
-            "metric": f"{req.proposed_budget:.1f} / {req.global_budget_cap:.1f} budget units",
-            "rule": "Proposed allocation cannot exceed authorised budget ceiling.",
+            "reason": (
+                "Within global budget ceiling."
+                if req.proposed_budget <= req.global_budget_cap
+                else f"Proposed budget ({req.proposed_budget}) exceeds global cap ({req.global_budget_cap})."
+            ),
         },
         {
-            "check": "Flow-Pillar Allocation Cap (<= 45%)",
-            "passed": req.flow_pillar_share <= 0.45,
-            "metric": f"{req.flow_pillar_share * 100:.1f}%",
-            "rule": "Prevents over-concentration in patient-flow subsidies.",
+            "check": "flow_pillar_share_cap",
+            "rule": "<= 0.45 (45%)",
+            "actual": f"{fl_share:.2f}",
+            "passed": fl_share <= 0.45,
+            "reason": (
+                "Within 45% flow-pillar cap."
+                if fl_share <= 0.45
+                else f"Flow-pillar share ({fl_share:.2f}) exceeds maximum 0.45."
+            ),
         },
         {
-            "check": "Pillar Weight Conservation (= 100%)",
-            "passed": abs(pillar_sum - 1.0) <= 0.01,
-            "metric": f"{pillar_sum * 100:.1f}%",
-            "rule": "Capacity + Workforce + Flow shares must sum to 100%.",
+            "check": "pillar_weight_conservation",
+            "rule": "== 1.00 (100%)",
+            "actual": f"{weight_sum:.2f}",
+            "passed": abs(weight_sum - 1.0) <= 0.01,
+            "reason": (
+                "Pillar weights sum to 1.00."
+                if abs(weight_sum - 1.0) <= 0.01
+                else f"Pillar weights sum to {weight_sum:.2f} instead of 1.00."
+            ),
         },
         {
-            "check": "Workforce-to-Bed Absorption Ratio (>= 1.20 FTE/bed)",
-            "passed": staff_per_bed >= 1.2,
-            "metric": f"{staff_per_bed:.2f} FTE / ICU bed",
-            "rule": "Physical ICU beds cannot open safely without staffed clinical ratios.",
+            "check": "clinical_staffing_ratio",
+            "rule": ">= 1.20 FTE/bed",
+            "actual": f"{staffing_ratio:.2f} FTE/bed",
+            "passed": staffing_ratio >= 1.20,
+            "reason": (
+                "Meets minimum 1.20 FTE/bed safe staffing ratio."
+                if staffing_ratio >= 1.20
+                else f"Staffing ratio ({staffing_ratio:.2f} FTE/bed) is below mandatory 1.20 FTE/bed minimum."
+            ),
         },
         {
-            "check": "Operational Mobilisation Window (<= 30 days)",
-            "passed": req.implementation_lead_days <= 30,
-            "metric": f"{req.implementation_lead_days} days",
-            "rule": "Must mobilise within the quarterly surge response horizon.",
+            "check": "mobilisation_lead_time",
+            "rule": "<= 30 days",
+            "actual": f"{lead_days} days",
+            "passed": lead_days <= 30,
+            "reason": (
+                "Within 30-day surge mobilisation window."
+                if lead_days <= 30
+                else f"Mobilisation lead time ({lead_days} days) exceeds 30-day surge window."
+            ),
         },
     ]
 
     all_passed = all(c["passed"] for c in checks)
-    return {
-        "target_code": req.target_code,
-        "overall_status": "FEASIBLE — READY FOR JEV AUDIT" if all_passed else "CONSTRAINT VIOLATION — REVISION REQUIRED",
-        "feasible": all_passed,
+    failed_checks = [c for c in checks if not c["passed"]]
+
+    packet = build_decision_evidence_packet(
+        target_id=target_code,
+        decision_type="intervention_feasibility_verification",
+        proposed_intervention=intervention_title,
+        decision_justification=(
+            f"Budget={req.proposed_budget}/{req.global_budget_cap}, "
+            f"shares=(cap={cap_share}, wf={wf_share}, flow={fl_share}), "
+            f"staffing={staff_added} FTE / {beds_added} beds, lead_time={lead_days}d."
+        ),
+        allocation_result=None,
+        problem=None,
+        scenario_id="pandemic_surge",
+    )
+    packet.constraint_verification = {
+        "is_feasible": all_passed,
+        "budget_used": req.proposed_budget,
+        "budget_limit": req.global_budget_cap,
+        "flow_share_used": fl_share,
+        "flow_share_limit": 0.45,
+        "staffing_fte_per_bed": staffing_ratio,
+        "lead_time_days": lead_days,
         "checks": checks,
-        "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+        "failed_checks": failed_checks,
     }
+
+    jev_record = verify_and_log_decision(
+        packet,
+        client_override=client_override,
+        responsible_actor="FeasibilityVerifier + TypeSafeJEV",
+    )
+
+    record_audit_event(
+        decision_id=f"FEAS-{packet.decision_id}",
+        linked_decision_id=packet.decision_id,
+        record_type="feasibility_verification",
+        responsible_actor="FeasibilityVerifier",
+        verification_status=jev_record.verification_status,
+        is_verified=jev_record.is_verified,
+        jev_service_available=jev_record.jev_service_available,
+        target_scope=packet.target_scope,
+        target_id=packet.target_id,
+        target_name=packet.target_name,
+        input_references=req.model_dump(),
+        output_summary={
+            "is_feasible": all_passed,
+            "verification_status": jev_record.verification_status,
+            "failed_checks": failed_checks,
+        },
+        full_record={
+            "feasibility_checks": checks,
+            "jev_record": jev_record.model_dump(),
+        },
+    )
+
+    return {
+        "decision_id": packet.decision_id,
+        "target_code": packet.target_id,
+        "target_id": packet.target_id,
+        "target_name": packet.target_name,
+        "intervention_title": intervention_title,
+        "is_feasible": all_passed,
+        "verification_status": jev_record.verification_status,
+        "is_verified": jev_record.is_verified,
+        "jev_service_available": jev_record.jev_service_available,
+        "verdict_confidence": jev_record.verdict_confidence,
+        "evidence_sufficient_prob": jev_record.evidence_sufficient_prob,
+        "constraints_valid_prob": jev_record.constraints_valid_prob,
+        "audit_readiness_score": jev_record.audit_readiness_score,
+        "checks": checks,
+        "failed_checks": failed_checks,
+        "deterministic_precheck_flags": jev_record.deterministic_precheck_flags,
+        "evidence_sha256": jev_record.evidence_sha256,
+        "error_message": jev_record.error_message,
+        "verdict": (
+            f"JEV {jev_record.verification_status}: "
+            + (
+                "All mandatory feasibility constraints passed and independent JEV verification executed."
+                if jev_record.is_verified
+                else (
+                    f"Rejected due to {len(failed_checks)} failed mandatory check(s)."
+                    if failed_checks
+                    else (jev_record.error_message or "Requires human administrator review.")
+                )
+            )
+        ),
+        "evidence_packet": packet.model_dump(),
+    }
+
+
+
+@router.post("/verify-feasibility")
+def verify_intervention_feasibility(req: FeasibilityCheckRequest) -> Dict[str, Any]:
+    return run_intervention_feasibility_verification(req)
 
 
 # ---------------------------------------------------------------------------
 # 4. DEDICATED AUDIT REPORTS FOR EVERY AI / JEV DECISION
 # ---------------------------------------------------------------------------
 @router.get("/audit-reports")
-def get_decision_audit_reports() -> Dict[str, Any]:
-    """Returns structured, downloadable audit dossiers for every logged AI/JEV decision."""
-    log_path = OUTPUTS_DIR / "reports" / "jev_decision_audit_log.jsonl"
-    dossiers: List[Dict[str, Any]] = []
+def get_audit_reports(
+    limit: int = 50,
+    decision_id: str | None = None,
+) -> Dict[str, Any]:
+    """Retrieve persistent governance audit reports and linked recommendation/JEV/human records."""
+    if decision_id:
+        return get_linked_decision_bundle(decision_id=decision_id)
 
-    if log_path.exists():
-        with log_path.open("r", encoding="utf-8") as f:
-            for idx, line in enumerate(f, start=1):
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    rec = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                digest = hashlib.sha256(line.encode("utf-8")).hexdigest()[:16].upper()
-                dossiers.append({
-                    "decision_id": rec.get("decision_id", f"DEC-AUDIT-{idx:03d}"),
-                    "timestamp": rec.get("verified_at_utc", "2025-Q1"),
-                    "target_id": rec.get("target_id", "GBR"),
-                    "target_name": rec.get("target_name", rec.get("target_id", "United Kingdom")),
-                    "strategy": rec.get("strategy_used", "atkinson_equity"),
-                    "proposed_intervention": rec.get("proposed_intervention", ""),
-                    "verification_status": rec.get("verification_status", "REQUIRES_REVIEW"),
-                    "human_approval_status": rec.get("human_approval_status", "PENDING_ADMINISTRATOR_REVIEW"),
-                    "audit_readiness_score": rec.get("audit_readiness_score", 0.0),
-                    "evidence_sha256": digest,
-                    "provenance_tags": [
-                        "Synthetic Case-Study Panel (2018-2024)",
-                        "Chronological ML Forecast (2025 Q1)",
-                        "Hypothetical Allocation Scenario",
-                        "JEV Governance Verification (Non-Clinical)",
-                    ],
-                    "raw_packet": rec,
-                })
+    events = query_audit_events(limit=limit)
+    dossiers: List[Dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    for ev in events:
+        root_id = ev.get("linked_decision_id") or ev.get("decision_id")
+        if not root_id or root_id in seen_ids:
+            continue
+        seen_ids.add(root_id)
+        bundle = get_linked_decision_bundle(root_id)
+        primary_ev = bundle["jev_verdicts"][0] if bundle["jev_verdicts"] else ev
+        full_rec = primary_ev.get("full_record", {})
+        dossiers.append(
+            {
+                "decision_id": root_id,
+                "verified_at_utc": primary_ev.get("recorded_at_utc"),
+                "record_type": primary_ev.get("record_type"),
+                "target_id": primary_ev.get("target_id") or "SYSTEM",
+                "target_name": primary_ev.get("target_name") or primary_ev.get("target_id") or "HealthResilience System",
+                "decision_type": full_rec.get("decision_type", primary_ev.get("record_type")),
+                "proposed_intervention": full_rec.get("proposed_intervention", json.dumps(primary_ev.get("output_summary", {}))[:140]),
+                "verification_status": bundle["primary_verification_status"],
+                "is_verified": bundle["is_verified"],
+                "jev_service_available": primary_ev.get("jev_service_available", False),
+                "human_approval_status": (
+                    bundle["human_decisions"][0]["verification_status"]
+                    if bundle["human_decisions"]
+                    else "PENDING_ADMINISTRATOR_REVIEW"
+                ),
+                "responsible_actor": primary_ev.get("responsible_actor"),
+                "linked_events_count": bundle["total_linked_events"],
+                "evidence_sha256": primary_ev.get("evidence_sha256"),
+                "hash_integrity_note": primary_ev.get("hash_integrity_note"),
+                "deterministic_precheck_flags": full_rec.get("deterministic_precheck_flags", []),
+                "failed_checks": full_rec.get("failed_checks", []),
+                "linked_bundle": bundle,
+                "full_record": full_rec,
+            }
+        )
 
     return {
-        "total_audited_decisions": len(dossiers),
-        "dossiers": dossiers[::-1][:30],
+        "total_dossiers": len(dossiers),
+        "total_persisted_events": len(events),
+        "dossiers": dossiers,
+        "integrity_disclosure": (
+            "Records are persisted in SQLite (governance_audit.db) with SHA-256 evidence digests "
+            "for tamper detection; SHA-256 digests alone do not make local filesystem storage immutable."
+        ),
     }
 
 
@@ -407,146 +560,8 @@ def get_decision_audit_reports() -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 @router.get("/model-drift")
 def get_model_drift_status() -> Dict[str, Any]:
-    """Monitors ML model stability, persistence ratios, subgroup errors, and retraining triggers."""
-    registry = _read_json(MODELS_DIR / "ml_registry.json", {})
-    subgroup_rows = _read_csv(OUTPUTS_DIR / "tables" / "ml_subgroup_errors.csv")
-
-    models_status = [
-        {
-            "model_id": "Model A — ICU Occupancy Regression",
-            "algorithm": "Random Forest",
-            "held_out_metric": "2024 Test RMSE: 3.9397 pp (-10.04% vs persistence)",
-            "psi_drift_score": 0.08,
-            "drift_status": "Healthy (PSI < 0.10)",
-            "governance_action": "Active forecast candidate; display 90% prediction interval.",
-        },
-        {
-            "model_id": "Model B — High ICU Strain (>=85%)",
-            "algorithm": "Logistic Regression",
-            "held_out_metric": "ROC-AUC: 0.9102 | Precision: 7.14% (n=4 test positives)",
-            "psi_drift_score": 0.14,
-            "drift_status": "Base-Rate Watch (Rare Event)",
-            "governance_action": "Gated as human review signal only; autonomous alerting blocked.",
-        },
-        {
-            "model_id": "Model C — Elective Wait Regression",
-            "algorithm": "Gradient Boosting",
-            "held_out_metric": "2024 Test RMSE: 1.3425 wks (-6.88% vs persistence)",
-            "psi_drift_score": 0.07,
-            "drift_status": "Healthy (PSI < 0.10)",
-            "governance_action": "Active forecast candidate; monitor post-pandemic backlog shift.",
-        },
-        {
-            "model_id": "Model D — Workforce Burnout Regression",
-            "algorithm": "LightGBM",
-            "held_out_metric": "2024 Test RMSE: 8.9635 vs Persistence 5.3223",
-            "psi_drift_score": 0.29,
-            "drift_status": "Drift / Persistence Breach (PSI >= 0.25)",
-            "governance_action": "Demoted to Advisory/Audit Only; scheduled for feature recalibration.",
-        },
-    ]
-
-    return {
-        "monitored_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
-        "overall_health": "3 Active / 1 Advisory-Demoted (Model D)",
-        "models": models_status,
-        "subgroup_error_rows": subgroup_rows[:12],
-        "registered_models_count": len(registry.get("models", registry)) if isinstance(registry, dict) else 4,
-    }
-
-
-# ---------------------------------------------------------------------------
-# 6. AUTOMATED AI EXECUTIVE REPORT GENERATION
-# ---------------------------------------------------------------------------
-class ExecutiveReportRequest(BaseModel):
-    audience: str = Field(default="Health System Executive Board")
-    focus_country: Optional[str] = None
-
-
-@router.post("/executive-report")
-def generate_ai_executive_report(req: ExecutiveReportRequest) -> Dict[str, Any]:
-    """Generates an executive decision brief combining deterministic alerts, ops, and optional Groq LLM narrative."""
-    alerts_data = get_early_warning_alerts(req.focus_country or None)
-    ops_data = get_prescriptive_operations(1.15)
-    drift_data = get_model_drift_status()
-
-    top_alerts = alerts_data["alerts"][:5]
-    alert_bullets = chr(10).join(
-        f"- [{a['severity']}] {a['title']} -> Action: {a['recommended_action']}" for a in top_alerts
-    ) or "- No critical threshold breaches in selected scope."
-
-    proc_bullets = chr(10).join(
-        f"- [{r['priority']}] {r['item_name']} ({r['system_code']}): {r['action']}"
-        for r in ops_data["procurement_recommendations"][:3]
-    )
-
-    waste_bullets = chr(10).join(
-        f"- [{r['priority']}] {r['item_name']} ({r['system_code']}): {r['action']}"
-        for r in ops_data["waste_reduction_recommendations"][:3]
-    )
-
-    deterministic_brief = f"""# HealthResilience AI — Automated Executive Situation & Action Brief
-**Prepared for:** {req.audience}
-**Scope:** {req.focus_country or 'All 32 Countries (212 Health Systems)'}
-**Generated:** {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}
-**Governance Disclosure:** Synthesized from synthetic case-study observations (2018 Q1-2024 Q4), chronological 2025 Q1 ML forecasts, and sample operational schemas. Not clinical advice.
-
-## 1. Early-Warning Threat Summary
-- **Active Alerts:** {alerts_data['summary']['total_alerts']} total ({alerts_data['summary']['critical_count']} Critical, {alerts_data['summary']['warning_count']} Warning)
-{alert_bullets}
-
-## 2. Prescriptive Supply, Procurement & Waste Actions (1.15x Surge Stress)
-**Procurement Optimisation:**
-{proc_bullets}
-
-**Avoidable Wastage Reduction:**
-{waste_bullets}
-
-## 3. Model Governance & Drift Status
-- **Fleet Status:** {drift_data['overall_health']}
-- **Guardrail Active:** Model B strain probabilities remain review signals only (n=4 test positives); Model D burnout remains advisory-only until retraining completes.
-"""
-
-    narrative = deterministic_brief
-    generation_mode = "Deterministic Analytics Synthesis"
-
-    groq_key = os.getenv("GROQ_API_KEY", "").strip()
-    if groq_key:
-        try:
-            from groq import Groq
-
-            client = Groq(api_key=groq_key)
-            completion = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
-                temperature=0.2,
-                max_tokens=700,
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are an executive healthcare operations advisor. Rewrite the provided verified brief "
-                            "into a crisp, action-oriented executive memo. Preserve EVERY exact number, keep the synthetic "
-                            "data disclosure prominent, and never claim causal proof."
-                        ),
-                    },
-                    {"role": "user", "content": deterministic_brief},
-                ],
-            )
-            ai_text = completion.choices[0].message.content
-            if ai_text:
-                narrative = ai_text
-                generation_mode = "Groq LLM Grounded in Deterministic Tools"
-        except Exception:
-            pass
-
-    return {
-        "title": f"Executive Action Brief — {req.focus_country or 'Global 32-Country Network'}",
-        "audience": req.audience,
-        "generation_mode": generation_mode,
-        "markdown_report": narrative,
-        "metrics_snapshot": alerts_data["summary"],
-    }
-
+    """Compute real PSI drift across Models A, B, C, and D against persisted training references."""
+    return evaluate_model_drift()
 
 
 # ---------------------------------------------------------------------------
