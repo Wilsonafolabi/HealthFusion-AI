@@ -897,6 +897,7 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
     from src.ml.drift import evaluate_model_drift
     from src.verification.audit_store import query_audit_events
 
+    NL = chr(10)
     req_data = payload or {}
     audience = str(
         req_data.get("target_audience")
@@ -975,13 +976,11 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         f"> **Disclosure:** {SYNTHETIC_DATA_DISCLOSURE}",
     ])
 
-    structured_brief = "
-".join(lines)
-    analytics_payload = structured_brief + ("
-
----
-### Full Board Baseline Appendix
-" + saved_board_md[:3000] if saved_board_md else "")
+    structured_brief = NL.join(lines)
+    analytics_payload = (
+        structured_brief
+        + (NL + NL + "---" + NL + "### Full Board Baseline Appendix" + NL + saved_board_md[:3000] if saved_board_md else "")
+    )
 
     generation_mode = "deterministic_analytics_synthesis"
     model_used = "deterministic-board-synthesizer"
@@ -991,8 +990,7 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         try:
             from src.ai.groq_client import get_groq_client
             client = get_groq_client()
-            prompt = "
-".join([
+            prompt = NL.join([
                 f"Target Audience: {audience}",
                 f"Country Scope: {country_iso3 or 'All 32 Countries / 212 Systems'}",
                 f"Focus: {focus_area}",
