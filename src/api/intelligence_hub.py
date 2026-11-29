@@ -892,7 +892,6 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
     import pandas as pd
     from src.config import SYNTHETIC_DATA_DISCLOSURE, get_settings
     from src.ml.drift import evaluate_model_drift
-    from src.reporting.board_report import generate_board_executive_report
     from src.verification.audit_store import query_audit_events
 
     req_data = payload or {}
@@ -901,36 +900,31 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         or req_data.get("audience")
         or "Health System Executive Board"
     )
-    country_iso3 = str(req_data.get("focus_country") or req_data.get("country_iso3") or "").strip().upper()
+    country_iso3 = str(
+        req_data.get("focus_country")
+        or req_data.get("country_iso3")
+        or ""
+    ).strip().upper()
     focus_area = str(
         req_data.get("focus")
         or (f"{country_iso3} Capacity, Supply Resilience, Wastage & Governance" if country_iso3 else "Capacity, Supply Resilience, Wastage & Governance")
     )
 
     settings = get_settings()
-    base_report = generate_board_executive_report(save_outputs=False)
     now_utc = datetime.now(timezone.utc).isoformat()
+    out_dir = Path(__file__).resolve().parents[2] / "outputs"
 
-    # Extract markdown from whichever string key generate_board_executive_report populates
-    extracted_md = (
-        base_report.get("report_markdown")
-        or base_report.get("markdown_report")
-        or base_report.get("markdown")
-        or next(
-            (v for v in base_report.values() if isinstance(v, str) and len(v) > 250 and "#" in v),
-            "",
-        )
-    )
-
-    tdir = settings.outputs_tables_dir
-    hri_cnt = pd.read_csv(tdir / "hri_countries_2024q4.csv")
-    fc_df = pd.read_csv(tdir / "ml_forecasts_2025q1.csv")
+    hri_cnt = pd.read_csv(out_dir / "tables" / "hri_countries_2024q4.csv")
+    fc_df = pd.read_csv(out_dir / "tables" / "ml_forecasts_2025q1.csv")
     drift_info = evaluate_model_drift()
     audit_events = query_audit_events(limit=25)
 
     high_strain_count = int((fc_df["pred_icu_high_strain_prob"] >= 0.35).sum())
     mean_icu_2025 = round(float(fc_df["pred_icu_occupancy_pct"].mean()), 2)
     mean_wait_2025 = round(float(fc_df["pred_elective_wait_weeks"].mean()), 2)
+
+    board_md_path = out_dir / "reports" / "board_executive_report.md"
+    saved_board_md = board_md_path.read_text(encoding="utf-8") if board_md_path.exists() else ""
 
     country_section = ""
     if country_iso3:
@@ -995,9 +989,11 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
 "
     )
 
-    analytics_source = (extracted_md + "
+    analytics_payload = structured_brief + ("
 
-" + structured_brief) if extracted_md else structured_brief
+---
+### Full Board Baseline Appendix
+" + saved_board_md[:3000] if saved_board_md else "")
 
     generation_mode = "deterministic_analytics_synthesis"
     model_used = "deterministic-board-synthesizer"
@@ -1015,23 +1011,25 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
                 f"Focus: {focus_area}
 
 "
-                "Write a concise, executive-ready healthcare operations brief tailored to the Target Audience and Country Scope "
-                "using ONLY the verified metrics below. Include clear Markdown headings, bullet points with exact numbers, "
-                "prioritized actions, and the synthetic data disclosure at the end.
+                "Using ONLY the verified metrics in the analytics block below, write a concise executive brief "
+                "tailored to the Target Audience and Country Scope. Include exact numbers, concrete actions, and the disclosure.
 
 "
-                f"{analytics_source[:6500]}"
+                f"=== VERIFIED ANALYTICS ===
+{analytics_payload}
+=== END ANALYTICS ==="
             )
             resp = client.chat.completions.create(
                 model=settings.groq_model,
                 messages=[
-                    {"role": "system", "content": "You are an executive healthcare operations analyst. Ground every number strictly in the supplied analytics."},
+                    {"role": "system", "content": "You are an executive healthcare operations analyst. Never ask for data; synthesize directly from the VERIFIED ANALYTICS block provided."},
                     {"role": "user", "content": prompt},
                 ],
                 temperature=0.15,
             )
             ai_text = str(resp.choices[0].message.content or "").strip()
-            if len(ai_text) >= 250 and "need the specific analytics" not in ai_text.lower():
+            refusal_phrases = ("need the specific", "please share", "could you provide", "ready to craft")
+            if len(ai_text) >= 300 and not any(p in ai_text.lower() for p in refusal_phrases):
                 report_md = ai_text
                 generation_mode = "groq_llm_grounded"
                 model_used = settings.groq_model
@@ -1039,8 +1037,8 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
             pass
 
     summary_text = (
-        base_report.get("executive_summary")
-        or f"2025 Q1 forecast: {mean_icu_2025}% mean ICU occupancy, {mean_wait_2025} wks elective wait, {high_strain_count} elevated/high strain systems."
+        f"2025 Q1 forecast: {mean_icu_2025}% mean ICU occupancy, {mean_wait_2025} wks elective wait, "
+        f"{high_strain_count} elevated/high strain systems."
     )
 
     return {
@@ -1062,8 +1060,6 @@ def _build_executive_report_payload(payload: Dict[str, Any] | None = None) -> Di
         "content": report_md,
         "text": report_md,
         "markdown": report_md,
-        "key_findings": base_report.get("key_findings", []),
-        "recommendations": base_report.get("recommendations", []),
         "synthetic_data_disclosure": SYNTHETIC_DATA_DISCLOSURE,
     }
 
