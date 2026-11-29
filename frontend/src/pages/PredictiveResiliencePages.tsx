@@ -42,7 +42,7 @@ export function PredictiveIntelligencePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Predictive Intelligence & SHAP Explainability</h1>
+          <h1 className="text-2xl font-bold text-slate-900">What the models forecast</h1>
           <p className="text-sm text-slate-600">Chronologically validated 2025 Q1 forecasts for ICU occupancy, elevated strain risk (≥85%), and elective waiting times.</p>
         </div>
         <EvidenceTag kind="ML_FORECAST" />
@@ -212,8 +212,8 @@ export function ResilienceIndexPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Healthcare Resilience Index (HRI) & Sensitivity</h1>
-        <p className="text-sm text-slate-600">Reconciled 3-Pillar CES (ρ = −0.5) and 4-Dimension Linear resilience scores across all 32 countries and 212 health systems.</p>
+        <h1 className="text-2xl font-bold text-slate-900">Resilience index</h1>
+        <p className="text-sm text-slate-600">Compare a proposed bottleneck-sensitive score with a simpler four-measure score across the case-study systems.</p>
       </div>
       <DisclosureBanner text={data.disclosure} tone="warning" />
 

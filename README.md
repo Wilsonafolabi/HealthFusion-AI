@@ -20,3 +20,21 @@
 - Run automated tests: `.\scripts\test_challenge_gap_modules.ps1`
 - Run scenario simulation outputs: `.\scripts\run_scenario_analysis.ps1`
 - Launch web platform: `.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000`
+
+## Local frontend demo (Linux/macOS)
+
+Run both services from the repository root. The frontend uses the API on port 8000; without it, workspace pages cannot load their data. The landing atlas includes a bundled snapshot of the synthetic 2024 Q4 case-study tables.
+
+```bash
+uv venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev -- --host 127.0.0.1
+```

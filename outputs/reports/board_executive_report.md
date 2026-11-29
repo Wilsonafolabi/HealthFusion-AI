@@ -1,5 +1,5 @@
 # HealthResilience AI ? Executive & Technical Governance Board Report
-**Team:** Team Fusion | **Generated (UTC):** `2026-11-28T20:11:04.729303+00:00`
+**Team:** Team Fusion | **Generated (UTC):** `2026-11-29T09:29:25.258144+00:00`
 
 ## 1. Governance & Provenance Disclosures
 - **Synthetic Data Disclosure:** All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.
@@ -12,9 +12,9 @@
 
 ## 3. Out-of-Time Predictive Intelligence (2025 Q1 Forecasts)
 - **Model A (ICU Occupancy):** RandomForestRegressor (`active_forecast`, beats persistence baseline).
-- **Model B (Elevated ICU Strain >= 85%):** Calibrated LogisticRegression (`active_forecast`, ROC-AUC = 0.9102).
+- **Model B (Elevated ICU Strain >= 85%):** LogisticRegression (2024 ROC-AUC = 0.9102 vs 0.8729 persistence); only 4 positive test cases, precision = 0.0714 and recall = 0.25, so use as a review signal only.
 - **Model C (Elective Waiting Weeks):** GradientBoostingRegressor (`active_forecast`, +6.88% RMSE gain).
-- **Model D (Annual Workforce Burnout):** Ridge (`advisory_only`).
+- **Model D (Annual Workforce Burnout):** LightGBM (advisory-only; held-out 2024 RMSE 8.9635 vs persistence RMSE 5.3223).
 
 ## 4. Constrained Resource Allocation & TypeSafe JEV Governance
 - All 8 strategies satisfied hard budget, unit floor/cap, and flow-pillar share constraints (`is_feasible = True`).

@@ -52,9 +52,9 @@ export function SupplyAvailabilityPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Medical Supply Availability Intelligence</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Supply availability</h1>
           <p className="text-sm text-slate-600">
-            Reconciles user-supplied hospital inventory records alongside contextual 2024 Q4 operational-pressure proxies.
+            Upload inventory records to review stock balances and possible shortages. The case-study dataset has no direct inventory measurements.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -82,7 +82,7 @@ export function SupplyAvailabilityPage() {
           <div className="flex items-start gap-3">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
             <div>
-              <div className="text-sm font-bold">Measured Inventory Data Unavailable</div>
+              <div className="text-sm font-bold">No inventory records uploaded</div>
               <p className="mt-1 text-xs leading-relaxed">
                 {data.message ||
                   "Direct inventory data is not included in the supplied challenge dataset. Upload operational inventory records to activate measured supply analysis."}

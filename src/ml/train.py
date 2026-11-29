@@ -493,7 +493,7 @@ def run_stage4_ml_pipeline() -> dict[str, Any]:
         }
         mpath = settings.models_dir / f"{mkey}.joblib"
         joblib.dump(bundle, mpath)
-        model_paths[mkey] = str(mpath.relative_to(settings.project_root))
+        model_paths[mkey] = mpath.relative_to(settings.project_root).as_posix()
 
         imp_df = res["shap"]["importance_df"]
         shap_tables[mkey] = imp_df
@@ -554,9 +554,9 @@ def run_stage4_ml_pipeline() -> dict[str, Any]:
         },
         "train_only_strain_bounds": q_ds.strain_bounds,
         "figures": {
-            "model_comparison": str(fig_comp.relative_to(settings.project_root)),
-            "shap_summary": str(fig_shap.relative_to(settings.project_root)),
-            "diagnostics": str(fig_diag.relative_to(settings.project_root)),
+            "model_comparison": fig_comp.relative_to(settings.project_root).as_posix(),
+            "shap_summary": fig_shap.relative_to(settings.project_root).as_posix(),
+            "diagnostics": fig_diag.relative_to(settings.project_root).as_posix(),
         },
         "models": {},
     }
