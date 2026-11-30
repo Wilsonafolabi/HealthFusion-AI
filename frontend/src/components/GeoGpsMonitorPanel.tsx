@@ -44,11 +44,13 @@ interface UserGpsState {
 }
 
 const COUNTRY_COORDS: Record<string, CountryCoord> = {
+  // European Region
   GBR: { iso3: "GBR", name: "United Kingdom", lat: 54.0, lon: -2.0, region: "European Region" },
   IRL: { iso3: "IRL", name: "Ireland", lat: 53.3, lon: -8.0, region: "European Region" },
   FRA: { iso3: "FRA", name: "France", lat: 46.2, lon: 2.2, region: "European Region" },
   DEU: { iso3: "DEU", name: "Germany", lat: 51.2, lon: 10.4, region: "European Region" },
   NLD: { iso3: "NLD", name: "Netherlands", lat: 52.1, lon: 5.3, region: "European Region" },
+  BEL: { iso3: "BEL", name: "Belgium", lat: 50.5, lon: 4.5, region: "European Region" },
   AUT: { iso3: "AUT", name: "Austria", lat: 47.5, lon: 14.5, region: "European Region" },
   CHE: { iso3: "CHE", name: "Switzerland", lat: 46.8, lon: 8.2, region: "European Region" },
   SWE: { iso3: "SWE", name: "Sweden", lat: 60.1, lon: 18.6, region: "European Region" },
@@ -56,26 +58,99 @@ const COUNTRY_COORDS: Record<string, CountryCoord> = {
   DNK: { iso3: "DNK", name: "Denmark", lat: 56.2, lon: 9.5, region: "European Region" },
   FIN: { iso3: "FIN", name: "Finland", lat: 62.9, lon: 25.7, region: "European Region" },
   ESP: { iso3: "ESP", name: "Spain", lat: 40.4, lon: -3.7, region: "European Region" },
+  PRT: { iso3: "PRT", name: "Portugal", lat: 39.4, lon: -8.2, region: "European Region" },
   ITA: { iso3: "ITA", name: "Italy", lat: 42.8, lon: 12.6, region: "European Region" },
+  GRC: { iso3: "GRC", name: "Greece", lat: 39.1, lon: 21.8, region: "European Region" },
+  POL: { iso3: "POL", name: "Poland", lat: 51.9, lon: 19.1, region: "European Region" },
+  CZE: { iso3: "CZE", name: "Czechia", lat: 49.8, lon: 15.5, region: "European Region" },
+  HUN: { iso3: "HUN", name: "Hungary", lat: 47.2, lon: 19.5, region: "European Region" },
+  ROU: { iso3: "ROU", name: "Romania", lat: 45.9, lon: 25.0, region: "European Region" },
+  UKR: { iso3: "UKR", name: "Ukraine", lat: 48.4, lon: 31.2, region: "European Region" },
+  TUR: { iso3: "TUR", name: "T\u00fcrkiye", lat: 39.0, lon: 35.2, region: "European Region" },
+  ISR: { iso3: "ISR", name: "Israel", lat: 31.0, lon: 34.9, region: "European Region" },
+  RUS: { iso3: "RUS", name: "Russia", lat: 61.5, lon: 105.3, region: "European Region" },
+
+  // Region of the Americas
   USA: { iso3: "USA", name: "United States", lat: 39.8, lon: -98.6, region: "Region of the Americas" },
   CAN: { iso3: "CAN", name: "Canada", lat: 56.1, lon: -106.3, region: "Region of the Americas" },
-  AUS: { iso3: "AUS", name: "Australia", lat: -25.3, lon: 133.8, region: "Western Pacific Region" },
-  NZL: { iso3: "NZL", name: "New Zealand", lat: -41.3, lon: 174.8, region: "Western Pacific Region" },
-  JPN: { iso3: "JPN", name: "Japan", lat: 36.2, lon: 138.3, region: "Western Pacific Region" },
-  KOR: { iso3: "KOR", name: "South Korea", lat: 36.5, lon: 127.8, region: "Western Pacific Region" },
-  BRA: { iso3: "BRA", name: "Brazil", lat: -14.2, lon: -51.9, region: "Region of the Americas" },
   MEX: { iso3: "MEX", name: "Mexico", lat: 23.6, lon: -102.5, region: "Region of the Americas" },
-  TUR: { iso3: "TUR", name: "Türkiye", lat: 39.0, lon: 35.2, region: "European Region" },
-  CHN: { iso3: "CHN", name: "China", lat: 35.9, lon: 104.2, region: "Western Pacific Region" },
-  ZAF: { iso3: "ZAF", name: "South Africa", lat: -30.6, lon: 22.9, region: "African Region" },
-  IND: { iso3: "IND", name: "India", lat: 20.6, lon: 78.9, region: "South-East Asia Region" },
+  BRA: { iso3: "BRA", name: "Brazil", lat: -14.2, lon: -51.9, region: "Region of the Americas" },
+  ARG: { iso3: "ARG", name: "Argentina", lat: -38.4, lon: -63.6, region: "Region of the Americas" },
+  COL: { iso3: "COL", name: "Colombia", lat: 4.6, lon: -74.3, region: "Region of the Americas" },
+  CHL: { iso3: "CHL", name: "Chile", lat: -35.7, lon: -71.5, region: "Region of the Americas" },
+  PER: { iso3: "PER", name: "Peru", lat: -9.2, lon: -75.0, region: "Region of the Americas" },
+  ECU: { iso3: "ECU", name: "Ecuador", lat: -1.8, lon: -78.2, region: "Region of the Americas" },
+  VEN: { iso3: "VEN", name: "Venezuela", lat: 6.4, lon: -66.6, region: "Region of the Americas" },
+  CRI: { iso3: "CRI", name: "Costa Rica", lat: 9.7, lon: -83.8, region: "Region of the Americas" },
+  PAN: { iso3: "PAN", name: "Panama", lat: 8.5, lon: -80.8, region: "Region of the Americas" },
+  JAM: { iso3: "JAM", name: "Jamaica", lat: 18.1, lon: -77.3, region: "Region of the Americas" },
+  DOM: { iso3: "DOM", name: "Dominican Republic", lat: 18.7, lon: -70.2, region: "Region of the Americas" },
+  CUB: { iso3: "CUB", name: "Cuba", lat: 21.5, lon: -77.8, region: "Region of the Americas" },
+
+  // African Region
   NGA: { iso3: "NGA", name: "Nigeria", lat: 9.1, lon: 8.7, region: "African Region" },
+  ZAF: { iso3: "ZAF", name: "South Africa", lat: -30.6, lon: 22.9, region: "African Region" },
   KEN: { iso3: "KEN", name: "Kenya", lat: -0.02, lon: 37.9, region: "African Region" },
-  EGY: { iso3: "EGY", name: "Egypt", lat: 26.8, lon: 30.8, region: "Eastern Mediterranean Region" },
   ETH: { iso3: "ETH", name: "Ethiopia", lat: 9.1, lon: 40.5, region: "African Region" },
   UGA: { iso3: "UGA", name: "Uganda", lat: 1.4, lon: 32.3, region: "African Region" },
   MWI: { iso3: "MWI", name: "Malawi", lat: -13.3, lon: 34.3, region: "African Region" },
   RWA: { iso3: "RWA", name: "Rwanda", lat: -1.9, lon: 29.9, region: "African Region" },
+  GHA: { iso3: "GHA", name: "Ghana", lat: 7.9, lon: -1.0, region: "African Region" },
+  SEN: { iso3: "SEN", name: "Senegal", lat: 14.5, lon: -14.5, region: "African Region" },
+  TZA: { iso3: "TZA", name: "Tanzania", lat: -6.4, lon: 34.9, region: "African Region" },
+  CMR: { iso3: "CMR", name: "Cameroon", lat: 7.4, lon: 12.4, region: "African Region" },
+  CIV: { iso3: "CIV", name: "C\u00f4te d'Ivoire", lat: 7.5, lon: -5.5, region: "African Region" },
+  AGO: { iso3: "AGO", name: "Angola", lat: -11.2, lon: 17.9, region: "African Region" },
+  DZA: { iso3: "DZA", name: "Algeria", lat: 28.0, lon: 1.7, region: "African Region" },
+  ZWE: { iso3: "ZWE", name: "Zimbabwe", lat: -19.0, lon: 29.2, region: "African Region" },
+  ZMB: { iso3: "ZMB", name: "Zambia", lat: -13.1, lon: 27.8, region: "African Region" },
+  MOZ: { iso3: "MOZ", name: "Mozambique", lat: -18.7, lon: 35.5, region: "African Region" },
+  BWA: { iso3: "BWA", name: "Botswana", lat: -22.3, lon: 24.7, region: "African Region" },
+  NAM: { iso3: "NAM", name: "Namibia", lat: -22.9, lon: 18.5, region: "African Region" },
+  COD: { iso3: "COD", name: "DR Congo", lat: -4.0, lon: 21.8, region: "African Region" },
+  MLI: { iso3: "MLI", name: "Mali", lat: 17.6, lon: -4.0, region: "African Region" },
+  NER: { iso3: "NER", name: "Niger", lat: 17.6, lon: 8.1, region: "African Region" },
+  BFA: { iso3: "BFA", name: "Burkina Faso", lat: 12.2, lon: -1.6, region: "African Region" },
+  MDG: { iso3: "MDG", name: "Madagascar", lat: -18.8, lon: 46.9, region: "African Region" },
+  SLE: { iso3: "SLE", name: "Sierra Leone", lat: 8.5, lon: -11.8, region: "African Region" },
+
+  // Eastern Mediterranean Region
+  EGY: { iso3: "EGY", name: "Egypt", lat: 26.8, lon: 30.8, region: "Eastern Mediterranean Region" },
+  MAR: { iso3: "MAR", name: "Morocco", lat: 31.8, lon: -7.1, region: "Eastern Mediterranean Region" },
+  TUN: { iso3: "TUN", name: "Tunisia", lat: 33.9, lon: 9.5, region: "Eastern Mediterranean Region" },
+  SAU: { iso3: "SAU", name: "Saudi Arabia", lat: 23.9, lon: 45.1, region: "Eastern Mediterranean Region" },
+  ARE: { iso3: "ARE", name: "United Arab Emirates", lat: 23.4, lon: 53.8, region: "Eastern Mediterranean Region" },
+  QAT: { iso3: "QAT", name: "Qatar", lat: 25.4, lon: 51.2, region: "Eastern Mediterranean Region" },
+  JOR: { iso3: "JOR", name: "Jordan", lat: 30.6, lon: 36.2, region: "Eastern Mediterranean Region" },
+  LBN: { iso3: "LBN", name: "Lebanon", lat: 33.9, lon: 35.9, region: "Eastern Mediterranean Region" },
+  IRQ: { iso3: "IRQ", name: "Iraq", lat: 33.2, lon: 43.7, region: "Eastern Mediterranean Region" },
+  IRN: { iso3: "IRN", name: "Iran", lat: 32.4, lon: 53.7, region: "Eastern Mediterranean Region" },
+  PAK: { iso3: "PAK", name: "Pakistan", lat: 30.4, lon: 69.3, region: "Eastern Mediterranean Region" },
+  OMN: { iso3: "OMN", name: "Oman", lat: 21.5, lon: 55.9, region: "Eastern Mediterranean Region" },
+  KWT: { iso3: "KWT", name: "Kuwait", lat: 29.3, lon: 47.5, region: "Eastern Mediterranean Region" },
+  SDN: { iso3: "SDN", name: "Sudan", lat: 12.9, lon: 30.2, region: "Eastern Mediterranean Region" },
+
+  // South-East Asia Region
+  IND: { iso3: "IND", name: "India", lat: 20.6, lon: 78.9, region: "South-East Asia Region" },
+  IDN: { iso3: "IDN", name: "Indonesia", lat: -0.8, lon: 113.9, region: "South-East Asia Region" },
+  THA: { iso3: "THA", name: "Thailand", lat: 15.9, lon: 100.9, region: "South-East Asia Region" },
+  BGD: { iso3: "BGD", name: "Bangladesh", lat: 23.7, lon: 90.4, region: "South-East Asia Region" },
+  LKA: { iso3: "LKA", name: "Sri Lanka", lat: 7.9, lon: 80.8, region: "South-East Asia Region" },
+  NPL: { iso3: "NPL", name: "Nepal", lat: 28.4, lon: 84.1, region: "South-East Asia Region" },
+  MMR: { iso3: "MMR", name: "Myanmar", lat: 21.9, lon: 95.9, region: "South-East Asia Region" },
+
+  // Western Pacific Region
+  AUS: { iso3: "AUS", name: "Australia", lat: -25.3, lon: 133.8, region: "Western Pacific Region" },
+  NZL: { iso3: "NZL", name: "New Zealand", lat: -41.3, lon: 174.8, region: "Western Pacific Region" },
+  JPN: { iso3: "JPN", name: "Japan", lat: 36.2, lon: 138.3, region: "Western Pacific Region" },
+  KOR: { iso3: "KOR", name: "South Korea", lat: 36.5, lon: 127.8, region: "Western Pacific Region" },
+  CHN: { iso3: "CHN", name: "China", lat: 35.9, lon: 104.2, region: "Western Pacific Region" },
+  SGP: { iso3: "SGP", name: "Singapore", lat: 1.35, lon: 103.8, region: "Western Pacific Region" },
+  MYS: { iso3: "MYS", name: "Malaysia", lat: 4.2, lon: 101.9, region: "Western Pacific Region" },
+  VNM: { iso3: "VNM", name: "Vietnam", lat: 14.1, lon: 108.3, region: "Western Pacific Region" },
+  PHL: { iso3: "PHL", name: "Philippines", lat: 12.9, lon: 121.8, region: "Western Pacific Region" },
+  KHM: { iso3: "KHM", name: "Cambodia", lat: 12.6, lon: 104.9, region: "Western Pacific Region" },
+  PNG: { iso3: "PNG", name: "Papua New Guinea", lat: -6.3, lon: 143.9, region: "Western Pacific Region" },
 };
 
 const MAP_WIDTH = 1000;
@@ -100,14 +175,14 @@ function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): nu
 }
 
 function formatCoord(val: number, pos: string, neg: string): string {
-  return `${Math.abs(val).toFixed(2)}° ${val >= 0 ? pos : neg}`;
+  return `${Math.abs(val).toFixed(2)}\u00B0 ${val >= 0 ? pos : neg}`;
 }
 
 export function GeoGpsMonitorPanel({ onNavigate }: { onNavigate: (page: string) => void }) {
   const [resilienceData, setResilienceData] = useState<any>(null);
   const [regionFilter, setRegionFilter] = useState<string>("ALL");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
-  const [selectedIso3, setSelectedIso3] = useState<string>("NGA");
+  const [selectedIso3, setSelectedIso3] = useState<string>("");
   const [livePolling, setLivePolling] = useState<boolean>(true);
   const [lastSync, setLastSync] = useState<string>("");
   const [syncing, setSyncing] = useState<boolean>(false);
@@ -279,14 +354,17 @@ export function GeoGpsMonitorPanel({ onNavigate }: { onNavigate: (page: string) 
     [countries, regionFilter, statusFilter]
   );
 
-  const selected = useMemo(
-    () =>
+  const selected = useMemo(() => {
+    const exact =
       visibleCountries.find((c) => c.iso3 === selectedIso3) ||
-      countries.find((c) => c.iso3 === selectedIso3) ||
-      visibleCountries[0] ||
-      countries[0],
-    [visibleCountries, countries, selectedIso3]
-  );
+      countries.find((c) => c.iso3 === selectedIso3);
+    if (exact) return exact;
+    const pool = visibleCountries.length > 0 ? visibleCountries : countries;
+    const rank = { Critical: 0, Strained: 1, Moderate: 2 };
+    return [...pool].sort(
+      (a, b) => rank[a.status] - rank[b.status] || a.hri_3p_ces_score - b.hri_3p_ces_score
+    )[0];
+  }, [visibleCountries, countries, selectedIso3]);
 
   const nearestToUser = useMemo(() => {
     if (gps.lat === null || gps.lon === null || countries.length === 0) return null;
@@ -405,7 +483,7 @@ export function GeoGpsMonitorPanel({ onNavigate }: { onNavigate: (page: string) 
               <span className="inline-flex items-center gap-1 font-medium text-sky-800">
                 <Navigation size={13} />
                 Device GPS: {formatCoord(gps.lat, "N", "S")}, {formatCoord(gps.lon, "E", "W")}
-                {gps.accuracyMeters ? ` (±${gps.accuracyMeters}m)` : ""}
+                {gps.accuracyMeters ? ` (\u00B1${gps.accuracyMeters}m)` : ""}
               </span>
               {nearestToUser && (
                 <button
