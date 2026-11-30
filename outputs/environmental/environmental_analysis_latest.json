@@ -21,21 +21,21 @@
     {
       "source_name": "ADEME Base Carbone 2024",
       "reference": "User-supplied CSV emission_factor_source column",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "units": "kgCO2e/kWh (electricity), kgCO2e/L (fuel), kgCO2e/kg (waste)",
       "geographic_applicability": "Applies strictly to systems explicitly tagged with this source in uploaded records"
     },
     {
       "source_name": "UBA Germany Grid Factors 2024",
       "reference": "User-supplied CSV emission_factor_source column",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "units": "kgCO2e/kWh (electricity), kgCO2e/L (fuel), kgCO2e/kg (waste)",
       "geographic_applicability": "Applies strictly to systems explicitly tagged with this source in uploaded records"
     },
     {
       "source_name": "UK DESNZ 2024 Conversion Factors",
       "reference": "User-supplied CSV emission_factor_source column",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "units": "kgCO2e/kWh (electricity), kgCO2e/L (fuel), kgCO2e/kg (waste)",
       "geographic_applicability": "Applies strictly to systems explicitly tagged with this source in uploaded records"
     }
@@ -50,7 +50,7 @@
   },
   "summary": {
     "source_filename": "sample_environmental_metrics_template.csv",
-    "analyzed_at_utc": "2026-11-28T15:48:10.251307+00:00",
+    "analyzed_at_utc": "2026-11-29T20:15:34.808362+00:00",
     "total_valid_records": 4,
     "systems_covered": 3,
     "total_electricity_kwh": 1640000.0,

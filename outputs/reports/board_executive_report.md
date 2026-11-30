@@ -1,5 +1,5 @@
 # HealthResilience AI ? Executive & Technical Governance Board Report
-**Team:** Team Fusion | **Generated (UTC):** `2026-11-29T17:37:08.742093+00:00`
+**Team:** Team Fusion | **Generated (UTC):** `2026-11-29T20:15:58.378243+00:00`
 
 ## 1. Governance & Provenance Disclosures
 - **Synthetic Data Disclosure:** All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.
@@ -18,7 +18,7 @@
 
 ## 4. Constrained Resource Allocation & TypeSafe JEV Governance
 - All 8 strategies satisfied hard budget, unit floor/cap, and flow-pillar share constraints (`is_feasible = True`).
-- **Recorded JEV Audit Entries:** 16 (`jev-1.13.0` via `typesafe_sdk`), with final approval reserved for human administrators.
+- **Recorded JEV Audit Entries:** 25 (`jev-1.13.0` via `typesafe_sdk`), with final approval reserved for human administrators.
 
 ## Executive Summary: Five Findings
 ### 1. Acute pressure left a persistent emergency-flow gap
