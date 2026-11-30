@@ -711,7 +711,7 @@ export function EarlyWarningCentrePage({
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => downloadTextFile("HealthResilience_Executive_Brief.md", reportResult.markdown_report || reportResult.report_markdown || reportResult.executive_summary || "")}
+                    onClick={() => downloadTextFile("HealthFusion_Executive_Brief.md", reportResult.markdown_report || reportResult.report_markdown || reportResult.executive_summary || "")}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
                   >
                     <Download size={14} /> Download .MD

@@ -1,7 +1,7 @@
 {
   "report_title": "HealthResilience AI ? Executive & Technical Governance Board Report",
   "team": "Team Fusion",
-  "generated_at_utc": "2026-11-29T20:15:58.378243+00:00",
+  "generated_at_utc": "2026-11-30T20:03:15.391084+00:00",
   "coverage": {
     "countries": 32,
     "health_systems": 212,
@@ -266,384 +266,8 @@
   "jev_audit_records_count": 25,
   "latest_jev_audit_records": [
     {
-      "decision_id": "DEC-708BAA9DC4",
-      "verified_at_utc": "2026-11-29T20:15:11.005359+00:00",
-      "target_scope": "country",
-      "target_id": "GBR",
-      "target_name": "United Kingdom",
-      "decision_type": "intervention_feasibility_verification",
-      "proposed_intervention": "Surge expansion for GBR: +12 ICU beds, +18.0 FTEs ($320.0M)",
-      "strategy_used": "advisory_review",
-      "jev_service_available": true,
-      "verification_status": "REQUIRES_REVIEW",
-      "is_verified": false,
-      "human_approval_required": true,
-      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
-      "sdk_version": "0.7.6",
-      "model_requested": "jev-1.13.0",
-      "model_resolved": "jev-1.13.0",
-      "verdict_confidence": 0.88,
-      "verdict_probabilities": {
-        "VERIFIED": 0.07,
-        "REQUIRES_REVIEW": 0.91,
-        "INSUFFICIENT_EVIDENCE": 0.0,
-        "REJECTED": 0.02
-      },
-      "evidence_sufficient_prob": 0.83,
-      "constraints_valid_prob": 0.4,
-      "audit_readiness_score": 1.04,
-      "deterministic_precheck_flags": [],
-      "failed_checks": [],
-      "error_message": null,
-      "evidence_sha256": "36c66a0d1146e2992ee929992115a70a59d9e346342fd6aff01a10122079243c",
-      "evidence_packet": {
-        "decision_id": "DEC-708BAA9DC4",
-        "created_at_utc": "2026-11-29T20:15:08.153474+00:00",
-        "target_scope": "country",
-        "target_id": "GBR",
-        "target_name": "United Kingdom",
-        "decision_type": "intervention_feasibility_verification",
-        "proposed_intervention": "Surge expansion for GBR: +12 ICU beds, +18.0 FTEs ($320.0M)",
-        "strategy_used": "advisory_review",
-        "scenario_id": "pandemic_surge",
-        "historical_evidence": {
-          "observation_quarter": "2024 Q4",
-          "iso3": "GBR",
-          "who_region": "European Region",
-          "income_group": "High income",
-          "n_systems": 12,
-          "total_population_thousands": 68499.0,
-          "mean_icu_occupancy_pct": 80.783,
-          "mean_ed_4hr_pct": 77.0,
-          "mean_elective_wait_weeks": 15.017,
-          "mean_burnout_index_causal": 69.85
-        },
-        "forecast_evidence": {
-          "forecast_horizon": "2025 Q1",
-          "mean_pred_icu_occupancy_pct": 80.734,
-          "max_pred_icu_high_strain_prob": 0.2703,
-          "mean_pred_elective_wait_weeks": 15.441,
-          "systems_elevated_or_high_risk": 1
-        },
-        "model_governance": {
-          "model_a_icu_occupancy": {
-            "selected_model": null,
-            "deployment_status": null,
-            "test_metrics": {
-              "mae": 3.1059,
-              "rmse": 3.9397,
-              "r2": 0.6924,
-              "mape_pct": 4.5153,
-              "mae_skill_vs_persistence": 0.1128,
-              "rmse_skill_vs_persistence": 0.1004
-            }
-          },
-          "model_b_icu_strain": {
-            "selected_model": null,
-            "deployment_status": null,
-            "test_metrics": {
-              "roc_auc": 0.9102,
-              "pr_auc": 0.066,
-              "f1": 0.1111,
-              "precision": 0.0714,
-              "recall": 0.25,
-              "accuracy": 0.9811,
-              "brier_score": 0.0097,
-              "threshold": 0.27,
-              "confusion_matrix": {
-                "tn": 831,
-                "fp": 13,
-                "fn": 3,
-                "tp": 1
-              }
-            }
-          },
-          "model_c_elective_wait": {
-            "selected_model": null,
-            "deployment_status": null,
-            "test_metrics": {
-              "mae": 1.0631,
-              "rmse": 1.3425,
-              "r2": 0.84,
-              "mape_pct": 9.5412,
-              "mae_skill_vs_persistence": 0.028,
-              "rmse_skill_vs_persistence": 0.0688
-            }
-          },
-          "model_d_workforce_burnout": {
-            "selected_model": null,
-            "deployment_status": null,
-            "test_metrics": {
-              "mae": 8.2774,
-              "rmse": 8.9635,
-              "r2": -2.887,
-              "mape_pct": 13.3847,
-              "mae_skill_vs_persistence": -0.8792,
-              "rmse_skill_vs_persistence": -0.6841
-            }
-          }
-        },
-        "resilience_evidence": {
-          "country_rank_3p_of_32": 32,
-          "hri_3p_ces_score": 36.8344,
-          "hri_4d_score": 48.5399,
-          "hri_vulnerability_adjusted": 33.4475,
-          "pillar_capacity": 22.5234,
-          "pillar_workforce": 41.2235,
-          "pillar_flow_utilisation": 69.9621
-        },
-        "optimisation_evidence": {
-          "strategy": "none_submitted",
-          "solver_success": null
-        },
-        "constraint_verification": {
-          "is_feasible": true,
-          "budget_used": 320.0,
-          "budget_limit": 320.0,
-          "flow_share_used": 0.35,
-          "flow_share_limit": 0.45,
-          "staffing_fte_per_bed": 1.5,
-          "lead_time_days": 14,
-          "checks": [
-            {
-              "check": "budget_ceiling",
-              "rule": "<= 320.0",
-              "actual": "320.0",
-              "passed": true,
-              "reason": "Within global budget ceiling."
-            },
-            {
-              "check": "flow_pillar_share_cap",
-              "rule": "<= 0.45 (45%)",
-              "actual": "0.35",
-              "passed": true,
-              "reason": "Within 45% flow-pillar cap."
-            },
-            {
-              "check": "pillar_weight_conservation",
-              "rule": "== 1.00 (100%)",
-              "actual": "1.00",
-              "passed": true,
-              "reason": "Pillar weights sum to 1.00."
-            },
-            {
-              "check": "clinical_staffing_ratio",
-              "rule": ">= 1.20 FTE/bed",
-              "actual": "1.50 FTE/bed",
-              "passed": true,
-              "reason": "Meets minimum 1.20 FTE/bed safe staffing ratio."
-            },
-            {
-              "check": "mobilisation_lead_time",
-              "rule": "<= 30 days",
-              "actual": "14 days",
-              "passed": true,
-              "reason": "Within 30-day surge mobilisation window."
-            }
-          ],
-          "failed_checks": []
-        },
-        "budget_and_scenario_assumptions": {
-          "scenario_id": "pandemic_surge",
-          "are_costs_and_effects_hypothetical": true
-        },
-        "decision_justification": "Budget=320.0/320.0, shares=(cap=0.35, wf=0.3, flow=0.35), staffing=18.0 FTE / 12 beds, lead_time=14d.",
-        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
-        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
-        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
-      }
-    },
-    {
-      "decision_id": "DEC-BE4542C5D8",
-      "verified_at_utc": "2026-11-29T20:14:13.909093+00:00",
-      "target_scope": "country",
-      "target_id": "GBR",
-      "target_name": "United Kingdom",
-      "decision_type": "intervention_feasibility_verification",
-      "proposed_intervention": "Surge expansion for GBR: +12 ICU beds, +18.0 FTEs ($320.0M)",
-      "strategy_used": "advisory_review",
-      "jev_service_available": true,
-      "verification_status": "REQUIRES_REVIEW",
-      "is_verified": false,
-      "human_approval_required": true,
-      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
-      "sdk_version": "0.7.6",
-      "model_requested": "jev-1.13.0",
-      "model_resolved": "jev-1.13.0",
-      "verdict_confidence": 0.87,
-      "verdict_probabilities": {
-        "VERIFIED": 0.08,
-        "REQUIRES_REVIEW": 0.9,
-        "INSUFFICIENT_EVIDENCE": 0.01,
-        "REJECTED": 0.01
-      },
-      "evidence_sufficient_prob": 0.84,
-      "constraints_valid_prob": 0.4,
-      "audit_readiness_score": 1.07,
-      "deterministic_precheck_flags": [],
-      "failed_checks": [],
-      "error_message": null,
-      "evidence_sha256": "e7b2953e15c7d1107993b9871eb9f6642eaf7bd8a5b670651c1c38b781c5480f",
-      "evidence_packet": {
-        "decision_id": "DEC-BE4542C5D8",
-        "created_at_utc": "2026-11-29T20:14:12.044681+00:00",
-        "target_scope": "country",
-        "target_id": "GBR",
-        "target_name": "United Kingdom",
-        "decision_type": "intervention_feasibility_verification",
-        "proposed_intervention": "Surge expansion for GBR: +12 ICU beds, +18.0 FTEs ($320.0M)",
-        "strategy_used": "advisory_review",
-        "scenario_id": "pandemic_surge",
-        "historical_evidence": {
-          "observation_quarter": "2024 Q4",
-          "iso3": "GBR",
-          "who_region": "European Region",
-          "income_group": "High income",
-          "n_systems": 12,
-          "total_population_thousands": 68499.0,
-          "mean_icu_occupancy_pct": 80.783,
-          "mean_ed_4hr_pct": 77.0,
-          "mean_elective_wait_weeks": 15.017,
-          "mean_burnout_index_causal": 69.85
-        },
-        "forecast_evidence": {
-          "forecast_horizon": "2025 Q1",
-          "mean_pred_icu_occupancy_pct": 80.734,
-          "max_pred_icu_high_strain_prob": 0.2703,
-          "mean_pred_elective_wait_weeks": 15.441,
-          "systems_elevated_or_high_risk": 1
-        },
-        "model_governance": {
-          "model_a_icu_occupancy": {
-            "selected_model": null,
-            "deployment_status": null,
-            "test_metrics": {
-              "mae": 3.1059,
-              "rmse": 3.9397,
-              "r2": 0.6924,
-              "mape_pct": 4.5153,
-              "mae_skill_vs_persistence": 0.1128,
-              "rmse_skill_vs_persistence": 0.1004
-            }
-          },
-          "model_b_icu_strain": {
-            "selected_model": null,
-            "deployment_status": null,
-            "test_metrics": {
-              "roc_auc": 0.9102,
-              "pr_auc": 0.066,
-              "f1": 0.1111,
-              "precision": 0.0714,
-              "recall": 0.25,
-              "accuracy": 0.9811,
-              "brier_score": 0.0097,
-              "threshold": 0.27,
-              "confusion_matrix": {
-                "tn": 831,
-                "fp": 13,
-                "fn": 3,
-                "tp": 1
-              }
-            }
-          },
-          "model_c_elective_wait": {
-            "selected_model": null,
-            "deployment_status": null,
-            "test_metrics": {
-              "mae": 1.0631,
-              "rmse": 1.3425,
-              "r2": 0.84,
-              "mape_pct": 9.5412,
-              "mae_skill_vs_persistence": 0.028,
-              "rmse_skill_vs_persistence": 0.0688
-            }
-          },
-          "model_d_workforce_burnout": {
-            "selected_model": null,
-            "deployment_status": null,
-            "test_metrics": {
-              "mae": 8.2774,
-              "rmse": 8.9635,
-              "r2": -2.887,
-              "mape_pct": 13.3847,
-              "mae_skill_vs_persistence": -0.8792,
-              "rmse_skill_vs_persistence": -0.6841
-            }
-          }
-        },
-        "resilience_evidence": {
-          "country_rank_3p_of_32": 32,
-          "hri_3p_ces_score": 36.8344,
-          "hri_4d_score": 48.5399,
-          "hri_vulnerability_adjusted": 33.4475,
-          "pillar_capacity": 22.5234,
-          "pillar_workforce": 41.2235,
-          "pillar_flow_utilisation": 69.9621
-        },
-        "optimisation_evidence": {
-          "strategy": "none_submitted",
-          "solver_success": null
-        },
-        "constraint_verification": {
-          "is_feasible": true,
-          "budget_used": 320.0,
-          "budget_limit": 320.0,
-          "flow_share_used": 0.35,
-          "flow_share_limit": 0.45,
-          "staffing_fte_per_bed": 1.5,
-          "lead_time_days": 14,
-          "checks": [
-            {
-              "check": "budget_ceiling",
-              "rule": "<= 320.0",
-              "actual": "320.0",
-              "passed": true,
-              "reason": "Within global budget ceiling."
-            },
-            {
-              "check": "flow_pillar_share_cap",
-              "rule": "<= 0.45 (45%)",
-              "actual": "0.35",
-              "passed": true,
-              "reason": "Within 45% flow-pillar cap."
-            },
-            {
-              "check": "pillar_weight_conservation",
-              "rule": "== 1.00 (100%)",
-              "actual": "1.00",
-              "passed": true,
-              "reason": "Pillar weights sum to 1.00."
-            },
-            {
-              "check": "clinical_staffing_ratio",
-              "rule": ">= 1.20 FTE/bed",
-              "actual": "1.50 FTE/bed",
-              "passed": true,
-              "reason": "Meets minimum 1.20 FTE/bed safe staffing ratio."
-            },
-            {
-              "check": "mobilisation_lead_time",
-              "rule": "<= 30 days",
-              "actual": "14 days",
-              "passed": true,
-              "reason": "Within 30-day surge mobilisation window."
-            }
-          ],
-          "failed_checks": []
-        },
-        "budget_and_scenario_assumptions": {
-          "scenario_id": "pandemic_surge",
-          "are_costs_and_effects_hypothetical": true
-        },
-        "decision_justification": "Budget=320.0/320.0, shares=(cap=0.35, wf=0.3, flow=0.35), staffing=18.0 FTE / 12 beds, lead_time=14d.",
-        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
-        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
-        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
-      }
-    },
-    {
-      "decision_id": "DEC-35EC91EE5D",
-      "verified_at_utc": "2026-11-29T20:10:58.124719+00:00",
+      "decision_id": "DEC-194B4C86E8",
+      "verified_at_utc": "2026-11-30T14:41:43.643421+00:00",
       "target_scope": "country",
       "target_id": "GBR",
       "target_name": "United Kingdom",
@@ -665,16 +289,16 @@
         "INSUFFICIENT_EVIDENCE": 0.0,
         "REJECTED": 0.02
       },
-      "evidence_sufficient_prob": 0.85,
-      "constraints_valid_prob": 0.42,
-      "audit_readiness_score": 1.04,
+      "evidence_sufficient_prob": 0.83,
+      "constraints_valid_prob": 0.44,
+      "audit_readiness_score": 1.05,
       "deterministic_precheck_flags": [],
       "failed_checks": [],
       "error_message": null,
-      "evidence_sha256": "515285431bf6ec2a30ab7f438f1a3098023a4c192bfa6b54664198def13314e2",
+      "evidence_sha256": "54c8c33d4d2800992a4ea5c7803b90657d87e3ff8cae01db1f4390725810e984",
       "evidence_packet": {
-        "decision_id": "DEC-35EC91EE5D",
-        "created_at_utc": "2026-11-29T20:10:56.234681+00:00",
+        "decision_id": "DEC-194B4C86E8",
+        "created_at_utc": "2026-11-30T14:41:42.768470+00:00",
         "target_scope": "country",
         "target_id": "GBR",
         "target_name": "United Kingdom",
@@ -830,8 +454,8 @@
       }
     },
     {
-      "decision_id": "DEC-369F1DC58A",
-      "verified_at_utc": "2026-11-29T20:10:01.539556+00:00",
+      "decision_id": "DEC-24DD70763A",
+      "verified_at_utc": "2026-11-30T14:38:57.972435+00:00",
       "target_scope": "country",
       "target_id": "GBR",
       "target_name": "United Kingdom",
@@ -846,12 +470,12 @@
       "sdk_version": "0.7.6",
       "model_requested": "jev-1.13.0",
       "model_resolved": "jev-1.13.0",
-      "verdict_confidence": 0.88,
+      "verdict_confidence": 0.87,
       "verdict_probabilities": {
-        "VERIFIED": 0.07,
-        "REQUIRES_REVIEW": 0.91,
-        "INSUFFICIENT_EVIDENCE": 0.0,
-        "REJECTED": 0.02
+        "VERIFIED": 0.06,
+        "REQUIRES_REVIEW": 0.9,
+        "INSUFFICIENT_EVIDENCE": 0.01,
+        "REJECTED": 0.03
       },
       "evidence_sufficient_prob": 0.84,
       "constraints_valid_prob": 0.4,
@@ -859,10 +483,10 @@
       "deterministic_precheck_flags": [],
       "failed_checks": [],
       "error_message": null,
-      "evidence_sha256": "840b7aa640f653f5684c9ebb091e065c219de1985e632beead6762f23064d2bd",
+      "evidence_sha256": "2a732089d3ab60f95ad68df34cdfa05673243c6ec0e54d13b0867ecf93ec27a1",
       "evidence_packet": {
-        "decision_id": "DEC-369F1DC58A",
-        "created_at_utc": "2026-11-29T20:09:58.511948+00:00",
+        "decision_id": "DEC-24DD70763A",
+        "created_at_utc": "2026-11-30T14:38:55.399829+00:00",
         "target_scope": "country",
         "target_id": "GBR",
         "target_name": "United Kingdom",
@@ -1018,8 +642,196 @@
       }
     },
     {
-      "decision_id": "DEC-2ECFA898B0",
-      "verified_at_utc": "2026-11-29T19:30:24.265403+00:00",
+      "decision_id": "DEC-5D2A55C823",
+      "verified_at_utc": "2026-11-30T08:50:54.128942+00:00",
+      "target_scope": "country",
+      "target_id": "GBR",
+      "target_name": "United Kingdom",
+      "decision_type": "intervention_feasibility_verification",
+      "proposed_intervention": "Surge expansion for GBR: +12 ICU beds, +18.0 FTEs ($320.0M)",
+      "strategy_used": "advisory_review",
+      "jev_service_available": true,
+      "verification_status": "REQUIRES_REVIEW",
+      "is_verified": false,
+      "human_approval_required": true,
+      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
+      "sdk_version": "0.7.6",
+      "model_requested": "jev-1.13.0",
+      "model_resolved": "jev-1.13.0",
+      "verdict_confidence": 0.84,
+      "verdict_probabilities": {
+        "VERIFIED": 0.09,
+        "REQUIRES_REVIEW": 0.88,
+        "INSUFFICIENT_EVIDENCE": 0.01,
+        "REJECTED": 0.02
+      },
+      "evidence_sufficient_prob": 0.85,
+      "constraints_valid_prob": 0.4,
+      "audit_readiness_score": 1.07,
+      "deterministic_precheck_flags": [],
+      "failed_checks": [],
+      "error_message": null,
+      "evidence_sha256": "1104229873de70b74f14c4c4aef4202876c0ccd917c4f00e20e4213ffafa29e8",
+      "evidence_packet": {
+        "decision_id": "DEC-5D2A55C823",
+        "created_at_utc": "2026-11-30T08:50:50.339847+00:00",
+        "target_scope": "country",
+        "target_id": "GBR",
+        "target_name": "United Kingdom",
+        "decision_type": "intervention_feasibility_verification",
+        "proposed_intervention": "Surge expansion for GBR: +12 ICU beds, +18.0 FTEs ($320.0M)",
+        "strategy_used": "advisory_review",
+        "scenario_id": "pandemic_surge",
+        "historical_evidence": {
+          "observation_quarter": "2024 Q4",
+          "iso3": "GBR",
+          "who_region": "European Region",
+          "income_group": "High income",
+          "n_systems": 12,
+          "total_population_thousands": 68499.0,
+          "mean_icu_occupancy_pct": 80.783,
+          "mean_ed_4hr_pct": 77.0,
+          "mean_elective_wait_weeks": 15.017,
+          "mean_burnout_index_causal": 69.85
+        },
+        "forecast_evidence": {
+          "forecast_horizon": "2025 Q1",
+          "mean_pred_icu_occupancy_pct": 80.734,
+          "max_pred_icu_high_strain_prob": 0.2703,
+          "mean_pred_elective_wait_weeks": 15.441,
+          "systems_elevated_or_high_risk": 1
+        },
+        "model_governance": {
+          "model_a_icu_occupancy": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 3.1059,
+              "rmse": 3.9397,
+              "r2": 0.6924,
+              "mape_pct": 4.5153,
+              "mae_skill_vs_persistence": 0.1128,
+              "rmse_skill_vs_persistence": 0.1004
+            }
+          },
+          "model_b_icu_strain": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "roc_auc": 0.9102,
+              "pr_auc": 0.066,
+              "f1": 0.1111,
+              "precision": 0.0714,
+              "recall": 0.25,
+              "accuracy": 0.9811,
+              "brier_score": 0.0097,
+              "threshold": 0.27,
+              "confusion_matrix": {
+                "tn": 831,
+                "fp": 13,
+                "fn": 3,
+                "tp": 1
+              }
+            }
+          },
+          "model_c_elective_wait": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 1.0631,
+              "rmse": 1.3425,
+              "r2": 0.84,
+              "mape_pct": 9.5412,
+              "mae_skill_vs_persistence": 0.028,
+              "rmse_skill_vs_persistence": 0.0688
+            }
+          },
+          "model_d_workforce_burnout": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 8.2774,
+              "rmse": 8.9635,
+              "r2": -2.887,
+              "mape_pct": 13.3847,
+              "mae_skill_vs_persistence": -0.8792,
+              "rmse_skill_vs_persistence": -0.6841
+            }
+          }
+        },
+        "resilience_evidence": {
+          "country_rank_3p_of_32": 32,
+          "hri_3p_ces_score": 36.8344,
+          "hri_4d_score": 48.5399,
+          "hri_vulnerability_adjusted": 33.4475,
+          "pillar_capacity": 22.5234,
+          "pillar_workforce": 41.2235,
+          "pillar_flow_utilisation": 69.9621
+        },
+        "optimisation_evidence": {
+          "strategy": "none_submitted",
+          "solver_success": null
+        },
+        "constraint_verification": {
+          "is_feasible": true,
+          "budget_used": 320.0,
+          "budget_limit": 320.0,
+          "flow_share_used": 0.35,
+          "flow_share_limit": 0.45,
+          "staffing_fte_per_bed": 1.5,
+          "lead_time_days": 14,
+          "checks": [
+            {
+              "check": "budget_ceiling",
+              "rule": "<= 320.0",
+              "actual": "320.0",
+              "passed": true,
+              "reason": "Within global budget ceiling."
+            },
+            {
+              "check": "flow_pillar_share_cap",
+              "rule": "<= 0.45 (45%)",
+              "actual": "0.35",
+              "passed": true,
+              "reason": "Within 45% flow-pillar cap."
+            },
+            {
+              "check": "pillar_weight_conservation",
+              "rule": "== 1.00 (100%)",
+              "actual": "1.00",
+              "passed": true,
+              "reason": "Pillar weights sum to 1.00."
+            },
+            {
+              "check": "clinical_staffing_ratio",
+              "rule": ">= 1.20 FTE/bed",
+              "actual": "1.50 FTE/bed",
+              "passed": true,
+              "reason": "Meets minimum 1.20 FTE/bed safe staffing ratio."
+            },
+            {
+              "check": "mobilisation_lead_time",
+              "rule": "<= 30 days",
+              "actual": "14 days",
+              "passed": true,
+              "reason": "Within 30-day surge mobilisation window."
+            }
+          ],
+          "failed_checks": []
+        },
+        "budget_and_scenario_assumptions": {
+          "scenario_id": "pandemic_surge",
+          "are_costs_and_effects_hypothetical": true
+        },
+        "decision_justification": "Budget=320.0/320.0, shares=(cap=0.35, wf=0.3, flow=0.35), staffing=18.0 FTE / 12 beds, lead_time=14d.",
+        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
+      }
+    },
+    {
+      "decision_id": "DEC-68763D1E4B",
+      "verified_at_utc": "2026-11-30T08:41:35.425217+00:00",
       "target_scope": "country",
       "target_id": "GBR",
       "target_name": "United Kingdom",
@@ -1034,30 +846,30 @@
       "sdk_version": "0.7.6",
       "model_requested": "jev-1.13.0",
       "model_resolved": "jev-1.13.0",
-      "verdict_confidence": 0.87,
+      "verdict_confidence": 0.89,
       "verdict_probabilities": {
-        "VERIFIED": 0.07,
-        "REQUIRES_REVIEW": 0.9,
+        "VERIFIED": 0.06,
+        "REQUIRES_REVIEW": 0.92,
         "INSUFFICIENT_EVIDENCE": 0.0,
-        "REJECTED": 0.03
+        "REJECTED": 0.02
       },
-      "evidence_sufficient_prob": 0.79,
+      "evidence_sufficient_prob": 0.81,
       "constraints_valid_prob": 0.98,
-      "audit_readiness_score": 1.07,
+      "audit_readiness_score": 1.05,
       "deterministic_precheck_flags": [],
       "failed_checks": [],
       "error_message": null,
-      "evidence_sha256": "2a8eb4ea5671a3e4ca5ddb2d5c2f653d819d79fadeca3d09245b7870caa19f30",
+      "evidence_sha256": "3ffabebf3d83d568e038ebcfd03df7c9e257d0babc180a00352371c7e87bcf4b",
       "evidence_packet": {
-        "decision_id": "DEC-2ECFA898B0",
-        "created_at_utc": "2026-11-29T19:30:22.422157+00:00",
+        "decision_id": "DEC-68763D1E4B",
+        "created_at_utc": "2026-11-30T08:41:29.937836+00:00",
         "target_scope": "country",
         "target_id": "GBR",
         "target_name": "United Kingdom",
         "decision_type": "resource_allocation",
         "proposed_intervention": "Allocate Atkinson-equity resilience support across UK capacity, workforce, and operational flow pillars.",
         "strategy_used": "atkinson_equity",
-        "scenario_id": "pandemic_surge",
+        "scenario_id": "compound_shock",
         "historical_evidence": {
           "observation_quarter": "2024 Q4",
           "iso3": "GBR",
@@ -1201,10 +1013,198 @@
           "total_budget_hypothetical": 320.0,
           "min_allocation_per_unit": 1.5,
           "max_flow_pillar_budget_share": 0.45,
-          "scenario_id": "pandemic_surge",
+          "scenario_id": "compound_shock",
           "are_costs_and_effects_hypothetical": true
         },
         "decision_justification": "United Kingdom ranks #32 on 2024 Q4 CES HRI (36.83) with severe elective waiting backlogs and ED 4-hour pressure.",
+        "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
+        "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
+        "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."
+      }
+    },
+    {
+      "decision_id": "DEC-40A1397231",
+      "verified_at_utc": "2026-11-30T08:39:04.287126+00:00",
+      "target_scope": "country",
+      "target_id": "GBR",
+      "target_name": "United Kingdom",
+      "decision_type": "intervention_feasibility_verification",
+      "proposed_intervention": "Surge expansion for GBR: +12 ICU beds, +18.0 FTEs ($320.0M)",
+      "strategy_used": "advisory_review",
+      "jev_service_available": true,
+      "verification_status": "REQUIRES_REVIEW",
+      "is_verified": false,
+      "human_approval_required": true,
+      "human_approval_status": "PENDING_ADMINISTRATOR_REVIEW",
+      "sdk_version": "0.7.6",
+      "model_requested": "jev-1.13.0",
+      "model_resolved": "jev-1.13.0",
+      "verdict_confidence": 0.88,
+      "verdict_probabilities": {
+        "VERIFIED": 0.07,
+        "REQUIRES_REVIEW": 0.91,
+        "INSUFFICIENT_EVIDENCE": 0.0,
+        "REJECTED": 0.02
+      },
+      "evidence_sufficient_prob": 0.84,
+      "constraints_valid_prob": 0.42,
+      "audit_readiness_score": 1.06,
+      "deterministic_precheck_flags": [],
+      "failed_checks": [],
+      "error_message": null,
+      "evidence_sha256": "648f4330ae0cc40c06f41b424a0398aa0eac83c72fb91c43e37d7128086ab253",
+      "evidence_packet": {
+        "decision_id": "DEC-40A1397231",
+        "created_at_utc": "2026-11-30T08:39:02.368162+00:00",
+        "target_scope": "country",
+        "target_id": "GBR",
+        "target_name": "United Kingdom",
+        "decision_type": "intervention_feasibility_verification",
+        "proposed_intervention": "Surge expansion for GBR: +12 ICU beds, +18.0 FTEs ($320.0M)",
+        "strategy_used": "advisory_review",
+        "scenario_id": "pandemic_surge",
+        "historical_evidence": {
+          "observation_quarter": "2024 Q4",
+          "iso3": "GBR",
+          "who_region": "European Region",
+          "income_group": "High income",
+          "n_systems": 12,
+          "total_population_thousands": 68499.0,
+          "mean_icu_occupancy_pct": 80.783,
+          "mean_ed_4hr_pct": 77.0,
+          "mean_elective_wait_weeks": 15.017,
+          "mean_burnout_index_causal": 69.85
+        },
+        "forecast_evidence": {
+          "forecast_horizon": "2025 Q1",
+          "mean_pred_icu_occupancy_pct": 80.734,
+          "max_pred_icu_high_strain_prob": 0.2703,
+          "mean_pred_elective_wait_weeks": 15.441,
+          "systems_elevated_or_high_risk": 1
+        },
+        "model_governance": {
+          "model_a_icu_occupancy": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 3.1059,
+              "rmse": 3.9397,
+              "r2": 0.6924,
+              "mape_pct": 4.5153,
+              "mae_skill_vs_persistence": 0.1128,
+              "rmse_skill_vs_persistence": 0.1004
+            }
+          },
+          "model_b_icu_strain": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "roc_auc": 0.9102,
+              "pr_auc": 0.066,
+              "f1": 0.1111,
+              "precision": 0.0714,
+              "recall": 0.25,
+              "accuracy": 0.9811,
+              "brier_score": 0.0097,
+              "threshold": 0.27,
+              "confusion_matrix": {
+                "tn": 831,
+                "fp": 13,
+                "fn": 3,
+                "tp": 1
+              }
+            }
+          },
+          "model_c_elective_wait": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 1.0631,
+              "rmse": 1.3425,
+              "r2": 0.84,
+              "mape_pct": 9.5412,
+              "mae_skill_vs_persistence": 0.028,
+              "rmse_skill_vs_persistence": 0.0688
+            }
+          },
+          "model_d_workforce_burnout": {
+            "selected_model": null,
+            "deployment_status": null,
+            "test_metrics": {
+              "mae": 8.2774,
+              "rmse": 8.9635,
+              "r2": -2.887,
+              "mape_pct": 13.3847,
+              "mae_skill_vs_persistence": -0.8792,
+              "rmse_skill_vs_persistence": -0.6841
+            }
+          }
+        },
+        "resilience_evidence": {
+          "country_rank_3p_of_32": 32,
+          "hri_3p_ces_score": 36.8344,
+          "hri_4d_score": 48.5399,
+          "hri_vulnerability_adjusted": 33.4475,
+          "pillar_capacity": 22.5234,
+          "pillar_workforce": 41.2235,
+          "pillar_flow_utilisation": 69.9621
+        },
+        "optimisation_evidence": {
+          "strategy": "none_submitted",
+          "solver_success": null
+        },
+        "constraint_verification": {
+          "is_feasible": true,
+          "budget_used": 320.0,
+          "budget_limit": 320.0,
+          "flow_share_used": 0.35,
+          "flow_share_limit": 0.45,
+          "staffing_fte_per_bed": 1.5,
+          "lead_time_days": 14,
+          "checks": [
+            {
+              "check": "budget_ceiling",
+              "rule": "<= 320.0",
+              "actual": "320.0",
+              "passed": true,
+              "reason": "Within global budget ceiling."
+            },
+            {
+              "check": "flow_pillar_share_cap",
+              "rule": "<= 0.45 (45%)",
+              "actual": "0.35",
+              "passed": true,
+              "reason": "Within 45% flow-pillar cap."
+            },
+            {
+              "check": "pillar_weight_conservation",
+              "rule": "== 1.00 (100%)",
+              "actual": "1.00",
+              "passed": true,
+              "reason": "Pillar weights sum to 1.00."
+            },
+            {
+              "check": "clinical_staffing_ratio",
+              "rule": ">= 1.20 FTE/bed",
+              "actual": "1.50 FTE/bed",
+              "passed": true,
+              "reason": "Meets minimum 1.20 FTE/bed safe staffing ratio."
+            },
+            {
+              "check": "mobilisation_lead_time",
+              "rule": "<= 30 days",
+              "actual": "14 days",
+              "passed": true,
+              "reason": "Within 30-day surge mobilisation window."
+            }
+          ],
+          "failed_checks": []
+        },
+        "budget_and_scenario_assumptions": {
+          "scenario_id": "pandemic_surge",
+          "are_costs_and_effects_hypothetical": true
+        },
+        "decision_justification": "Budget=320.0/320.0, shares=(cap=0.35, wf=0.3, flow=0.35), staffing=18.0 FTE / 12 beds, lead_time=14d.",
         "synthetic_data_disclosure": "All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.",
         "methodology_disclosure": "Proposed decision-support index derived from synthetic hackathon data; not an official WHO ranking or validated clinical benchmark. Direct pharmaceutical inventory, medical supply stockouts, spare staffing capacity, and intervention costs are absent from the dataset and are not fabricated.",
         "assumption_disclosure": "All budget envelopes, per-unit investment caps, pillar intervention effectiveness coefficients, and shock distributions are explicitly labelled hypothetical scenario assumptions for decision simulation \u2014 NOT observed costs, inventory, or proven clinical treatment effects from the dataset."

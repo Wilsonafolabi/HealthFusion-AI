@@ -23,7 +23,7 @@ export function LandingPage({ onNavigate }: { onNavigate: (page: string) => void
 
   return <div className="landing">
     <header className="landing-header"><div className="landing-container landing-header-inner">
-      <button className="brand-lockup" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="HealthResilience home"><img src="/healthresilience-mark.svg" alt="" width="35" height="35" className="brand-mark" /><span><strong>HealthResilience</strong><small>TEAM FUSION / 10ALYTICS</small></span></button>
+      <button className="brand-lockup" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="HealthFusion home"><img src="/healthfusion-mark.svg" alt="" width="35" height="35" className="brand-mark" /><span><strong>HealthFusion</strong><small>TEAM FUSION / 10ALYTICS</small></span></button>
       <button className="landing-header-link" onClick={() => onNavigate("overview")}>Open the workspace <ArrowRight size={17} /></button>
     </div></header>
 
@@ -40,6 +40,6 @@ export function LandingPage({ onNavigate }: { onNavigate: (page: string) => void
       <section id="demo" className="landing-container story-section"><div className="story-intro"><span className="eyebrow">A guided demo</span><h2>From a signal<br />to a decision.</h2><p>Move through the project in three steps. Each chapter answers a different question about the same synthetic health systems.</p></div><div className="story-chapters">{chapters.map((chapter) => <button key={chapter.id} onClick={() => onNavigate(chapter.id)}><span>{chapter.number}</span><div><small>{chapter.detail}</small><strong>{chapter.name}</strong></div><ArrowRight size={21} /></button>)}</div></section>
 
       <section className="landing-directory"><div className="landing-container"><div className="directory-heading"><span className="eyebrow">Inside the workspace</span><h2>Explore the full study.</h2><p>Evidence, decision tools and operational inputs in one place.</p></div><div className="directory-grid">{modules.map((module) => <div key={module.name} className="directory-column"><h3>{module.name}</h3>{module.pages.map(([name, id]) => <button key={id} onClick={() => onNavigate(id)}>{name}<ArrowRight size={16} /></button>)}</div>)}</div></div></section>
-    </main><footer className="landing-footer"><div className="landing-container"><strong>HealthResilience · Team Fusion</strong><span>All case-study values are synthetic. Forecasts and scenarios support exploration; they are not observed outcomes or clinical advice.</span></div></footer>
+    </main><footer className="landing-footer"><div className="landing-container"><strong>HealthFusion · Team Fusion</strong><span>All case-study values are synthetic. Forecasts and scenarios support exploration; they are not observed outcomes or clinical advice.</span></div></footer>
   </div>;
 }

@@ -97,7 +97,7 @@ export default function App() {
         >
           ☰ Menu
         </button>
-        <span className="text-sm font-bold tracking-tight">HealthResilience</span>
+        <span className="text-sm font-bold tracking-tight">HealthFusion</span>
         <button
           type="button"
           onClick={() => setAlertDrawerOpen(true)}
@@ -218,8 +218,8 @@ export default function App() {
       >
         <div className="sidebar-brand px-4 py-5">
           <div className="flex items-center gap-2 text-teal-800">
-            <img src="/healthresilience-mark.svg" alt="" width="35" height="35" className="brand-mark" />
-            <span className="sidebar-reveal text-base font-bold tracking-tight text-slate-900">HealthResilience</span>
+            <img src="/healthfusion-mark.svg" alt="" width="35" height="35" className="brand-mark" />
+            <span className="sidebar-reveal text-base font-bold tracking-tight text-slate-900">HealthFusion</span>
           </div>
           <div className="sidebar-reveal mt-1 text-xs text-slate-500">Team Fusion · Health systems lab</div>
           <button
@@ -286,7 +286,7 @@ export default function App() {
       <main className="min-w-0 w-full pt-14 lg:pt-0 flex-1 overflow-auto">
         <div className="workspace-topbar">
           <div className="topbar-path">
-            <span>HealthResilience</span>
+            <span>HealthFusion</span>
             <span>/</span>
             <strong>{NAV_ITEMS.find((item) => item.id === activePage)?.label}</strong>
           </div>

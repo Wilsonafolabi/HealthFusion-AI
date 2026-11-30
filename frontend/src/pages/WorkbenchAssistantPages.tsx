@@ -132,7 +132,7 @@ export function DecisionWorkbenchPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `healthresilience_decision_${auditRecord?.decision_id || "brief"}.json`;
+    a.download = `healthfusion_decision_${auditRecord?.decision_id || "brief"}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -429,7 +429,7 @@ export function AiAssistantPage() {
     {
       role: "assistant",
       content:
-        "Welcome to the HealthResilience AI Assistant. Ask any question about historical hospital capacity, 2025 Q1 strain forecasts, system risk drivers, country resilience rankings, or resource allocation trade-offs across all 32 countries and 212 health systems.",
+        "Welcome to the HealthFusion AI Assistant. Ask any question about historical hospital capacity, 2025 Q1 strain forecasts, system risk drivers, country resilience rankings, or resource allocation trade-offs across all 32 countries and 212 health systems.",
       tools: [],
     },
   ]);
@@ -511,7 +511,7 @@ export function AiAssistantPage() {
                 {m.role === "assistant" && (
                   <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-teal-800">
                     <Bot className="h-3.5 w-3.5" />
-                    <span>HealthResilience AI</span>
+                    <span>HealthFusion AI</span>
                   </div>
                 )}
 

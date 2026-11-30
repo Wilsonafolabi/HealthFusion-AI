@@ -1,5 +1,5 @@
 # HealthResilience AI ? Executive & Technical Governance Board Report
-**Team:** Team Fusion | **Generated (UTC):** `2026-11-29T20:15:58.378243+00:00`
+**Team:** Team Fusion | **Generated (UTC):** `2026-11-30T20:03:15.391084+00:00`
 
 ## 1. Governance & Provenance Disclosures
 - **Synthetic Data Disclosure:** All performance, workforce, and spending values are synthetic; do not cite as real-world evidence.
