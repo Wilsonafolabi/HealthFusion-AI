@@ -23252,92 +23252,50 @@ button { cursor: pointer; }
   }
 }
 
-/* === HEALTHFUSION TARGETED MOBILE RESPONSIVE === */
+/* === HEALTHFUSION CLEAN MOBILE VIEW === */
 @media (max-width: 768px) {
   html, body {
     max-width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
   }
 
-  /* Stack asymmetric desktop grids (shell, map + country card, chart + list) */
+  /* Stack desktop multi-column grids cleanly into 1 full-width column on phones */
   .atlas-hero-grid,
   .atlas-field,
+  .metrics-grid,
   .story-section,
   .directory-grid,
   .atlas-hero-grid,.story-section,
+  .metrics-grid,
   .directory-grid,
+  .dashboard-kpi-grid,
   .dashboard-main-grid,
+  .dashboard-lower-grid,
   .dashboard-rank-list > div,
+  .dashboard-kpi-grid,
   .dashboard-main-grid,.dashboard-lower-grid {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  /* Keep 4-card KPI rows as neat 2x2 grids on mobile */
-  .metrics-grid,
-  .dashboard-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  /* Convert left icon rail into a clean, single-row top strip without breaking inner buttons */
-  aside {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    width: 100% !important;
-    max-width: 100vw !important;
-    height: auto !important;
-    min-height: 0 !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 0.35rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 0.5rem 0.75rem !important;
-    border-right: none !important;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  }
-
-  aside > div,
-  aside > nav {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 0.35rem !important;
-    width: auto !important;
-    height: auto !important;
-  }
-
-  /* Keep SVG telemetry map proportional so it never overflows horizontally */
+  /* Prevent wide SVG charts, maps, and tables from stretching the viewport */
   svg {
     max-width: 100%;
+    height: auto;
   }
 
-  /* Comfortable mobile container padding and readable headings */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Keep main content full-width with clean mobile padding */
   main {
-    padding: 0.875rem !important;
-    max-width: 100vw !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 0.75rem !important;
   }
-
-  h1 {
-    font-size: 1.45rem !important;
-    line-height: 1.25 !important;
-  }
-
-  h2 {
-    font-size: 1.15rem !important;
-    line-height: 1.3 !important;
-  }
-}
-
-@media (max-width: 390px) {
-  .metrics-grid,
-    .dashboard-kpi-grid,
-    .metrics-grid,
-    .dashboard-lower-grid,
-    .dashboard-kpi-grid {
-      grid-template-columns: minmax(0, 1fr) !important;
-    }
 }
 
 
