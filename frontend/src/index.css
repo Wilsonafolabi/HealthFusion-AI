@@ -263,3 +263,30 @@ button { cursor: pointer; }
     padding: 0.75rem !important;
   }
 }
+
+/* === HEALTHFUSION MOBILE POLISH === */
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Fix tall empty green preview boxes under SYSTEM RESILIENCE ATLAS on LandingPage */
+  .atlas-preview,
+  .atlas-card,
+  .atlas-grid > div,
+  .resilience-atlas-grid > div {
+    min-height: 140px !important;
+    max-height: 220px !important;
+  }
+
+  /* Prevent fixed bottom-left governance text ('Human review remains required.') from overlapping mobile cards */
+  .governance-banner,
+  .human-review-note,
+  .audit-footnote,
+  [class*="governance"][style*="fixed"],
+  [class*="review"][style*="fixed"] {
+    position: static !important;
+    margin-top: 1rem;
+  }
+}
