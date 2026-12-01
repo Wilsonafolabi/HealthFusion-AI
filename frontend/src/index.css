@@ -218,112 +218,90 @@ button { cursor: pointer; }
   }
 }
 
-/* === HEALTHFUSION MOBILE VIEW FIXES === */
+/* === HEALTHFUSION TARGETED MOBILE RESPONSIVE === */
 @media (max-width: 768px) {
-  html, body, #root {
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
   }
 
-  /* Convert left desktop icon rail into a sticky horizontal top bar on mobile */
-  .app-shell,
-  .dashboard-shell,
-  .workspace-shell {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    max-width: 100vw !important;
-  }
-
-  aside,
-  .sidebar,
-  .nav-rail,
-  .icon-rail {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 40 !important;
-    width: 100% !important;
-    min-width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    flex-direction: row !important;
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-    padding: 0.5rem 0.75rem !important;
-    border-right: none !important;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
-  }
-
-  /* Keep DEMO PATH step tabs on one horizontally swipeable row */
-  nav,
-  .demo-path,
-  .step-tabs,
-  .topbar-nav {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    gap: 0.5rem !important;
-    max-width: 100% !important;
-    padding-bottom: 0.25rem !important;
-  }
-
-  /* Stack main dashboard split layouts & map + country detail panels */
-  .kpi-grid,
-  .metrics-grid,
-  .split-grid,
-  .two-col,
-  .map-grid,
-  .telemetry-grid {
+  /* Stack asymmetric desktop grids (shell, map + country card, chart + list) */
+  .atlas-hero-grid,
+  .atlas-field,
+  .story-section,
+  .directory-grid,
+  .atlas-hero-grid,.story-section,
+  .directory-grid,
+  .dashboard-main-grid,
+  .dashboard-rank-list > div,
+  .dashboard-main-grid,.dashboard-lower-grid {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
-  /* Cap map height on mobile so touch scrolling passes smoothly below it */
-  .leaflet-container,
-  .map-container,
-  .telemetry-map,
-  [class*="map-wrap"] {
-    width: 100% !important;
-    height: 300px !important;
-    min-height: 260px !important;
-    max-height: 45vh !important;
+  /* Keep 4-card KPI rows as neat 2x2 grids on mobile */
+  .metrics-grid,
+  .dashboard-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
-  .header-actions,
-  .toolbar,
-  .filter-bar,
-  .controls-row {
+  /* Convert left icon rail into a clean, single-row top strip without breaking inner buttons */
+  aside {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: auto !important;
+    min-height: 0 !important;
     display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 0.5rem !important;
-    width: 100% !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.35rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0.75rem !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   }
 
-  main,
-  .main-content,
-  .page-container,
-  section,
-  .card,
-  .panel {
-    padding-left: 0.875rem !important;
-    padding-right: 0.875rem !important;
-    max-width: 100% !important;
+  aside > div,
+  aside > nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* Keep SVG telemetry map proportional so it never overflows horizontally */
+  svg {
+    max-width: 100%;
+  }
+
+  /* Comfortable mobile container padding and readable headings */
+  main {
+    padding: 0.875rem !important;
+    max-width: 100vw !important;
   }
 
   h1 {
-    font-size: 1.5rem !important;
+    font-size: 1.45rem !important;
     line-height: 1.25 !important;
   }
 
   h2 {
-    font-size: 1.2rem !important;
+    font-size: 1.15rem !important;
     line-height: 1.3 !important;
   }
+}
 
-  table {
-    display: block !important;
-    width: 100% !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
+@media (max-width: 390px) {
+  .metrics-grid,
+    .dashboard-kpi-grid,
+    .metrics-grid,
+    .dashboard-lower-grid,
+    .dashboard-kpi-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
 }
